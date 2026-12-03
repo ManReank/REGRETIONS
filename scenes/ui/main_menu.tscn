@@ -1,0 +1,250 @@
+[gd_scene format=3 uid="uid://1dxyxoehjfhb"]
+
+[ext_resource type="Script" uid="uid://xbx874vgv3a1" path="res://scripts/ui/main_menu.gd" id="1_script"]
+[ext_resource type="Texture2D" uid="uid://bnmqomnw5rgue" path="res://assets/ui/Title.png" id="2_title"]
+[ext_resource type="Texture2D" uid="uid://d26k2p2ame40j" path="res://assets/ui/ASSET GAME (28).png" id="3_buttons"]
+[ext_resource type="Texture2D" uid="uid://dyhmci2nty4ur" path="res://assets/ui/UI.png" id="4_ui_panel"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_title"]
+atlas = ExtResource("2_title")
+region = Rect2(168, 851, 2353, 985)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_btn_play"]
+atlas = ExtResource("3_buttons")
+region = Rect2(277, 508, 1749, 338)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_btn_credit"]
+atlas = ExtResource("3_buttons")
+region = Rect2(277, 983, 1749, 338)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_btn_exit"]
+atlas = ExtResource("3_buttons")
+region = Rect2(277, 1458, 1749, 338)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_credit_panel"]
+atlas = ExtResource("4_ui_panel")
+region = Rect2(0, 0, 7000, 2134)
+
+[node name="MainMenu" type="Control" unique_id=118122602]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_script")
+
+[node name="Background" type="ColorRect" parent="." unique_id=2045651174]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.086, 0.098, 0.122, 1)
+
+[node name="MenuMargin" type="MarginContainer" parent="." unique_id=1881339132]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 48
+theme_override_constants/margin_top = 40
+theme_override_constants/margin_right = 48
+theme_override_constants/margin_bottom = 40
+
+[node name="MenuContent" type="VBoxContainer" parent="MenuMargin" unique_id=168507011]
+layout_mode = 2
+theme_override_constants/separation = 36
+alignment = 1
+
+[node name="TitleLogo" type="TextureRect" parent="MenuMargin/MenuContent" unique_id=1709702978]
+custom_minimum_size = Vector2(560, 234)
+layout_mode = 2
+size_flags_horizontal = 4
+texture = SubResource("AtlasTexture_title")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ButtonsBox" type="VBoxContainer" parent="MenuMargin/MenuContent" unique_id=1472143766]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/separation = 16
+
+[node name="PlayButton" type="TextureButton" parent="MenuMargin/MenuContent/ButtonsBox" unique_id=604256355]
+custom_minimum_size = Vector2(320, 62)
+layout_mode = 2
+focus_neighbor_top = NodePath("../ExitButton")
+focus_neighbor_bottom = NodePath("../CreditButton")
+texture_normal = SubResource("AtlasTexture_btn_play")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="MenuMargin/MenuContent/ButtonsBox/PlayButton" unique_id=1075222357]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.08, 0.09, 0.11, 1)
+theme_override_font_sizes/font_size = 24
+text = "PLAY"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="CreditButton" type="TextureButton" parent="MenuMargin/MenuContent/ButtonsBox" unique_id=1432177250]
+custom_minimum_size = Vector2(320, 62)
+layout_mode = 2
+focus_neighbor_top = NodePath("../PlayButton")
+focus_neighbor_bottom = NodePath("../ExitButton")
+texture_normal = SubResource("AtlasTexture_btn_credit")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="MenuMargin/MenuContent/ButtonsBox/CreditButton" unique_id=1444844856]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.08, 0.09, 0.11, 1)
+theme_override_font_sizes/font_size = 24
+text = "CREDIT"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ExitButton" type="TextureButton" parent="MenuMargin/MenuContent/ButtonsBox" unique_id=1384347322]
+custom_minimum_size = Vector2(320, 62)
+layout_mode = 2
+focus_neighbor_top = NodePath("../CreditButton")
+focus_neighbor_bottom = NodePath("../PlayButton")
+texture_normal = SubResource("AtlasTexture_btn_exit")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="MenuMargin/MenuContent/ButtonsBox/ExitButton" unique_id=2099856884]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.08, 0.09, 0.11, 1)
+theme_override_font_sizes/font_size = 24
+text = "EXIT"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="CreditOverlay" type="Control" parent="." unique_id=885843504]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Backdrop" type="ColorRect" parent="CreditOverlay" unique_id=1323883845]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.02, 0.02, 0.03, 0.8)
+
+[node name="Center" type="CenterContainer" parent="CreditOverlay" unique_id=704764798]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="CreditPanel" type="Control" parent="CreditOverlay/Center" unique_id=458577052]
+custom_minimum_size = Vector2(680, 360)
+layout_mode = 2
+
+[node name="PanelFrame" type="TextureRect" parent="CreditOverlay/Center/CreditPanel" unique_id=206908321]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("AtlasTexture_credit_panel")
+expand_mode = 1
+
+[node name="ContentMargin" type="MarginContainer" parent="CreditOverlay/Center/CreditPanel" unique_id=1428163064]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 56
+theme_override_constants/margin_top = 42
+theme_override_constants/margin_right = 56
+theme_override_constants/margin_bottom = 42
+
+[node name="CreditVBox" type="VBoxContainer" parent="CreditOverlay/Center/CreditPanel/ContentMargin" unique_id=1461050665]
+layout_mode = 2
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="CreditTitle" type="Label" parent="CreditOverlay/Center/CreditPanel/ContentMargin/CreditVBox" unique_id=484339049]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.92, 0.94, 0.95, 1)
+theme_override_font_sizes/font_size = 28
+text = "CREDIT"
+horizontal_alignment = 1
+
+[node name="CreditText" type="Label" parent="CreditOverlay/Center/CreditPanel/ContentMargin/CreditVBox" unique_id=1213957622]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.75, 0.79, 0.81, 1)
+theme_override_font_sizes/font_size = 18
+text = "REGRETIONS
+
+Game Design, Programming & Art
+Tim Pengembang REGRETIONS
+
+Built with Godot Engine 4.x"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="CloseCenter" type="CenterContainer" parent="CreditOverlay/Center/CreditPanel/ContentMargin/CreditVBox" unique_id=1141293734]
+layout_mode = 2
+
+[node name="CloseButton" type="TextureButton" parent="CreditOverlay/Center/CreditPanel/ContentMargin/CreditVBox/CloseCenter" unique_id=165050804]
+custom_minimum_size = Vector2(220, 48)
+layout_mode = 2
+texture_normal = SubResource("AtlasTexture_btn_play")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="CreditOverlay/Center/CreditPanel/ContentMargin/CreditVBox/CloseCenter/CloseButton" unique_id=389923491]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.08, 0.09, 0.11, 1)
+theme_override_font_sizes/font_size = 20
+text = "BACK"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="FadeOverlay" type="ColorRect" parent="." unique_id=770623304]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 0)
