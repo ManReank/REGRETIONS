@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="REGRETIONS"
-run/main_scene="uid://c2h052rdaktnm"
+run/main_scene="uid://1dxyxoehjfhb"
 config/features=PackedStringArray("4.7")
 
 [autoload]

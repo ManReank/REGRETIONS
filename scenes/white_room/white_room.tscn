@@ -60,7 +60,7 @@ skew = -1.0471976
 texture = ExtResource("2_4rex6")
 
 [node name="Wall (Right)" type="Sprite2D" parent="Ground" unique_id=1658446565]
-position = Vector2(515, 220)
+position = Vector2(515, 222)
 scale = Vector2(0.06, 0.06)
 texture = ExtResource("2_kduqm")
 
