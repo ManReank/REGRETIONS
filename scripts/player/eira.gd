@@ -1,11 +1,9 @@
+
 extends CharacterBody2D
 
 @export var move_speed: float = 100.0
-# Sementara. Skala final ditentukan setelah ukuran ruangan dan kamera jelas.
 @export var sprite_scale: float = 0.15
 
-# Offset supaya kaki Eira tepat di titik (0, 0) node.
-# Nilai = -(posisi kaki di sel 600x1400 - 700), diukur dari CHR-01_Eira.png.
 const FEET_OFFSETS: Dictionary = {
 	"down": Vector2(0, -546),
 	"up": Vector2(0, -502),
@@ -45,13 +43,25 @@ func _physics_process(_delta: float) -> void:
 	move_and_slide()
 
 	var is_moving: bool = movement_direction != Vector2.ZERO
+
 	if is_moving:
 		_update_facing(movement_direction)
+
 	_update_animation(is_moving)
 
-	if Input.is_action_just_pressed("interact"):
-		InteractionManager.interact()
-		
+
+func _unhandled_input(event: InputEvent) -> void:
+	if not event.is_action_pressed("interact"):
+		return
+
+	# Saat dialog aktif, DialogueUI yang menangani tombol interaksi.
+	if DialogueManager.is_dialogue_active:
+		return
+
+	InteractionManager.interact()
+	get_viewport().set_input_as_handled()
+
+
 func _update_facing(direction: Vector2) -> void:
 	var has_horizontal: bool = absf(direction.x) > 0.01
 	var has_vertical: bool = absf(direction.y) > 0.01
@@ -60,7 +70,6 @@ func _update_facing(direction: Vector2) -> void:
 	var vertical_facing: String = "down" if direction.y > 0.0 else "up"
 
 	if has_horizontal and has_vertical:
-		# Diagonal: pertahankan sumbu hadap sebelumnya supaya tidak berkedip.
 		if facing == "left" or facing == "right":
 			facing = horizontal_facing
 		else:
@@ -76,8 +85,10 @@ func _update_animation(is_moving: bool) -> void:
 	var animation_name: String = prefix + facing
 
 	sprite.offset = FEET_OFFSETS[facing]
+
 	if sprite.animation != animation_name:
 		sprite.play(animation_name)
+
 
 func _on_area_entered(area: Area2D) -> void:
 	if area.has_method("interact"):

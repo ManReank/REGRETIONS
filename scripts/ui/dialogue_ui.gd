@@ -4,31 +4,254 @@ extends Control
 @onready var dialogue_panel: PanelContainer = $DialoguePanel
 @onready var dialogue_text: Label = $DialoguePanel/DialogueText
 
+const PANEL_TOP: float = -130.0
+const PANEL_BOTTOM: float = -30.0
+
+const FONT_SIZE: int = 24
+const NORMAL_TEXT: Color = Color(0.85, 0.85, 0.85)
+const SELECTED_TEXT: Color = Color.WHITE
+const OUTLINE_COLOR: Color = Color.WHITE
+
+var content_container: VBoxContainer
+var choice_container: VBoxContainer
+
+var choice_ids: Array[String] = []
+var choice_rows: Array[PanelContainer] = []
+var choice_markers: Array[Label] = []
+var choice_labels: Array[Label] = []
+
+var selected_choice_index: int = 0
+
 
 func _ready() -> void:
+	_setup_layout()
+	_setup_choice_ui()
+
 	dialogue_panel.hide()
 
-	DialogueManager.dialogue_started.connect(_on_dialogue_started)
-	DialogueManager.dialogue_line_changed.connect(_on_dialogue_line_changed)
-	DialogueManager.dialogue_finished.connect(_on_dialogue_finished)
+	DialogueManager.dialogue_started.connect(
+		_on_dialogue_started
+	)
+	DialogueManager.dialogue_line_changed.connect(
+		_on_dialogue_line_changed
+	)
+	DialogueManager.dialogue_finished.connect(
+		_on_dialogue_finished
+	)
+	DialogueManager.choices_started.connect(
+		_on_choices_started
+	)
+
+
+func _setup_layout() -> void:
+	dialogue_panel.anchor_left = 0.0
+	dialogue_panel.anchor_top = 1.0
+	dialogue_panel.anchor_right = 1.0
+	dialogue_panel.anchor_bottom = 1.0
+
+	dialogue_panel.offset_left = 40.0
+	dialogue_panel.offset_right = -40.0
+	dialogue_panel.offset_top = PANEL_TOP
+	dialogue_panel.offset_bottom = PANEL_BOTTOM
+
+
+func _setup_choice_ui() -> void:
+	content_container = VBoxContainer.new()
+	content_container.name = "Content"
+	content_container.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	content_container.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	content_container.add_theme_constant_override("separation", 2)
+
+	dialogue_panel.remove_child(dialogue_text)
+	dialogue_panel.add_child(content_container)
+	content_container.add_child(dialogue_text)
+
+	dialogue_text.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	dialogue_text.autowrap_mode = TextServer.AUTOWRAP_WORD
+
+	choice_container = VBoxContainer.new()
+	choice_container.name = "ChoiceContainer"
+	choice_container.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	choice_container.add_theme_constant_override("separation", 2)
+	content_container.add_child(choice_container)
+
+	choice_container.hide()
 
 
 func _unhandled_input(event: InputEvent) -> void:
 	if not DialogueManager.is_dialogue_active:
 		return
 
-	if event.is_action_pressed("ui_accept"):
+	if DialogueManager.is_choice_active:
+		if event.is_action_pressed("move_up"):
+			_move_selection(-1)
+			get_viewport().set_input_as_handled()
+			return
+
+		if event.is_action_pressed("move_down"):
+			_move_selection(1)
+			get_viewport().set_input_as_handled()
+			return
+
+		if event.is_action_pressed("interact"):
+			_confirm_selection()
+			get_viewport().set_input_as_handled()
+			return
+
+	elif event.is_action_pressed("interact"):
 		DialogueManager.next_line()
 		get_viewport().set_input_as_handled()
 
 
 func _on_dialogue_started() -> void:
+	_clear_choice_rows()
+
+	dialogue_text.show()
+	choice_container.hide()
 	dialogue_panel.show()
 
 
 func _on_dialogue_line_changed(text: String) -> void:
-	dialogue_text.text = text
+	dialogue_text.text = text.trim_prefix("Eira: ")
+
+
+func _on_choices_started(
+	_prompt: String,
+	choices: Dictionary
+) -> void:
+	_clear_choice_rows()
+
+	selected_choice_index = 0
+	dialogue_text.hide()
+
+	var shuffled_ids: Array[String] = []
+
+	for choice_id in choices:
+		shuffled_ids.append(str(choice_id))
+
+	shuffled_ids.shuffle()
+
+	for choice_id in shuffled_ids:
+		choice_ids.append(choice_id)
+		_create_choice_row(str(choices[choice_id]))
+
+	choice_container.show()
+	_update_selection_visual()
+	dialogue_panel.show()
+
+
+func _create_choice_row(choice_text: String) -> void:
+	var row := PanelContainer.new()
+	row.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	row.custom_minimum_size = Vector2(0, 26)
+	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+
+	var row_content := HBoxContainer.new()
+	row_content.add_theme_constant_override("separation", 8)
+	row_content.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	row.add_child(row_content)
+
+	var marker := Label.new()
+	marker.text = ""
+	marker.custom_minimum_size = Vector2(20, 0)
+	marker.add_theme_font_size_override("font_size", FONT_SIZE)
+	marker.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	row_content.add_child(marker)
+
+	var label := Label.new()
+	label.text = choice_text
+	label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	label.autowrap_mode = TextServer.AUTOWRAP_WORD
+	label.add_theme_font_size_override("font_size", FONT_SIZE)
+	label.add_theme_color_override("font_color", NORMAL_TEXT)
+	label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	row_content.add_child(label)
+
+	choice_container.add_child(row)
+
+	choice_rows.append(row)
+	choice_markers.append(marker)
+	choice_labels.append(label)
+
+
+func _move_selection(direction: int) -> void:
+	if choice_ids.is_empty():
+		return
+
+	selected_choice_index += direction
+
+	if selected_choice_index < 0:
+		selected_choice_index = choice_ids.size() - 1
+	elif selected_choice_index >= choice_ids.size():
+		selected_choice_index = 0
+
+	_update_selection_visual()
+
+
+func _update_selection_visual() -> void:
+	for i in range(choice_rows.size()):
+		var selected: bool = i == selected_choice_index
+
+		var style := StyleBoxFlat.new()
+		style.bg_color = Color.TRANSPARENT
+		style.set_corner_radius_all(0)
+
+		if selected:
+			style.set_border_width_all(1)
+			style.border_color = OUTLINE_COLOR
+
+		style.content_margin_left = 4.0
+		style.content_margin_right = 4.0
+		style.content_margin_top = 0.0
+		style.content_margin_bottom = 0.0
+
+		choice_rows[i].add_theme_stylebox_override(
+			"panel",
+			style
+		)
+
+		choice_markers[i].text = "▶" if selected else ""
+
+		choice_markers[i].add_theme_color_override(
+			"font_color",
+			SELECTED_TEXT
+		)
+
+		choice_labels[i].add_theme_color_override(
+			"font_color",
+			SELECTED_TEXT if selected else NORMAL_TEXT
+		)
+
+
+func _confirm_selection() -> void:
+	if choice_ids.is_empty():
+		return
+
+	DialogueManager.select_choice(
+		choice_ids[selected_choice_index]
+	)
+
+
+func _clear_choice_rows() -> void:
+	if choice_container == null:
+		return
+
+	for child in choice_container.get_children():
+		choice_container.remove_child(child)
+		child.queue_free()
+
+	choice_rows.clear()
+	choice_markers.clear()
+	choice_labels.clear()
+	choice_ids.clear()
 
 
 func _on_dialogue_finished() -> void:
+	if DialogueManager.is_dialogue_active:
+		return
+
+	_clear_choice_rows()
+
+	dialogue_text.show()
+	choice_container.hide()
 	dialogue_panel.hide()

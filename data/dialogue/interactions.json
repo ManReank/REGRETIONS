@@ -1,5 +1,5 @@
 {
-	"7": {
+	"mirror": {
 		"default": [
 			"Eira berdiri di hadapan sebuah cermin.",
 			"Pantulan itu terlihat begitu asing.",
@@ -12,12 +12,12 @@
 			"Belum bisa tidur. Masih ada yang belum diperiksa."
 		]
 	},
-	"1": {
+	"flower_wreath": {
 		"default": [
 			"BUNGA LAYU JIR"
 			]
 	},
-	"Door": {
+	"door": {
 		"default": [
 			"EBERBERBEBR"
 		]
