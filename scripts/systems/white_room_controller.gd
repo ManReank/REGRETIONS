@@ -5,7 +5,6 @@ var object_nodes: Dictionary = {}
 
 
 func _ready() -> void:
-	# Referensi objek yang sudah tersedia di WhiteRoom.
 	object_nodes = {
 		"flower_wreath": get_node_or_null(
 			"WorldObjects/Interactables/FlowerWreath"
@@ -15,20 +14,32 @@ func _ready() -> void:
 		)
 	}
 
-	# Sembunyikan semua objek sebelum state hari diterapkan.
-	for object_node in object_nodes.values():
-		if object_node != null:
-			object_node.visible = false
-
 	RoomStateManager.room_state_changed.connect(
 		_on_room_state_changed
 	)
 
-	# Terapkan state jika sudah tersedia.
-	var current_state := RoomStateManager.get_current_room_state()
+	var current_state: Dictionary = (
+		RoomStateManager.get_current_room_state()
+	)
 
 	if not current_state.is_empty():
 		_apply_room_state(current_state)
+	else:
+		_set_all_objects_inactive()
+
+
+func _set_all_objects_inactive() -> void:
+	for object_id in object_nodes:
+		var object_node: Node = object_nodes[object_id]
+
+		if not is_instance_valid(object_node):
+			continue
+
+		object_node.visible = false
+
+		if object_node is Area2D:
+			object_node.set_deferred("monitoring", false)
+			object_node.set_deferred("monitorable", false)
 
 
 func _on_room_state_changed(
@@ -45,12 +56,18 @@ func _apply_room_state(state: Dictionary) -> void:
 	)
 
 	for object_id in object_nodes:
-		var object_node: CanvasItem = object_nodes[object_id]
+		var object_node: Node = object_nodes[object_id]
 
-		if object_node == null:
+		if not is_instance_valid(object_node):
 			continue
 
-		object_node.visible = visible_objects.has(object_id)
+		var is_active: bool = visible_objects.has(object_id)
+
+		object_node.visible = is_active
+
+		if object_node is Area2D:
+			object_node.set_deferred("monitoring", is_active)
+			object_node.set_deferred("monitorable", is_active)
 
 	print(
 		"WhiteRoom updated. Day: ",
