@@ -102,16 +102,16 @@ y_sort_enabled = true
 [node name="Mirror" parent="WorldObjects/Interactables" unique_id=297100894 instance=ExtResource("2_e61mm")]
 position = Vector2(150, 320)
 scale = Vector2(0.4, 0.4)
-object_id = "Mirror"
+object_id = "7"
 
 [node name="Flower" parent="WorldObjects/Interactables" unique_id=1253956523 instance=ExtResource("4_smdds")]
 position = Vector2(530, 339)
 scale = Vector2(0.7, 0.7)
-object_id = "Flower"
+object_id = "1"
 
 [node name="Clothes" parent="WorldObjects/Interactables" unique_id=1823148452 instance=ExtResource("12_8xwrs")]
 position = Vector2(485, 330)
-object_id = "Clothes"
+object_id = "2"
 
 [node name="Decorations" type="Node2D" parent="WorldObjects" unique_id=1332493937]
 visible = false
