@@ -2,21 +2,25 @@
 
 [ext_resource type="Texture2D" uid="uid://osn85wn3pat" path="res://assets/environment/Preview Floor Tileset 24 x 36.png" id="1_e61mm"]
 [ext_resource type="PackedScene" uid="uid://d12x6e6tsbduv" path="res://scenes/eira/eira.tscn" id="1_od50t"]
+[ext_resource type="Texture2D" uid="uid://dyeqt6k22gjj1" path="res://assets/blackhole.png" id="2_4rex6"]
+[ext_resource type="PackedScene" uid="uid://d1w75cslpj552" path="res://scenes/furniture/Door.tscn" id="2_88utd"]
 [ext_resource type="PackedScene" uid="uid://v623g2onj1fk" path="res://scenes/interactables/mirror.tscn" id="2_e61mm"]
+[ext_resource type="Texture2D" uid="uid://ne6n4okllu8d" path="res://assets/environment/derived/Pagar Kanan.png" id="2_kduqm"]
 [ext_resource type="PackedScene" uid="uid://ha1egntwolxc" path="res://scenes/furniture/bed.tscn" id="2_smdds"]
+[ext_resource type="Texture2D" uid="uid://ogdwi8wp6q04" path="res://assets/environment/derived/Pagar Kiri.png" id="3_tfgyh"]
 [ext_resource type="PackedScene" uid="uid://dgkebhf7fpnve" path="res://scenes/interactables/flower_wreath.tscn" id="4_smdds"]
+[ext_resource type="Texture2D" uid="uid://dpdt4pkwmiiy" path="res://assets/environment/ENV-06 Metal Bars 96x96 (1).png" id="4_tfgyh"]
+[ext_resource type="PackedScene" uid="uid://ubdhwj6jmdkr" path="res://scenes/furniture/Sink.tscn" id="7_ercdp"]
+[ext_resource type="PackedScene" uid="uid://bgmb2vh06pqhs" path="res://scenes/furniture/Table.tscn" id="8_wh18a"]
+[ext_resource type="PackedScene" uid="uid://cdlue7cadcteu" path="res://scenes/interactables/Knife.tscn" id="12_8xwrs"]
 [ext_resource type="Texture2D" uid="uid://do4g4gjyyjorv" path="res://assets/environment/Noda Darah 1.png" id="env_bloodstaindecal1"]
 [ext_resource type="Texture2D" uid="uid://bb3ndolp5m61k" path="res://assets/environment/Noda Darah 2.png" id="env_bloodstaindecal2"]
 [ext_resource type="Texture2D" uid="uid://b1srdd7gstqgh" path="res://assets/environment/Noda Darah 3.png" id="env_bloodstaindecal3"]
 [ext_resource type="Texture2D" uid="uid://cv4txat64nhe" path="res://assets/environment/Noda Darah 4.png" id="env_bloodstaindecal4"]
 [ext_resource type="Texture2D" uid="uid://dce7k88fqxpnt" path="res://assets/environment/Noda Darah 5.png" id="env_bloodstaindecal5"]
 [ext_resource type="Texture2D" uid="uid://cl5mrv83a06ob" path="res://assets/environment/Noda Darah 6.png" id="env_bloodstaindecal6"]
-[ext_resource type="Texture2D" uid="uid://dyr3qglkiqhpp" path="res://assets/environment/ENV _03 Metal Door 01.png.png" id="env_metaldoor01"]
-[ext_resource type="Texture2D" uid="uid://dgng2nwro7bly" path="res://assets/environment/ENV _03 Metal Door 02.png.png" id="env_metaldoor02"]
 [ext_resource type="Texture2D" uid="uid://dx612qp1u1ymq" path="res://assets/environment/Coretan Merah 1.png" id="env_redscribbledecal1"]
 [ext_resource type="Texture2D" uid="uid://dva3wau4fh724" path="res://assets/environment/Coretan Merah 2.png" id="env_redscribbledecal2"]
-[ext_resource type="Texture2D" uid="uid://c3f8cox7yaqrc" path="res://assets/environment/ENV_05 Sink 01.png.png" id="env_sink01"]
-[ext_resource type="Texture2D" uid="uid://db8egorbd5ubl" path="res://assets/environment/ENV_05 Sink 02.png.png" id="env_sink02"]
 
 [node name="WhiteRoom" type="Node2D" unique_id=844027306]
 y_sort_enabled = true
@@ -24,13 +28,48 @@ y_sort_enabled = true
 [node name="Ground" type="Node2D" parent="." unique_id=1210889622]
 
 [node name="Floor" type="Sprite2D" parent="Ground" unique_id=998048861]
-position = Vector2(659, 284)
+position = Vector2(493.00003, 185.00002)
 scale = Vector2(0.2, 0.2)
+skew = -0.061086524
 texture = ExtResource("1_e61mm")
 
-[node name="Floor2" type="Sprite2D" parent="Ground" unique_id=1658446565]
-position = Vector2(1041.5, 142)
-scale = Vector2(469.00003, 278.00003)
+[node name="Blackhole" type="Sprite2D" parent="Ground" unique_id=1384960260]
+position = Vector2(718, 165)
+scale = Vector2(5.1118793, 4.8040924)
+skew = -1.0576694
+texture = ExtResource("2_4rex6")
+
+[node name="Blackhole2" type="Sprite2D" parent="Ground" unique_id=1428151747]
+position = Vector2(-51.000023, 210)
+scale = Vector2(5.1246347, 4.8040924)
+skew = 1.0576695
+texture = ExtResource("2_4rex6")
+
+[node name="Blackhole3" type="Sprite2D" parent="Ground" unique_id=1477460768]
+position = Vector2(733, 601)
+scale = Vector2(4.3772388, 5.5994787)
+skew = 0.9773844
+texture = ExtResource("2_4rex6")
+
+[node name="Blackhole4" type="Sprite2D" parent="Ground" unique_id=74623781]
+position = Vector2(-16.000011, 580)
+scale = Vector2(4.8342476, 6.193713)
+skew = -1.0471976
+texture = ExtResource("2_4rex6")
+
+[node name="Wall (Right)" type="Sprite2D" parent="Ground" unique_id=1658446565]
+position = Vector2(515, 220)
+scale = Vector2(0.06, 0.06)
+texture = ExtResource("2_kduqm")
+
+[node name="Wall (left)" type="Sprite2D" parent="Ground" unique_id=45387861]
+position = Vector2(246, 229)
+scale = Vector2(0.06, 0.06)
+texture = ExtResource("3_tfgyh")
+
+[node name="Metal Bar" type="Sprite2D" parent="Ground" unique_id=1088566017]
+position = Vector2(259, 225)
+texture = ExtResource("4_tfgyh")
 
 [node name="WorldObjects" type="Node2D" parent="." unique_id=425917522]
 y_sort_enabled = true
@@ -38,52 +77,36 @@ y_sort_enabled = true
 [node name="Furniture" type="Node2D" parent="WorldObjects" unique_id=2097136642]
 y_sort_enabled = true
 
+[node name="Door" parent="WorldObjects/Furniture" unique_id=116703087 instance=ExtResource("2_88utd")]
+position = Vector2(449, 249)
+scale = Vector2(0.5, 0.5)
+skew = 0.02617991
+
 [node name="Bed" parent="WorldObjects/Furniture" unique_id=996731395 instance=ExtResource("2_smdds")]
-position = Vector2(601, 363)
+position = Vector2(552, 407.00003)
 scale = Vector2(0.6, 0.6)
 
-[node name="Bed2" parent="WorldObjects/Furniture" unique_id=116703087 instance=ExtResource("2_smdds")]
-visible = false
-position = Vector2(601, 363)
-scale = Vector2(0.6, 0.6)
+[node name="Sink" parent="WorldObjects/Furniture" unique_id=465847282 instance=ExtResource("7_ercdp")]
+position = Vector2(183, 357)
+scale = Vector2(0.4, 0.4)
 
-[node name="MetalDoor01" type="Sprite2D" parent="WorldObjects/Furniture" unique_id=391269538]
-position = Vector2(416.99997, 232)
-scale = Vector2(0.07, 0.07)
-texture = ExtResource("env_metaldoor01")
-offset = Vector2(-8, -963)
-
-[node name="MetalDoor02" type="Sprite2D" parent="WorldObjects/Furniture" unique_id=1039297718]
-position = Vector2(997, 345)
-scale = Vector2(1e-05, 1e-05)
-texture = ExtResource("env_metaldoor02")
-offset = Vector2(138, -963)
-
-[node name="Sink01" type="Sprite2D" parent="WorldObjects/Furniture" unique_id=951162669]
-position = Vector2(186, 389)
-scale = Vector2(0.033, 0.033)
-texture = ExtResource("env_sink01")
-offset = Vector2(0, -805)
-
-[node name="Sink02" type="Sprite2D" parent="WorldObjects/Furniture" unique_id=908070082]
-visible = false
-position = Vector2(1006, 288)
-scale = Vector2(0.08, 0.08)
-texture = ExtResource("env_sink02")
-offset = Vector2(105, -746)
+[node name="Table" parent="WorldObjects/Furniture" unique_id=1491370561 instance=ExtResource("8_wh18a")]
+position = Vector2(528, 338)
+scale = Vector2(0.5, 0.5)
 
 [node name="Interactables" type="Node2D" parent="WorldObjects" unique_id=373447528]
 y_sort_enabled = true
 
 [node name="Mirror" parent="WorldObjects/Interactables" unique_id=297100894 instance=ExtResource("2_e61mm")]
-position = Vector2(157, 346)
+position = Vector2(150, 320)
 scale = Vector2(0.4, 0.4)
 
-[node name="Area2D" type="Area2D" parent="WorldObjects/Interactables" unique_id=202638315]
-
 [node name="FlowerWreath" parent="WorldObjects/Interactables" unique_id=1253956523 instance=ExtResource("4_smdds")]
-position = Vector2(561, 313)
+position = Vector2(530, 339)
 scale = Vector2(0.7, 0.7)
+
+[node name="Knife" parent="WorldObjects/Interactables" unique_id=1823148452 instance=ExtResource("12_8xwrs")]
+position = Vector2(485, 330)
 
 [node name="Decorations" type="Node2D" parent="WorldObjects" unique_id=1332493937]
 visible = false
@@ -140,7 +163,7 @@ offset = Vector2(63, -747)
 y_sort_enabled = true
 
 [node name="Eira" parent="Characters" unique_id=819956635 instance=ExtResource("1_od50t")]
-position = Vector2(436, 323)
+position = Vector2(339.00003, 349)
 scale = Vector2(0.6, 0.6)
 
 [node name="NPCs" type="Node2D" parent="Characters" unique_id=1470480740]
@@ -148,6 +171,7 @@ scale = Vector2(0.6, 0.6)
 [node name="Lighting" type="Node2D" parent="." unique_id=23520138]
 
 [node name="Foreground" type="Node2D" parent="." unique_id=1076815780]
+position = Vector2(233, 343)
 
 [node name="RoomBounds" type="StaticBody2D" parent="." unique_id=1212725919]
 visible = false
@@ -156,4 +180,4 @@ position = Vector2(640, 380)
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="RoomBounds" unique_id=438238916]
 position = Vector2(-123, -51)
 build_mode = 1
-polygon = PackedVector2Array(-79, -125, 153, 20, -153, 217, -387, 75)
+polygon = PackedVector2Array(-142, -74, 95, 66, -125, 220, -381, 67)

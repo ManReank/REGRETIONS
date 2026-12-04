@@ -15,6 +15,11 @@
 	"flower_wreath": {
 		"default": [
 			"BUNGA LAYU JIR"
+			]
+	},
+	"Door": {
+		"default": [
+			"EBERBERBEBR"
 		]
 	}
 }
