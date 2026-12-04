@@ -21,6 +21,8 @@ RoomStateManager="*uid://ciahtmuu0ijmc"
 InteractionManager="*uid://dppo7f5801w83"
 DialogueManager="*uid://cerdek2v243j4"
 DayProgress="*uid://gju1gjr55egy"
+InterpretationManager="*uid://cfhgde017ua50"
+FragmentManager="*uid://da5bn4lfpgk2y"
 
 [display]
 

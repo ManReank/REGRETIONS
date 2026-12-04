@@ -6,7 +6,6 @@ signal dialogue_finished
 
 const INTERACTIONS_PATH: String = "res://data/dialogue/interactions.json"
 # Objek yang menjalankan aksi (bukan dialog biasa), ditangani sistem lain.
-const ACTION_OBJECTS: Array[String] = ["bed"]
 
 var dialogue_lines: Array[String] = []
 var current_line_index: int = 0
@@ -17,7 +16,6 @@ var interaction_data: Dictionary = {}
 
 func _ready() -> void:
 	_load_interaction_data()
-	InteractionManager.interaction_triggered.connect(_on_interaction_triggered)
 
 
 func _load_interaction_data() -> void:
@@ -79,14 +77,3 @@ func finish_dialogue() -> void:
 	current_line_index = 0
 
 	dialogue_finished.emit()
-
-
-func _on_interaction_triggered(object_id: String) -> void:
-	if ACTION_OBJECTS.has(object_id):
-		return
-	var lines: Array[String] = get_interaction_lines(object_id, GameManager.current_day)
-	if lines.is_empty():
-		push_warning("Tidak ada dialog untuk objek: " + object_id)
-		return
-
-	start_dialogue(lines)

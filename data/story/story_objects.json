@@ -1,0 +1,100 @@
+{
+  "flower_wreath": {
+    "day": 1,
+    "first_interaction": [],
+    "choices": {
+      "denial": "",
+      "self_blame": "",
+      "acceptance": ""
+    },
+    "responses": {
+      "denial": [],
+      "self_blame": [],
+      "acceptance": []
+    }
+  },
+  "baby_clothes": {
+    "day": 2,
+    "first_interaction": [],
+    "choices": {
+      "denial": "",
+      "self_blame": "",
+      "acceptance": ""
+    },
+    "responses": {
+      "denial": [],
+      "self_blame": [],
+      "acceptance": []
+    }
+  },
+  "knife": {
+    "day": 3,
+    "first_interaction": [],
+    "choices": {
+      "denial": "",
+      "self_blame": "",
+      "acceptance": ""
+    },
+    "responses": {
+      "denial": [],
+      "self_blame": [],
+      "acceptance": []
+    }
+  },
+  "blood_stain": {
+    "day": 4,
+    "first_interaction": [],
+    "choices": {
+      "denial": "",
+      "self_blame": "",
+      "acceptance": ""
+    },
+    "responses": {
+      "denial": [],
+      "self_blame": [],
+      "acceptance": []
+    }
+  },
+  "wedding_ring": {
+    "day": 5,
+    "first_interaction": [],
+    "choices": {
+      "denial": "",
+      "self_blame": "",
+      "acceptance": ""
+    },
+    "responses": {
+      "denial": [],
+      "self_blame": [],
+      "acceptance": []
+    }
+  },
+  "red_scribble": {
+    "day": 6,
+    "first_interaction": [],
+    "choices": {
+      "denial": "",
+      "self_blame": "",
+      "acceptance": ""
+    },
+    "responses": {
+      "denial": [],
+      "self_blame": [],
+      "acceptance": []
+    }
+  },
+  "mirror": {
+    "day": 7,
+    "first_interaction": [],
+    "choices": {
+      "denial": "",
+      "self_blame": "",
+      "acceptance": ""
+    },
+    "responses": {
+      "denial": [],
+      "self_blame": [],
+      "acceptance": []
+    }
+  }
+}

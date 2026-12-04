@@ -19,7 +19,7 @@ polygon = PackedVector2Array(-54, 0, 29, 36, 30, -53, -47, -88)
 
 [node name="SleepArea" type="Area2D" parent="." unique_id=222196634]
 script = ExtResource("2_fp32g")
-object_id = "Door"
+object_id = "door"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="SleepArea" unique_id=103370508]
 position = Vector2(-23.5625, 4.625)

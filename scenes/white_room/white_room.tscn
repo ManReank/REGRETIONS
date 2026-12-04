@@ -13,7 +13,7 @@
 [ext_resource type="Texture2D" uid="uid://dpdt4pkwmiiy" path="res://assets/environment/ENV-06 Metal Bars 96x96 (1).png" id="4_tfgyh"]
 [ext_resource type="PackedScene" uid="uid://ubdhwj6jmdkr" path="res://scenes/furniture/Sink.tscn" id="7_ercdp"]
 [ext_resource type="PackedScene" uid="uid://bgmb2vh06pqhs" path="res://scenes/furniture/Table.tscn" id="8_wh18a"]
-[ext_resource type="PackedScene" uid="uid://cdlue7cadcteu" path="res://scenes/interactables/Knife.tscn" id="12_8xwrs"]
+[ext_resource type="PackedScene" uid="uid://cdlue7cadcteu" path="res://scenes/interactables/baby_clothes.tscn" id="12_8xwrs"]
 [ext_resource type="Texture2D" uid="uid://do4g4gjyyjorv" path="res://assets/environment/Noda Darah 1.png" id="env_bloodstaindecal1"]
 [ext_resource type="Texture2D" uid="uid://bb3ndolp5m61k" path="res://assets/environment/Noda Darah 2.png" id="env_bloodstaindecal2"]
 [ext_resource type="Texture2D" uid="uid://b1srdd7gstqgh" path="res://assets/environment/Noda Darah 3.png" id="env_bloodstaindecal3"]
@@ -102,16 +102,16 @@ y_sort_enabled = true
 [node name="Mirror" parent="WorldObjects/Interactables" unique_id=297100894 instance=ExtResource("2_e61mm")]
 position = Vector2(150, 320)
 scale = Vector2(0.4, 0.4)
-object_id = "7"
+object_id = "mirror"
 
 [node name="Flower" parent="WorldObjects/Interactables" unique_id=1253956523 instance=ExtResource("4_smdds")]
 position = Vector2(530, 339)
 scale = Vector2(0.7, 0.7)
-object_id = "1"
+object_id = "flower_wreath"
 
 [node name="Clothes" parent="WorldObjects/Interactables" unique_id=1823148452 instance=ExtResource("12_8xwrs")]
-position = Vector2(485, 330)
-object_id = "2"
+position = Vector2(284, 329)
+object_id = "baby_clothes"
 
 [node name="Decorations" type="Node2D" parent="WorldObjects" unique_id=1332493937]
 visible = false
