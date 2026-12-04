@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://c2h052rdaktnm"]
 
 [ext_resource type="Texture2D" uid="uid://osn85wn3pat" path="res://assets/environment/Preview Floor Tileset 24 x 36.png" id="1_e61mm"]
+[ext_resource type="Script" uid="uid://bak8465gt81ps" path="res://scripts/systems/white_room_controller.gd" id="1_ercdp"]
 [ext_resource type="PackedScene" uid="uid://d12x6e6tsbduv" path="res://scenes/eira/eira.tscn" id="1_od50t"]
 [ext_resource type="Texture2D" uid="uid://dyeqt6k22gjj1" path="res://assets/blackhole.png" id="2_4rex6"]
 [ext_resource type="PackedScene" uid="uid://d1w75cslpj552" path="res://scenes/furniture/Door.tscn" id="2_88utd"]
@@ -24,6 +25,7 @@
 
 [node name="WhiteRoom" type="Node2D" unique_id=844027306]
 y_sort_enabled = true
+script = ExtResource("1_ercdp")
 
 [node name="Ground" type="Node2D" parent="." unique_id=1210889622]
 

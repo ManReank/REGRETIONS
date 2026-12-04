@@ -2,8 +2,6 @@ extends Area2D
 
 signal interacted(object_id: String)
 
-# Semua objek yang bisa diperiksa berada di layer 2.
-# Area interaksi Eira mencari layer ini.
 const INTERACTABLE_LAYER: int = 2
 
 @export var object_id: String = "unknown"

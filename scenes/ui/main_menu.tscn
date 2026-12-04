@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://1dxyxoehjfhb"]
 
-[ext_resource type="Script" uid="uid://xbx874vgv3a1" path="res://scripts/ui/main_menu.gd" id="1_script"]
+[ext_resource type="Script" uid="uid://bg1sooj7cf73n" path="res://scripts/ui/main_menu.gd" id="1_script"]
 [ext_resource type="Texture2D" uid="uid://bnmqomnw5rgue" path="res://assets/ui/Title.png" id="2_title"]
 [ext_resource type="Texture2D" uid="uid://d26k2p2ame40j" path="res://assets/ui/ASSET GAME (28).png" id="3_buttons"]
 [ext_resource type="Texture2D" uid="uid://dyhmci2nty4ur" path="res://assets/ui/UI.png" id="4_ui_panel"]
@@ -238,6 +238,125 @@ theme_override_font_sizes/font_size = 20
 text = "BACK"
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="WarningOverlay" type="Control" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Backdrop" type="ColorRect" parent="WarningOverlay"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.02, 0.02, 0.03, 0.85)
+
+[node name="Center" type="CenterContainer" parent="WarningOverlay"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="WarningPanel" type="Control" parent="WarningOverlay/Center"]
+custom_minimum_size = Vector2(720, 400)
+layout_mode = 2
+
+[node name="PanelFrame" type="TextureRect" parent="WarningOverlay/Center/WarningPanel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("AtlasTexture_credit_panel")
+expand_mode = 1
+
+[node name="ContentMargin" type="MarginContainer" parent="WarningOverlay/Center/WarningPanel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 64
+theme_override_constants/margin_top = 48
+theme_override_constants/margin_right = 64
+theme_override_constants/margin_bottom = 48
+
+[node name="WarningVBox" type="VBoxContainer" parent="WarningOverlay/Center/WarningPanel/ContentMargin"]
+layout_mode = 2
+theme_override_constants/separation = 24
+alignment = 1
+
+[node name="WarningTitle" type="Label" parent="WarningOverlay/Center/WarningPanel/ContentMargin/WarningVBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.92, 0.94, 0.95, 1)
+theme_override_font_sizes/font_size = 30
+text = "PERINGATAN"
+horizontal_alignment = 1
+
+[node name="WarningText" type="Label" parent="WarningOverlay/Center/WarningPanel/ContentMargin/WarningVBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.75, 0.79, 0.81, 1)
+theme_override_font_sizes/font_size = 19
+text = "REGRETIONS tidak menyediakan fitur Continue. Setiap permainan dimulai dari awal.\n\nUntuk pengalaman bermain yang optimal, disarankan menggunakan headset."
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="Buttons" type="HBoxContainer" parent="WarningOverlay/Center/WarningPanel/ContentMargin/WarningVBox"]
+layout_mode = 2
+theme_override_constants/separation = 24
+alignment = 1
+
+[node name="BackButton" type="TextureButton" parent="WarningOverlay/Center/WarningPanel/ContentMargin/WarningVBox/Buttons"]
+custom_minimum_size = Vector2(220, 52)
+layout_mode = 2
+texture_normal = SubResource("AtlasTexture_btn_credit")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="WarningOverlay/Center/WarningPanel/ContentMargin/WarningVBox/Buttons/BackButton"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.08, 0.09, 0.11, 1)
+theme_override_font_sizes/font_size = 20
+text = "KEMBALI"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="StartButton" type="TextureButton" parent="WarningOverlay/Center/WarningPanel/ContentMargin/WarningVBox/Buttons"]
+custom_minimum_size = Vector2(220, 52)
+layout_mode = 2
+texture_normal = SubResource("AtlasTexture_btn_play")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="WarningOverlay/Center/WarningPanel/ContentMargin/WarningVBox/Buttons/StartButton"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.08, 0.09, 0.11, 1)
+theme_override_font_sizes/font_size = 20
+text = "MULAI"
+horizontal_alignment = 1
+vertical_alignment = 1
+
 
 [node name="FadeOverlay" type="ColorRect" parent="." unique_id=770623304]
 layout_mode = 1
