@@ -1,3 +1,4 @@
+
 extends Control
 
 const GAME_SCENE_PATH: String = "res://scenes/main/main.tscn"
@@ -11,8 +12,14 @@ const COLOR_PRESSED: Color = Color(0.84, 0.78, 0.8, 1.0)
 @onready var play_button: TextureButton = $MenuMargin/MenuContent/ButtonsBox/PlayButton
 @onready var credit_button: TextureButton = $MenuMargin/MenuContent/ButtonsBox/CreditButton
 @onready var exit_button: TextureButton = $MenuMargin/MenuContent/ButtonsBox/ExitButton
+
 @onready var credit_overlay: Control = $CreditOverlay
 @onready var close_credit_button: TextureButton = $CreditOverlay/Center/CreditPanel/ContentMargin/CreditVBox/CloseCenter/CloseButton
+
+@onready var warning_overlay: Control = $WarningOverlay
+@onready var warning_start_button: TextureButton = $WarningOverlay/Center/WarningPanel/ContentMargin/WarningVBox/Buttons/StartButton
+@onready var warning_back_button: TextureButton = $WarningOverlay/Center/WarningPanel/ContentMargin/WarningVBox/Buttons/BackButton
+
 @onready var fade_overlay: ColorRect = $FadeOverlay
 
 var _is_transitioning: bool = false
@@ -21,6 +28,7 @@ var _fade_tween: Tween = null
 
 func _ready() -> void:
 	credit_overlay.hide()
+	warning_overlay.hide()
 	fade_overlay.color = Color(0.0, 0.0, 0.0, 1.0)
 
 	play_button.pressed.connect(_on_play_pressed)
@@ -28,7 +36,17 @@ func _ready() -> void:
 	exit_button.pressed.connect(_on_exit_pressed)
 	close_credit_button.pressed.connect(_on_close_credit_pressed)
 
-	for button in [play_button, credit_button, exit_button, close_credit_button]:
+	warning_start_button.pressed.connect(_on_warning_start_pressed)
+	warning_back_button.pressed.connect(_on_warning_back_pressed)
+
+	for button in [
+		play_button,
+		credit_button,
+		exit_button,
+		close_credit_button,
+		warning_start_button,
+		warning_back_button
+	]:
 		_setup_button_feedback(button)
 
 	if OS.has_feature("web"):
@@ -40,16 +58,22 @@ func _ready() -> void:
 
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_WM_GO_BACK_REQUEST:
-		if credit_overlay.visible:
+		if warning_overlay.visible:
+			_on_warning_back_pressed()
+		elif credit_overlay.visible:
 			_on_close_credit_pressed()
 		elif not _is_transitioning:
 			_on_exit_pressed()
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if event.is_action_pressed("ui_cancel") and credit_overlay.visible:
-		_on_close_credit_pressed()
-		get_viewport().set_input_as_handled()
+	if event.is_action_pressed("ui_cancel"):
+		if warning_overlay.visible:
+			_on_warning_back_pressed()
+			get_viewport().set_input_as_handled()
+		elif credit_overlay.visible:
+			_on_close_credit_pressed()
+			get_viewport().set_input_as_handled()
 
 
 func _play_intro() -> void:
@@ -114,8 +138,23 @@ func _on_play_pressed() -> void:
 	if _is_transitioning:
 		return
 
+	warning_overlay.show()
+	warning_start_button.grab_focus()
+
+
+func _on_warning_back_pressed() -> void:
+	warning_overlay.hide()
+	play_button.grab_focus()
+
+
+func _on_warning_start_pressed() -> void:
+	if _is_transitioning:
+		return
+
 	_is_transitioning = true
 	_set_menu_buttons_disabled(true)
+	warning_start_button.disabled = true
+	warning_back_button.disabled = true
 
 	if _fade_tween != null and _fade_tween.is_valid():
 		_fade_tween.kill()
@@ -125,10 +164,13 @@ func _on_play_pressed() -> void:
 	await _fade_tween.finished
 
 	var error: Error = get_tree().change_scene_to_file(GAME_SCENE_PATH)
+
 	if error != OK:
 		push_error("Gagal memuat scene gameplay: %s (error %d)" % [GAME_SCENE_PATH, error])
 		_is_transitioning = false
 		_set_menu_buttons_disabled(false)
+		warning_start_button.disabled = false
+		warning_back_button.disabled = false
 		fade_overlay.color.a = 0.0
 
 

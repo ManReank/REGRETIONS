@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://ck4x7y01w0y5u"
-path="res://.godot/imported/OBJ_02 Baju Bayi.png-ca657f563d039f525f7eb404c712f7d9.ctex"
+uid="uid://bkdds8mt3t2h6"
+path="res://.godot/imported/kursi _96 x 96.png-da7810b8f55e3cffef46f95e5648222f.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/objects/OBJ_02 Baju Bayi.png"
-dest_files=["res://.godot/imported/OBJ_02 Baju Bayi.png-ca657f563d039f525f7eb404c712f7d9.ctex"]
+source_file="res://assets/environment/kursi _96 x 96.png"
+dest_files=["res://.godot/imported/kursi _96 x 96.png-da7810b8f55e3cffef46f95e5648222f.ctex"]
 
 [params]
 
