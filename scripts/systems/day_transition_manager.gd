@@ -1,0 +1,106 @@
+
+extends ColorRect
+
+const FADE_DURATION: float = 1.0
+
+# Narasi pergantian hari akan diisi setelah konten naratif tersedia.
+const DAY_NARRATIVES: Dictionary = {
+	2: ["ketika luka tak pernah terbuka"],
+	3: [],
+	4: [],
+	5: [],
+	6: [],
+	7: []
+}
+
+var transition_active: bool = false
+var waiting_for_narrative: bool = false
+
+
+func _ready() -> void:
+	color = Color(0, 0, 0, 0)
+	mouse_filter = Control.MOUSE_FILTER_IGNORE
+
+	var dialogue_ui: Control = get_parent().get_node(
+		"DialogueUI"
+	)
+	dialogue_ui.z_index = 1
+
+	DayProgress.day_transition_requested.connect(
+		_start_transition
+	)
+
+	DialogueManager.dialogue_finished.connect(
+		_on_dialogue_finished
+	)
+
+
+func _start_transition() -> void:
+	if transition_active:
+		return
+
+	if DialogueManager.is_dialogue_active:
+		return
+
+	transition_active = true
+
+	print(
+		"[DayTransition] Memulai transisi hari ",
+		GameManager.current_day
+	)
+
+	await _fade_to(1.0)
+
+	_show_day_narrative()
+
+
+func _show_day_narrative() -> void:
+	var next_day: int = GameManager.current_day + 1
+	var raw: Variant = DAY_NARRATIVES.get(next_day, [])
+
+	var lines: Array[String] = []
+
+	if raw is Array:
+		for line in raw:
+			lines.append(str(line))
+
+	if lines.is_empty():
+		_advance_day()
+		return
+
+	waiting_for_narrative = true
+	DialogueManager.start_dialogue(lines)
+
+
+func _on_dialogue_finished() -> void:
+	if not waiting_for_narrative:
+		return
+
+	waiting_for_narrative = false
+	_advance_day()
+
+
+func _advance_day() -> void:
+	GameManager.end_day()
+
+	await _fade_to(0.0)
+
+	transition_active = false
+
+	print(
+		"[DayTransition] Transisi selesai. Hari: ",
+		GameManager.current_day
+	)
+
+
+func _fade_to(target_alpha: float) -> void:
+	var tween: Tween = create_tween()
+
+	tween.tween_property(
+		self,
+		"color:a",
+		target_alpha,
+		FADE_DURATION
+	)
+
+	await tween.finished

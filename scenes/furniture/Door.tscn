@@ -1,12 +1,15 @@
+
 [gd_scene format=3 uid="uid://d1w75cslpj552"]
 
 [ext_resource type="Texture2D" uid="uid://dgng2nwro7bly" path="res://assets/environment/ENV _03 Metal Door 02.png.png" id="1_7hses"]
 [ext_resource type="Script" uid="uid://d0inivwfyhyov" path="res://core/interaction/interactable.gd" id="2_fp32g"]
+[ext_resource type="Script" path="res://scripts/systems/door_controller.gd" id="3_door"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_8bkan"]
 size = Vector2(93.125, 148.75)
 
 [node name="Bed" type="StaticBody2D" unique_id=116703087]
+script = ExtResource("3_door")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=2014144641]
 scale = Vector2(0.15, 0.15)
@@ -24,3 +27,4 @@ object_id = "door"
 [node name="CollisionShape2D" type="CollisionShape2D" parent="SleepArea" unique_id=103370508]
 position = Vector2(-23.5625, 4.625)
 shape = SubResource("RectangleShape2D_8bkan")
+

@@ -138,6 +138,8 @@ func _on_choices_started(
 	choice_container.show()
 	_update_selection_visual()
 	dialogue_panel.show()
+	
+	
 
 
 func _create_choice_row(choice_text: String) -> void:

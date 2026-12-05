@@ -7,7 +7,10 @@ var object_nodes: Dictionary = {}
 func _ready() -> void:
 	object_nodes = {
 		"flower_wreath": get_node_or_null(
-			"WorldObjects/Interactables/FlowerWreath"
+			"WorldObjects/Interactables/Flower"
+		),
+		"baby_clothes": get_node_or_null(
+			"WorldObjects/Interactables/Clothes"
 		),
 		"mirror": get_node_or_null(
 			"WorldObjects/Interactables/Mirror"
@@ -18,14 +21,14 @@ func _ready() -> void:
 		_on_room_state_changed
 	)
 
+	_set_all_objects_inactive()
+
 	var current_state: Dictionary = (
 		RoomStateManager.get_current_room_state()
 	)
 
 	if not current_state.is_empty():
 		_apply_room_state(current_state)
-	else:
-		_set_all_objects_inactive()
 
 
 func _set_all_objects_inactive() -> void:
@@ -33,6 +36,10 @@ func _set_all_objects_inactive() -> void:
 		var object_node: Node = object_nodes[object_id]
 
 		if not is_instance_valid(object_node):
+			push_warning(
+				"WhiteRoomController: Node tidak ditemukan: "
+				+ object_id
+			)
 			continue
 
 		object_node.visible = false
