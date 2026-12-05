@@ -43,4 +43,3 @@ func _show_locked_dialogue() -> void:
 		lines.append("Pintunya terkunci.")
 
 	DialogueManager.start_dialogue(lines)
-

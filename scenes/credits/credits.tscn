@@ -1,0 +1,150 @@
+[gd_scene format=3 uid="uid://dr2xa3mp0bnd8"]
+
+[ext_resource type="Script" uid="uid://df6sh67qd74lv" path="res://scripts/ui/credits.gd" id="1_credits"]
+[ext_resource type="Texture2D" uid="uid://crp2oe4u7vqkx" path="res://assets/ui/logo infor.png" id="2_c8xcy"]
+[ext_resource type="Texture2D" uid="uid://dp2ovtd0wnm5" path="res://assets/ui/bg.png" id="2_huu5m"]
+[ext_resource type="Texture2D" uid="uid://04tbxa5bmyp6" path="res://assets/ui/logo uin.png" id="3_8ggla"]
+[ext_resource type="Texture2D" uid="uid://b6a5087mswh4r" path="res://assets/ui/inforce.jpeg" id="3_huu5m"]
+[ext_resource type="AudioStream" uid="uid://pvuw7r6mh0bk" path="res://assets/audio/bgm/bgm menu.wav" id="6_icb2l"]
+
+[node name="Credits" type="Control" unique_id=394191388]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_credits")
+
+[node name="Background" type="TextureRect" parent="." unique_id=356391944]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("2_huu5m")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Dim" type="ColorRect" parent="." unique_id=1092417859]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 0.55)
+
+[node name="LeftColumn2" type="RichTextLabel" parent="Dim" unique_id=1664210263]
+layout_mode = 0
+offset_left = 73.0
+offset_top = 57.0
+offset_right = 326.0
+offset_bottom = 308.0
+size_flags_horizontal = 3
+size_flags_vertical = 4
+mouse_filter = 2
+bbcode_enabled = true
+text = "[font_size=35][b]TARSONO PRODUCTION[/b][/font_size]"
+fit_content = true
+scroll_active = false
+
+[node name="Margin" type="MarginContainer" parent="." unique_id=192169087]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 140
+theme_override_constants/margin_top = 110
+theme_override_constants/margin_right = 140
+theme_override_constants/margin_bottom = 80
+
+[node name="Columns" type="HBoxContainer" parent="Margin" unique_id=505862182]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 120
+
+[node name="LeftColumn" type="RichTextLabel" parent="Margin/Columns" unique_id=661155409]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+mouse_filter = 2
+bbcode_enabled = true
+text = "[font_size=15][color=#bdbdbd]Game Designer[/color][/font_size]
+[font_size=24][b]Aflah Nur Hidayat[/b][/font_size]
+
+[font_size=15][color=#bdbdbd]2D Artist[/color][/font_size]
+[font_size=24][b]Fitri[/b][/font_size]
+
+[font_size=15][color=#bdbdbd]Sound Engineer[/color][/font_size]
+[font_size=24][b]M.Rausyan Fikri[/b][/font_size]
+[font_size=24][b]Maula Kafka Athoya[/b][/font_size]"
+fit_content = true
+scroll_active = false
+
+[node name="RightColumn" type="RichTextLabel" parent="Margin/Columns" unique_id=1359298788]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+mouse_filter = 2
+bbcode_enabled = true
+text = "[font_size=15][color=#bdbdbd]Game Engineer[/color][/font_size]
+[font_size=24][b]Aflah Nur Hidayat[/b][/font_size]
+[font_size=24][b]Yovaris Ranu Ardian[/b][/font_size]
+[font_size=24][b]Faiz Fajar Tri Handoko[/b][/font_size]
+
+
+
+[font_size=15][color=#bdbdbd]Thanks to[/color][/font_size]
+[font_size=24][b]ABSOLUTELY NOBODY[/b][/font_size]
+[font_size=24][b]hehe[/b][/font_size]"
+fit_content = true
+scroll_active = false
+
+[node name="LogoRow" type="HBoxContainer" parent="." unique_id=569807320]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -420.0
+offset_top = 32.0
+offset_right = -32.0
+offset_bottom = 112.0
+grow_horizontal = 0
+mouse_filter = 2
+theme_override_constants/separation = 24
+alignment = 2
+
+[node name="Logo1" type="TextureRect" parent="LogoRow" unique_id=692048359]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("2_c8xcy")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Logo2" type="TextureRect" parent="LogoRow" unique_id=1147441634]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("3_8ggla")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Logo3" type="TextureRect" parent="LogoRow" unique_id=59171451]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("3_huu5m")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=1130291193]
+stream = ExtResource("6_icb2l")
+autoplay = true

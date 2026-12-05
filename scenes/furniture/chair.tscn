@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://1ihpgw1p3162"]
+
+[ext_resource type="Script" uid="uid://s5xh0txbnvwm" path="res://scripts/systems/door_controller.gd" id="1_w3pvj"]
+[ext_resource type="Texture2D" uid="uid://bkdds8mt3t2h6" path="res://assets/environment/kursi _96 x 96.png" id="2_w3pvj"]
+
+[node name="Bed" type="StaticBody2D" unique_id=116703087]
+script = ExtResource("1_w3pvj")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2014144641]
+position = Vector2(7, 484)
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("2_w3pvj")
+offset = Vector2(-6.5, -330)
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="." unique_id=607445480]
+position = Vector2(11, 29)
+polygon = PackedVector2Array(-39, 11, 18, 11, 19, -32, -40, -25)

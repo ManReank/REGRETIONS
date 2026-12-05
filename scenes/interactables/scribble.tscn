@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://bsmihdmg7574y"]
+
+[ext_resource type="Script" uid="uid://d0inivwfyhyov" path="res://core/interaction/interactable.gd" id="1_dhtw3"]
+[ext_resource type="Texture2D" uid="uid://c8nghnha4arp6" path="res://assets/objects/OBJ_06 Coretan Merah .png" id="2_dhtw3"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_flower"]
+size = Vector2(52.5, 57.6875)
+
+[node name="FlowerWreath" type="Area2D" unique_id=1148825633]
+script = ExtResource("1_dhtw3")
+object_id = "red_sribble"
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=305043911]
+position = Vector2(0, 20)
+scale = Vector2(0.031, 0.035)
+texture = ExtResource("2_dhtw3")
+offset = Vector2(78, -701)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1315648735]
+position = Vector2(0, -7.84375)
+shape = SubResource("RectangleShape2D_flower")
