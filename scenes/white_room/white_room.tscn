@@ -14,6 +14,7 @@
 [ext_resource type="PackedScene" uid="uid://ubdhwj6jmdkr" path="res://scenes/furniture/Sink.tscn" id="7_ercdp"]
 [ext_resource type="PackedScene" uid="uid://cnqnv5o68e7s3" path="res://scenes/white_room/door_scene.tscn" id="8_ccupw"]
 [ext_resource type="PackedScene" uid="uid://bgmb2vh06pqhs" path="res://scenes/furniture/Table.tscn" id="8_wh18a"]
+[ext_resource type="PackedScene" uid="uid://cljn56j22moko" path="res://scenes/furniture/door_open.tscn" id="12_3m65h"]
 [ext_resource type="PackedScene" uid="uid://cdlue7cadcteu" path="res://scenes/interactables/baby_clothes.tscn" id="12_8xwrs"]
 [ext_resource type="PackedScene" uid="uid://cf6u5erghwud2" path="res://scenes/interactables/knife.tscn" id="14_gcmxu"]
 [ext_resource type="PackedScene" uid="uid://c2g2iky3r3fee" path="res://scenes/interactables/ring.tscn" id="15_3m65h"]
@@ -22,13 +23,6 @@
 [ext_resource type="PackedScene" uid="uid://dnoxjj0f47loq" path="res://scenes/npc/diri_masa_lalu.tscn" id="28_jg4i3"]
 [ext_resource type="PackedScene" uid="uid://5aaem7eo8l0u" path="res://scenes/npc/Child.tscn" id="29_ccupw"]
 [ext_resource type="PackedScene" uid="uid://qwk8pk7bf2jv" path="res://scenes/npc/Husband.tscn" id="30_jg4i3"]
-[ext_resource type="Texture2D" uid="uid://do4g4gjyyjorv" path="res://assets/environment/Noda Darah 1.png" id="env_bloodstaindecal1"]
-[ext_resource type="Texture2D" uid="uid://bb3ndolp5m61k" path="res://assets/environment/Noda Darah 2.png" id="env_bloodstaindecal2"]
-[ext_resource type="Texture2D" uid="uid://b1srdd7gstqgh" path="res://assets/environment/Noda Darah 3.png" id="env_bloodstaindecal3"]
-[ext_resource type="Texture2D" uid="uid://cv4txat64nhe" path="res://assets/environment/Noda Darah 4.png" id="env_bloodstaindecal4"]
-[ext_resource type="Texture2D" uid="uid://dce7k88fqxpnt" path="res://assets/environment/Noda Darah 5.png" id="env_bloodstaindecal5"]
-[ext_resource type="Texture2D" uid="uid://cl5mrv83a06ob" path="res://assets/environment/Noda Darah 6.png" id="env_bloodstaindecal6"]
-[ext_resource type="Texture2D" uid="uid://dx612qp1u1ymq" path="res://assets/environment/Coretan Merah 1.png" id="env_redscribbledecal1"]
 [ext_resource type="Texture2D" uid="uid://dva3wau4fh724" path="res://assets/environment/Coretan Merah 2.png" id="env_redscribbledecal2"]
 
 [node name="WhiteRoom" type="Node2D" unique_id=844027306]
@@ -92,32 +86,36 @@ y_sort_enabled = true
 [node name="Furniture" type="Node2D" parent="WorldObjects" unique_id=2097136642]
 y_sort_enabled = true
 
-[node name="DoorScene" parent="WorldObjects/Furniture" unique_id=53235107 instance=ExtResource("8_ccupw")]
-position = Vector2(450, 229)
-
 [node name="Door" parent="WorldObjects/Furniture" unique_id=116703087 instance=ExtResource("2_88utd")]
+visible = false
 position = Vector2(450, 253)
 scale = Vector2(0.5, 0.5)
 skew = 0.02617991
 
 [node name="Bed" parent="WorldObjects/Furniture" unique_id=996731395 instance=ExtResource("2_smdds")]
-visible = false
 position = Vector2(554, 409)
 scale = Vector2(0.6, 0.6)
 
 [node name="Sink" parent="WorldObjects/Furniture" unique_id=465847282 instance=ExtResource("7_ercdp")]
-visible = false
 position = Vector2(178, 349)
 scale = Vector2(0.3, 0.3)
 
 [node name="Table" parent="WorldObjects/Furniture" unique_id=1491370561 instance=ExtResource("8_wh18a")]
-visible = false
 position = Vector2(528, 338)
 scale = Vector2(0.5, 0.5)
 
-[node name="Interactables" type="Node2D" parent="WorldObjects" unique_id=373447528]
+[node name="Door Open" parent="WorldObjects/Furniture" unique_id=1079751018 instance=ExtResource("12_3m65h")]
 visible = false
+position = Vector2(431, 261)
+scale = Vector2(2, 2)
+
+[node name="Interactables" type="Node2D" parent="WorldObjects" unique_id=373447528]
 y_sort_enabled = true
+
+[node name="DoorScene" parent="WorldObjects/Interactables" unique_id=522847211 instance=ExtResource("8_ccupw")]
+visible = false
+position = Vector2(450, 228)
+scale = Vector2(0.07, 0.07)
 
 [node name="Mirror" parent="WorldObjects/Interactables" unique_id=297100894 instance=ExtResource("2_e61mm")]
 position = Vector2(149, 319)
@@ -143,57 +141,6 @@ scale = Vector2(2.7, 2.7)
 
 [node name="Stain" parent="WorldObjects/Interactables" unique_id=1085140492 instance=ExtResource("17_4byf4")]
 position = Vector2(418, 399)
-
-[node name="Decorations" type="Node2D" parent="WorldObjects" unique_id=1332493937]
-visible = false
-
-[node name="RedScribbleDecal1" type="Sprite2D" parent="WorldObjects/Decorations" unique_id=2129058231]
-position = Vector2(1357, 578.00006)
-scale = Vector2(0.03, 0.03)
-texture = ExtResource("env_redscribbledecal1")
-offset = Vector2(56, -863)
-
-[node name="RedScribbleDecal2" type="Sprite2D" parent="WorldObjects/Decorations" unique_id=1678262839]
-position = Vector2(1530, 700)
-scale = Vector2(0.15, 0.15)
-texture = ExtResource("env_redscribbledecal2")
-offset = Vector2(42, -321)
-
-[node name="BloodStainDecal1" type="Sprite2D" parent="WorldObjects/Decorations" unique_id=1962517568]
-position = Vector2(1810, 700)
-scale = Vector2(0.15, 0.15)
-texture = ExtResource("env_bloodstaindecal1")
-offset = Vector2(-14, -725)
-
-[node name="BloodStainDecal2" type="Sprite2D" parent="WorldObjects/Decorations" unique_id=1140595268]
-position = Vector2(2090, 700)
-scale = Vector2(0.15, 0.15)
-texture = ExtResource("env_bloodstaindecal2")
-offset = Vector2(79, -840)
-
-[node name="BloodStainDecal3" type="Sprite2D" parent="WorldObjects/Decorations" unique_id=1742439955]
-position = Vector2(1250, 1020)
-scale = Vector2(0.15, 0.15)
-texture = ExtResource("env_bloodstaindecal3")
-offset = Vector2(70, -530)
-
-[node name="BloodStainDecal4" type="Sprite2D" parent="WorldObjects/Decorations" unique_id=781216417]
-position = Vector2(1530, 1020)
-scale = Vector2(0.15, 0.15)
-texture = ExtResource("env_bloodstaindecal4")
-offset = Vector2(-20, -586)
-
-[node name="BloodStainDecal5" type="Sprite2D" parent="WorldObjects/Decorations" unique_id=2022311316]
-position = Vector2(1810, 1020)
-scale = Vector2(0.15, 0.15)
-texture = ExtResource("env_bloodstaindecal5")
-offset = Vector2(58, -645)
-
-[node name="BloodStainDecal6" type="Sprite2D" parent="WorldObjects/Decorations" unique_id=203447563]
-position = Vector2(2090, 1020)
-scale = Vector2(0.15, 0.15)
-texture = ExtResource("env_bloodstaindecal6")
-offset = Vector2(63, -747)
 
 [node name="Characters" type="Node2D" parent="." unique_id=1229693719]
 y_sort_enabled = true
