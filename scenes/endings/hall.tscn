@@ -41,7 +41,7 @@ flip_h = true
 [node name="char" type="Node2D" parent="." unique_id=363299978]
 
 [node name="Eira" parent="char" unique_id=819956635 instance=ExtResource("2_k8kbu")]
-position = Vector2(57, 623)
+position = Vector2(615, 392)
 scale = Vector2(0.6, 0.6)
 
 [node name="RoomBounds" type="StaticBody2D" parent="." unique_id=1886873216]
@@ -50,11 +50,11 @@ position = Vector2(640, 380)
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="RoomBounds" unique_id=1402355323]
 position = Vector2(-355, 209)
 build_mode = 1
-polygon = PackedVector2Array(1484, -827, 1677, -731, -91, 156, -295, 59)
+polygon = PackedVector2Array(1484, -827, 1677, -731, 118, 44, -48, -68)
 
 [node name="obj" type="Node2D" parent="." unique_id=1876867653]
 
 [node name="Chair" parent="obj" unique_id=116703087 instance=ExtResource("3_k8kbu")]
-position = Vector2(1680, -114)
+position = Vector2(1146.0001, 143)
 scale = Vector2(0.6, 0.6)
 script = null

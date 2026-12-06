@@ -12,7 +12,7 @@ script = ExtResource("1_kvyo8")
 [node name="Camera2D" type="Camera2D" parent="." unique_id=601138532]
 
 [node name="ClosedDoor" type="Sprite2D" parent="." unique_id=863903319]
-scale = Vector2(0.3, 0.3)
+scale = Vector2(0.075, 0.075)
 texture = ExtResource("1_n2x76")
 
 [node name="OpenDoor" type="Sprite2D" parent="." unique_id=625636864]
