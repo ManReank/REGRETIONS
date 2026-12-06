@@ -19,8 +19,8 @@
 [ext_resource type="PackedScene" uid="uid://bsmihdmg7574y" path="res://scenes/interactables/scribble.tscn" id="16_rs0kr"]
 [ext_resource type="PackedScene" uid="uid://6wyarmaqx1qy" path="res://scenes/interactables/stain.tscn" id="17_4byf4"]
 [ext_resource type="PackedScene" uid="uid://dnoxjj0f47loq" path="res://scenes/npc/diri_masa_lalu.tscn" id="28_jg4i3"]
-[ext_resource type="PackedScene" uid="uid://5aaem7eo8l0u" path="res://scenes/npc/anak.tscn" id="29_ccupw"]
-[ext_resource type="PackedScene" uid="uid://qwk8pk7bf2jv" path="res://scenes/npc/suami.tscn" id="30_jg4i3"]
+[ext_resource type="PackedScene" uid="uid://5aaem7eo8l0u" path="res://scenes/npc/Child.tscn" id="29_ccupw"]
+[ext_resource type="PackedScene" uid="uid://qwk8pk7bf2jv" path="res://scenes/npc/Husband.tscn" id="30_jg4i3"]
 [ext_resource type="Texture2D" uid="uid://do4g4gjyyjorv" path="res://assets/environment/Noda Darah 1.png" id="env_bloodstaindecal1"]
 [ext_resource type="Texture2D" uid="uid://bb3ndolp5m61k" path="res://assets/environment/Noda Darah 2.png" id="env_bloodstaindecal2"]
 [ext_resource type="Texture2D" uid="uid://b1srdd7gstqgh" path="res://assets/environment/Noda Darah 3.png" id="env_bloodstaindecal3"]
@@ -201,11 +201,11 @@ position = Vector2(165, 210)
 [node name="PastSelf" parent="Characters/NPCs" unique_id=1932401500 instance=ExtResource("28_jg4i3")]
 position = Vector2(74, 230)
 
-[node name="Anak" parent="Characters/NPCs" unique_id=1328847111 instance=ExtResource("29_ccupw")]
+[node name="Child" parent="Characters/NPCs" unique_id=1328847111 instance=ExtResource("29_ccupw")]
 position = Vector2(286, 117)
 scale = Vector2(0.7, 0.7)
 
-[node name="Suami" parent="Characters/NPCs" unique_id=470055339 instance=ExtResource("30_jg4i3")]
+[node name="Husband" parent="Characters/NPCs" unique_id=470055339 instance=ExtResource("30_jg4i3")]
 position = Vector2(226, 318)
 scale = Vector2(1.15, 1.15)
 
