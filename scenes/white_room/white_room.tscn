@@ -199,7 +199,7 @@ y_sort_enabled = true
 position = Vector2(165, 210)
 
 [node name="PastSelf" parent="Characters/NPCs" unique_id=1932401500 instance=ExtResource("28_jg4i3")]
-position = Vector2(70, 235)
+position = Vector2(74, 230)
 
 [node name="Anak" parent="Characters/NPCs" unique_id=1328847111 instance=ExtResource("29_ccupw")]
 position = Vector2(286, 117)

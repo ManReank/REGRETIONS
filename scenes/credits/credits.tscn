@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://crp2oe4u7vqkx" path="res://assets/ui/logo infor.png" id="2_c8xcy"]
 [ext_resource type="Texture2D" uid="uid://dp2ovtd0wnm5" path="res://assets/ui/bg.png" id="2_huu5m"]
 [ext_resource type="Texture2D" uid="uid://04tbxa5bmyp6" path="res://assets/ui/logo uin.png" id="3_8ggla"]
+[ext_resource type="FontFile" uid="uid://b3wc7pu257gl5" path="res://assets/font/VT323/VT323-Regular.ttf" id="3_17l06"]
 [ext_resource type="Texture2D" uid="uid://b6a5087mswh4r" path="res://assets/ui/inforce.jpeg" id="3_huu5m"]
 [ext_resource type="AudioStream" uid="uid://pvuw7r6mh0bk" path="res://assets/audio/bgm/bgm menu.wav" id="6_icb2l"]
 
@@ -47,8 +48,13 @@ offset_bottom = 317.0
 size_flags_horizontal = 3
 size_flags_vertical = 4
 mouse_filter = 2
+theme_override_fonts/normal_font = ExtResource("3_17l06")
+theme_override_fonts/bold_font = ExtResource("3_17l06")
+theme_override_fonts/bold_italics_font = ExtResource("3_17l06")
+theme_override_fonts/italics_font = ExtResource("3_17l06")
+theme_override_fonts/mono_font = ExtResource("3_17l06")
 bbcode_enabled = true
-text = "[font_size=40][b]SAURUS PRODUCTION[/b][/font_size]"
+text = "[font_size=65][b]SAURUS PRODUCTION[/b][/font_size]"
 fit_content = true
 scroll_active = false
 
@@ -75,21 +81,26 @@ layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 4
 mouse_filter = 2
+theme_override_fonts/normal_font = ExtResource("3_17l06")
+theme_override_fonts/bold_font = ExtResource("3_17l06")
+theme_override_fonts/bold_italics_font = ExtResource("3_17l06")
+theme_override_fonts/italics_font = ExtResource("3_17l06")
+theme_override_fonts/mono_font = ExtResource("3_17l06")
 bbcode_enabled = true
-text = "[font_size=15][color=#bdbdbd]Story by[/color][/font_size]
-[font_size=24][b]Aflah Nur Hidayat[/b][/font_size]
+text = "[font_size=25][color=#bdbdbd]Story by[/color][/font_size]
+[font_size=35][b]Aflah Nur Hidayat[/b][/font_size]
 
-[font_size=15][color=#bdbdbd]2D Artist[/color][/font_size]
-[font_size=24][b]Fitri Nur Janati[/b][/font_size]
+[font_size=25][color=#bdbdbd]2D Artist[/color][/font_size]
+[font_size=35][b]Fitri Nur Janati[/b][/font_size]
 
-[font_size=15][color=#bdbdbd]Sound Designer[/color][/font_size]
-[font_size=24][b]M.Rausyan Fikri[/b][/font_size]
-[font_size=24][b]Maula Kafka Athoya[/b][/font_size]
+[font_size=25][color=#bdbdbd]Sound Designer[/color][/font_size]
+[font_size=35][b]M.Rausyan Fikri[/b][/font_size]
+[font_size=35][b]Maula Kafka Athoya[/b][/font_size]
 
-[font_size=15][color=#bdbdbd]Game Engineer[/color][/font_size]
-[font_size=24][b]Yovaris Ranu Ardian[/b][/font_size]
-[font_size=24][b]Aflah Nur Hidayat[/b][/font_size]
-[font_size=24][b]Faiz Fajar Tri Handoko[/b][/font_size]"
+[font_size=25][color=#bdbdbd]Game Engineer[/color][/font_size]
+[font_size=35][b]Yovaris Ranu Ardian[/b][/font_size]
+[font_size=35][b]Aflah Nur Hidayat[/b][/font_size]
+[font_size=35][b]Faiz Fajar Tri Handoko[/b][/font_size]"
 fit_content = true
 scroll_active = false
 
@@ -98,13 +109,19 @@ layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 4
 mouse_filter = 2
+theme_override_fonts/normal_font = ExtResource("3_17l06")
+theme_override_fonts/bold_font = ExtResource("3_17l06")
+theme_override_fonts/bold_italics_font = ExtResource("3_17l06")
+theme_override_fonts/italics_font = ExtResource("3_17l06")
+theme_override_fonts/mono_font = ExtResource("3_17l06")
 bbcode_enabled = true
-text = "[font_size=15][color=#bdbdbd]Special Thanks to[/color][/font_size]
-[font_size=24][b]Rozikna Hafiz \"MUSO\"[/b][/font_size]
-[font_size=24][b]Jounatan[/b][/font_size]
-[font_size=24][b]Ahmad Awwabin[/b][/font_size]
-[font_size=24][b]Muhammad Rifqi[/b][/font_size]
-[font_size=24][b]Zaky Ubaidillah[/b][/font_size]"
+text = "[font_size=25][color=#bdbdbd]Special Thanks to[/color][/font_size]
+[font_size=35][b]Rozikna Hafiz \"MUSO\"[/b][/font_size]
+[font_size=35][b]Edy Subowo[/b][/font_size]
+[font_size=35][b]Ahmad Awwabin[/b][/font_size]
+[font_size=35][b]Muhammad Rifqi[/b][/font_size]
+[font_size=35][b]Zaky Ubaidillah[/b][/font_size]
+[font_size=35][b]Jounatan[/b][/font_size]"
 fit_content = true
 scroll_active = false
 

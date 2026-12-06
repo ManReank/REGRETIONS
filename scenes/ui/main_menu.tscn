@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://bg1sooj7cf73n" path="res://scripts/ui/main_menu.gd" id="1_script"]
 [ext_resource type="Texture2D" uid="uid://bnmqomnw5rgue" path="res://assets/ui/Title.png" id="2_title"]
 [ext_resource type="Texture2D" uid="uid://d26k2p2ame40j" path="res://assets/ui/ASSET GAME (28).png" id="3_buttons"]
+[ext_resource type="FontFile" uid="uid://b3wc7pu257gl5" path="res://assets/font/VT323/VT323-Regular.ttf" id="4_uhagc"]
 [ext_resource type="Texture2D" uid="uid://dyhmci2nty4ur" path="res://assets/ui/UI.png" id="4_ui_panel"]
 [ext_resource type="AudioStream" uid="uid://pvuw7r6mh0bk" path="res://assets/audio/bgm/bgm menu.wav" id="5_x2yvf"]
 
@@ -90,8 +91,9 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_colors/font_color = Color(0.08, 0.09, 0.11, 1)
-theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("4_uhagc")
+theme_override_font_sizes/font_size = 50
 text = "PLAY"
 horizontal_alignment = 1
 vertical_alignment = 1
@@ -112,8 +114,9 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_colors/font_color = Color(0.08, 0.09, 0.11, 1)
-theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("4_uhagc")
+theme_override_font_sizes/font_size = 50
 text = "CREDIT"
 horizontal_alignment = 1
 vertical_alignment = 1
@@ -134,8 +137,9 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_colors/font_color = Color(0.08, 0.09, 0.11, 1)
-theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("4_uhagc")
+theme_override_font_sizes/font_size = 50
 text = "EXIT"
 horizontal_alignment = 1
 vertical_alignment = 1
@@ -207,6 +211,7 @@ horizontal_alignment = 1
 [node name="CreditText" type="Label" parent="CreditOverlay/Center/CreditPanel/ContentMargin/CreditVBox" unique_id=1213957622]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.75, 0.79, 0.81, 1)
+theme_override_fonts/font = ExtResource("4_uhagc")
 theme_override_font_sizes/font_size = 18
 text = "REGRETIONS
 
