@@ -6,9 +6,9 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_flower"]
 size = Vector2(52.5, 33.375)
 
-[node name="FlowerWreath" type="Area2D" unique_id=1148825633]
+[node name="Knife" type="Area2D" unique_id=1148825633]
 script = ExtResource("1_aj0lg")
-object_id = "flower_wreath"
+object_id = "knife"
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=305043911]
 scale = Vector2(0.031, 0.035)

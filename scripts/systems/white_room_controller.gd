@@ -1,27 +1,38 @@
-
 extends Node2D
 
 var object_nodes: Dictionary = {}
+var npc_nodes: Dictionary = {}
+
+var decorations_node: Node2D
 
 
 func _ready() -> void:
-	object_nodes = {
-		"flower_wreath": get_node_or_null(
-			"WorldObjects/Interactables/Flower"
-		),
-		"baby_clothes": get_node_or_null(
-			"WorldObjects/Interactables/Clothes"
-		),
-		"mirror": get_node_or_null(
-			"WorldObjects/Interactables/Mirror"
-		)
-	}
+	_setup_object_nodes()
+	_setup_npc_nodes()
+
+	decorations_node = get_node_or_null(
+		"WorldObjects/Decorations"
+	)
 
 	RoomStateManager.room_state_changed.connect(
 		_on_room_state_changed
 	)
 
 	_set_all_objects_inactive()
+	_set_all_npcs_inactive()
+
+	# Laporkan NPC yang scene-nya benar-benar tersedia.
+	var available_npcs: Array[String] = []
+
+	for character_id in npc_nodes:
+		var npc_node: Node = npc_nodes[character_id]
+
+		if is_instance_valid(npc_node):
+			available_npcs.append(character_id)
+
+	RoomStateManager.set_available_characters(
+		available_npcs
+	)
 
 	var current_state: Dictionary = (
 		RoomStateManager.get_current_room_state()
@@ -31,22 +42,83 @@ func _ready() -> void:
 		_apply_room_state(current_state)
 
 
+func _setup_object_nodes() -> void:
+	object_nodes = {
+		"flower_wreath": get_node_or_null(
+			"WorldObjects/Interactables/Flower"
+		),
+		"baby_clothes": get_node_or_null(
+			"WorldObjects/Interactables/Clothes"
+		),
+		"knife": get_node_or_null(
+			"WorldObjects/Interactables/Knife"
+		),
+		"blood_stain": get_node_or_null(
+			"WorldObjects/Interactables/Stain"
+		),
+		"wedding_ring": get_node_or_null(
+			"WorldObjects/Interactables/Ring"
+		),
+		"red_scribble": get_node_or_null(
+			"WorldObjects/Interactables/Scribble"
+		),
+		"mirror": get_node_or_null(
+			"WorldObjects/Interactables/Mirror"
+		)
+	}
+
+
+func _setup_npc_nodes() -> void:
+	npc_nodes = {
+		"past_self": get_node_or_null(
+			"Characters/NPCs/PastSelf"
+		),
+		"husband": get_node_or_null(
+			"Characters/NPCs/Husband"
+		),
+		"child": get_node_or_null(
+			"Characters/NPCs/Child"
+		)
+	}
+
+
 func _set_all_objects_inactive() -> void:
 	for object_id in object_nodes:
 		var object_node: Node = object_nodes[object_id]
 
 		if not is_instance_valid(object_node):
 			push_warning(
-				"WhiteRoomController: Node tidak ditemukan: "
+				"WhiteRoomController: Node objek tidak ditemukan: "
 				+ object_id
 			)
 			continue
 
-		object_node.visible = false
+		_set_node_active(object_node, false)
 
-		if object_node is Area2D:
-			object_node.set_deferred("monitoring", false)
-			object_node.set_deferred("monitorable", false)
+	if is_instance_valid(decorations_node):
+		decorations_node.visible = false
+
+
+func _set_all_npcs_inactive() -> void:
+	for character_id in npc_nodes:
+		var npc_node: Node = npc_nodes[character_id]
+
+		if not is_instance_valid(npc_node):
+			continue
+
+		_set_node_active(npc_node, false)
+
+
+func _set_node_active(
+	target_node: Node,
+	active: bool
+) -> void:
+	if target_node is CanvasItem:
+		(target_node as CanvasItem).visible = active
+
+	if target_node is Area2D:
+		target_node.set_deferred("monitoring", active)
+		target_node.set_deferred("monitorable", active)
 
 
 func _on_room_state_changed(
@@ -68,17 +140,58 @@ func _apply_room_state(state: Dictionary) -> void:
 		if not is_instance_valid(object_node):
 			continue
 
-		var is_active: bool = visible_objects.has(object_id)
+		_set_node_active(
+			object_node,
+			visible_objects.has(object_id)
+		)
 
-		object_node.visible = is_active
+	var visible_characters: Array = state.get(
+		"visible_characters",
+		[]
+	)
 
-		if object_node is Area2D:
-			object_node.set_deferred("monitoring", is_active)
-			object_node.set_deferred("monitorable", is_active)
+	for character_id in npc_nodes:
+		var npc_node: Node = npc_nodes[character_id]
+
+		if not is_instance_valid(npc_node):
+			continue
+
+		_set_node_active(
+			npc_node,
+			visible_characters.has(character_id)
+		)
+
+	var day: int = int(state.get("day", 1))
+
+	_apply_decorations(day)
 
 	print(
 		"WhiteRoom updated. Day: ",
-		state.get("day", 0),
+		day,
 		" | Objects: ",
-		visible_objects
+		visible_objects,
+		" | NPCs: ",
+		visible_characters
 	)
+
+
+func _apply_decorations(day: int) -> void:
+	if not is_instance_valid(decorations_node):
+		return
+
+	decorations_node.visible = day >= 4
+
+	for child in decorations_node.get_children():
+		if child is Sprite2D:
+			var is_red_scribble: bool = (
+				child.name.begins_with("RedScribble")
+			)
+
+			var is_blood_stain: bool = (
+				child.name.begins_with("BloodStain")
+			)
+
+			if is_red_scribble:
+				child.visible = day >= 6
+			elif is_blood_stain:
+				child.visible = day >= 4

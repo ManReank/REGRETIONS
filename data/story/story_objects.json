@@ -1,9 +1,6 @@
-
 {
   "flower_wreath": {
 	"day": 1,
-	
-	
 	"first_interaction": [
 	  "Sebuah karangan bunga tergeletak di hadapan Eira.",
 	  "Sebagian kelopaknya telah mengering, tetapi beberapa masih menyimpan warna.",
@@ -202,6 +199,35 @@
 	  "acceptance": [
 		"Eira: Aku pernah mencintai. Aku pernah disakiti. Aku juga pernah melakukan sesuatu yang tidak bisa kuubah.",
         "Eira: Aku akan berhenti bersembunyi dari semuanya."
+	  ]
+	}
+  },
+  "husband": {
+	"day": 3,
+	"first_interaction": [
+	  "Sosok suaminya berdiri beberapa langkah di hadapan Eira.",
+	  "Eira mengenali wajah itu, tetapi sulit memahami mengapa ia masih ada di sana.",
+	  "Suami: Kau masih mengingat malam itu?",
+	  "Eira: Aku ingat pisau itu.",
+      "Eira: Aku ingat kau ada di sana."
+	],
+	"choices": {
+	  "denial": "Aku tidak ingin mengingat apa pun tentang malam itu.",
+	  "self_blame": "Aku yang mengangkat pisau. Aku penyebab semuanya.",
+	  "acceptance": "Aku memang menikammu. Tapi malam itu tidak dimulai dari tindakanku."
+	},
+	"responses": {
+	  "denial": [
+		"Eira: Tidak. Aku tidak mau mengingat wajahnya.",
+        "Eira: Aku ingin semuanya berhenti."
+	  ],
+	  "self_blame": [
+		"Eira: Aku terus kembali pada saat tanganku bergerak.",
+        "Eira: Seolah-olah semua yang terjadi sebelumnya tidak pernah ada."
+	  ],
+	  "acceptance": [
+		"Eira: Aku bertanggung jawab atas tindakanku.",
+        "Eira: Tapi itu tidak menghapus kekerasan yang pernah kualami."
 	  ]
 	}
   }

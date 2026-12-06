@@ -8,7 +8,7 @@ size = Vector2(52.5, 57.6875)
 
 [node name="FlowerWreath" type="Area2D" unique_id=1148825633]
 script = ExtResource("1_dhtw3")
-object_id = "red_sribble"
+object_id = "red_scribble"
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=305043911]
 position = Vector2(0, 20)
