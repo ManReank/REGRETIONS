@@ -19,7 +19,6 @@
 [ext_resource type="PackedScene" uid="uid://c2g2iky3r3fee" path="res://scenes/interactables/ring.tscn" id="15_3m65h"]
 [ext_resource type="PackedScene" uid="uid://bsmihdmg7574y" path="res://scenes/interactables/scribble.tscn" id="16_rs0kr"]
 [ext_resource type="PackedScene" uid="uid://6wyarmaqx1qy" path="res://scenes/interactables/stain.tscn" id="17_4byf4"]
-[ext_resource type="PackedScene" uid="uid://bj4xwh6esqboo" path="res://scenes/interactables/husband.tscn" id="27_qmbld"]
 [ext_resource type="Texture2D" uid="uid://do4g4gjyyjorv" path="res://assets/environment/Noda Darah 1.png" id="env_bloodstaindecal1"]
 [ext_resource type="Texture2D" uid="uid://bb3ndolp5m61k" path="res://assets/environment/Noda Darah 2.png" id="env_bloodstaindecal2"]
 [ext_resource type="Texture2D" uid="uid://b1srdd7gstqgh" path="res://assets/environment/Noda Darah 3.png" id="env_bloodstaindecal3"]
@@ -37,8 +36,8 @@ script = ExtResource("1_ercdp")
 
 [node name="Floor" type="Sprite2D" parent="Ground" unique_id=998048861]
 position = Vector2(493.00003, 185.00002)
-scale = Vector2(0.2, 0.2)
-skew = -0.061086524
+scale = Vector2(0.2, 0.20000002)
+skew = -0.061086535
 texture = ExtResource("1_e61mm")
 
 [node name="Blackhole" type="Sprite2D" parent="Ground" unique_id=1384960260]
@@ -193,10 +192,6 @@ position = Vector2(353.00003, 410)
 scale = Vector2(0.6, 0.6)
 
 [node name="NPCs" type="Node2D" parent="Characters" unique_id=1470480740]
-
-[node name="Husband" parent="Characters/NPCs" unique_id=1551031998 instance=ExtResource("27_qmbld")]
-position = Vector2(224, 302)
-scale = Vector2(0.2, 0.2)
 
 [node name="Lighting" type="Node2D" parent="." unique_id=23520138]
 

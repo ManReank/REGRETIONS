@@ -40,15 +40,15 @@ color = Color(0, 0, 0, 0.55)
 
 [node name="LeftColumn2" type="RichTextLabel" parent="Dim" unique_id=1664210263]
 layout_mode = 0
-offset_left = 73.0
-offset_top = 57.0
-offset_right = 326.0
-offset_bottom = 308.0
+offset_left = 102.0
+offset_top = 66.0
+offset_right = 567.0
+offset_bottom = 317.0
 size_flags_horizontal = 3
 size_flags_vertical = 4
 mouse_filter = 2
 bbcode_enabled = true
-text = "[font_size=35][b]TARSONO PRODUCTION[/b][/font_size]"
+text = "[font_size=40][b]SAURUS PRODUCTION[/b][/font_size]"
 fit_content = true
 scroll_active = false
 
@@ -76,15 +76,20 @@ size_flags_horizontal = 3
 size_flags_vertical = 4
 mouse_filter = 2
 bbcode_enabled = true
-text = "[font_size=15][color=#bdbdbd]Game Designer[/color][/font_size]
+text = "[font_size=15][color=#bdbdbd]Story by[/color][/font_size]
 [font_size=24][b]Aflah Nur Hidayat[/b][/font_size]
 
 [font_size=15][color=#bdbdbd]2D Artist[/color][/font_size]
-[font_size=24][b]Fitri[/b][/font_size]
+[font_size=24][b]Fitri Nur Janati[/b][/font_size]
 
-[font_size=15][color=#bdbdbd]Sound Engineer[/color][/font_size]
+[font_size=15][color=#bdbdbd]Sound Designer[/color][/font_size]
 [font_size=24][b]M.Rausyan Fikri[/b][/font_size]
-[font_size=24][b]Maula Kafka Athoya[/b][/font_size]"
+[font_size=24][b]Maula Kafka Athoya[/b][/font_size]
+
+[font_size=15][color=#bdbdbd]Game Engineer[/color][/font_size]
+[font_size=24][b]Yovaris Ranu Ardian[/b][/font_size]
+[font_size=24][b]Aflah Nur Hidayat[/b][/font_size]
+[font_size=24][b]Faiz Fajar Tri Handoko[/b][/font_size]"
 fit_content = true
 scroll_active = false
 
@@ -94,16 +99,12 @@ size_flags_horizontal = 3
 size_flags_vertical = 4
 mouse_filter = 2
 bbcode_enabled = true
-text = "[font_size=15][color=#bdbdbd]Game Engineer[/color][/font_size]
-[font_size=24][b]Aflah Nur Hidayat[/b][/font_size]
-[font_size=24][b]Yovaris Ranu Ardian[/b][/font_size]
-[font_size=24][b]Faiz Fajar Tri Handoko[/b][/font_size]
-
-
-
-[font_size=15][color=#bdbdbd]Thanks to[/color][/font_size]
-[font_size=24][b]ABSOLUTELY NOBODY[/b][/font_size]
-[font_size=24][b]hehe[/b][/font_size]"
+text = "[font_size=15][color=#bdbdbd]Special Thanks to[/color][/font_size]
+[font_size=24][b]Rozikna Hafiz \"MUSO\"[/b][/font_size]
+[font_size=24][b]Jounatan[/b][/font_size]
+[font_size=24][b]Ahmad Awwabin[/b][/font_size]
+[font_size=24][b]Muhammad Rifqi[/b][/font_size]
+[font_size=24][b]Zaky Ubaidillah[/b][/font_size]"
 fit_content = true
 scroll_active = false
 
@@ -138,7 +139,7 @@ expand_mode = 1
 stretch_mode = 5
 
 [node name="Logo3" type="TextureRect" parent="LogoRow" unique_id=59171451]
-custom_minimum_size = Vector2(100, 100)
+custom_minimum_size = Vector2(115, 115)
 layout_mode = 2
 mouse_filter = 2
 texture = ExtResource("3_huu5m")

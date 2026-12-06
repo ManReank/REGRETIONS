@@ -1,6 +1,19 @@
 [gd_resource type="SpriteFrames" format=3 uid="uid://dboyc5jfecip1"]
 
 [ext_resource type="Texture2D" uid="uid://kay8332dji0p" path="res://assets/characters/CHR-01_Eira.png" id="1_0iwhm"]
+[ext_resource type="Texture2D" uid="uid://bcs826k7doxln" path="res://assets/characters/Sprite_EIRA - Diagonal.png" id="1_ak1uf"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_u6qsy"]
+atlas = ExtResource("1_ak1uf")
+region = Rect2(0, 0, 1280, 1280)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ic1ow"]
+atlas = ExtResource("1_ak1uf")
+region = Rect2(1280, 0, 1280, 1280)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pjjvb"]
+atlas = ExtResource("1_ak1uf")
+region = Rect2(2560, 0, 1280, 1280)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_0iwhm"]
 atlas = ExtResource("1_0iwhm")
@@ -60,6 +73,35 @@ region = Rect2(600, 1400, 600, 1400)
 
 [resource]
 animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_u6qsy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ic1ow")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pjjvb")
+}],
+"loop": 1,
+"name": &"diagonal_down",
+"speed": 5.0
+}, {
+"frames": [],
+"loop": 1,
+"name": &"diagonal_left",
+"speed": 5.0
+}, {
+"frames": [],
+"loop": 1,
+"name": &"diagonal_right",
+"speed": 5.0
+}, {
+"frames": [],
+"loop": 1,
+"name": &"diagonal_up",
+"speed": 5.0
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_0iwhm")
