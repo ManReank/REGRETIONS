@@ -10,5 +10,5 @@ texture = ExtResource("1_2haqc")
 offset = Vector2(-6.5, -330)
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="." unique_id=607445480]
-position = Vector2(-15, 48)
-polygon = PackedVector2Array(8, 5, 87, -35, 85, -56, -55, -31)
+position = Vector2(0, 80)
+polygon = PackedVector2Array(20, 29, 102, -22, 85, -56, -75, -20)

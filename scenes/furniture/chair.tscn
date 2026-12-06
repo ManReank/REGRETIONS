@@ -11,6 +11,7 @@ position = Vector2(7, 484)
 scale = Vector2(1.5, 1.5)
 texture = ExtResource("2_w3pvj")
 offset = Vector2(-6.5, -330)
+flip_h = true
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="." unique_id=607445480]
 position = Vector2(11, 29)

@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://6wyarmaqx1qy"]
 
 [ext_resource type="Script" uid="uid://d0inivwfyhyov" path="res://core/interaction/interactable.gd" id="1_6nx7s"]
-[ext_resource type="Texture2D" uid="uid://cv4txat64nhe" path="res://assets/environment/Noda Darah 4.png" id="2_6nx7s"]
+[ext_resource type="Texture2D" uid="uid://cl5mrv83a06ob" path="res://assets/environment/Noda Darah 6.png" id="2_6nx7s"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_flower"]
 size = Vector2(60.25, 42.6875)

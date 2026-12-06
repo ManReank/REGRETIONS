@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://5aaem7eo8l0u"]
+
+[ext_resource type="SpriteFrames" uid="uid://dwnun8qg6nrqr" path="res://scenes/npc/anak_frames.tres" id="1_frames"]
+[ext_resource type="Script" uid="uid://d0inivwfyhyov" path="res://core/interaction/interactable.gd" id="2_interactable"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_interact"]
+size = Vector2(56, 36)
+
+[node name="Child" type="StaticBody2D" unique_id=1774068970]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=607771724]
+scale = Vector2(0.107, 0.107)
+sprite_frames = ExtResource("1_frames")
+animation = &"idle_down"
+autoplay = "idle_down"
+offset = Vector2(0, -299)
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="." unique_id=1450011664]
+polygon = PackedVector2Array(-11, -4, 0, -9, 11, -4, 0, 1)
+
+[node name="InteractArea" type="Area2D" parent="." unique_id=774093027]
+script = ExtResource("2_interactable")
+object_id = "child"
+interaction_text = "Interaksi"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractArea" unique_id=701773713]
+position = Vector2(0, -6)
+shape = SubResource("RectangleShape2D_interact")

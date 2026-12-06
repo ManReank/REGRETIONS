@@ -2,6 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://b10cnxjtak7ny" path="res://assets/environment/derived/LORONG GABUNGAN)-pixel-snapper-export.png" id="1_13w08"]
 [ext_resource type="PackedScene" uid="uid://d12x6e6tsbduv" path="res://scenes/eira/eira.tscn" id="2_k8kbu"]
+[ext_resource type="PackedScene" uid="uid://1ihpgw1p3162" path="res://scenes/furniture/chair.tscn" id="3_k8kbu"]
 
 [node name="Hall" type="Node2D" unique_id=1506430908]
 
@@ -50,3 +51,10 @@ position = Vector2(640, 380)
 position = Vector2(-355, 209)
 build_mode = 1
 polygon = PackedVector2Array(1484, -827, 1677, -731, -91, 156, -295, 59)
+
+[node name="obj" type="Node2D" parent="." unique_id=1876867653]
+
+[node name="Chair" parent="obj" unique_id=116703087 instance=ExtResource("3_k8kbu")]
+position = Vector2(1680, -114)
+scale = Vector2(0.6, 0.6)
+script = null

@@ -1,8 +1,14 @@
-
 extends CharacterBody2D
 
 @export var move_speed: float = 100.0
 @export var sprite_scale: float = 0.15
+# Sprite diagonal digambar ±20% lebih besar dari sprite 4 arah.
+@export var diagonal_scale_factor: float = 0.835
+
+const DIAGONAL_FRAMES: SpriteFrames = preload("res://scenes/eira/eira_diagonal_frames.tres")
+
+# Ambang sumbu supaya input analog yang sedikit miring tidak jadi diagonal.
+const DIAGONAL_THRESHOLD: float = 0.35
 
 const FEET_OFFSETS: Dictionary = {
 	"down": Vector2(0, -546),
@@ -11,7 +17,11 @@ const FEET_OFFSETS: Dictionary = {
 	"right": Vector2(0, -437),
 }
 
+# down, up, left, right, atau down_right, down_left, up_right, up_left.
 var facing: String = "down"
+
+var _cardinal_frames: SpriteFrames
+var _diagonal_feet_offset: Vector2 = Vector2.ZERO
 
 @onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
 @onready var interaction_area: Area2D = $InteractionArea
@@ -21,7 +31,12 @@ func _ready() -> void:
 	interaction_area.area_entered.connect(_on_area_entered)
 	interaction_area.area_exited.connect(_on_area_exited)
 
-	sprite.scale = Vector2.ONE * sprite_scale
+	_cardinal_frames = sprite.sprite_frames
+
+	# Frame diagonal bertepi bawah = kaki, jadi geser setengah tingginya.
+	var diagonal_texture: Texture2D = DIAGONAL_FRAMES.get_frame_texture("idle_down_right", 0)
+	_diagonal_feet_offset = Vector2(0.0, -diagonal_texture.get_height() * 0.5)
+
 	_update_animation(false)
 
 
@@ -63,30 +78,37 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func _update_facing(direction: Vector2) -> void:
-	var has_horizontal: bool = absf(direction.x) > 0.01
-	var has_vertical: bool = absf(direction.y) > 0.01
+	var horizontal: String = "right" if direction.x > 0.0 else "left"
+	var vertical: String = "down" if direction.y > 0.0 else "up"
 
-	var horizontal_facing: String = "right" if direction.x > 0.0 else "left"
-	var vertical_facing: String = "down" if direction.y > 0.0 else "up"
+	var strong_x: bool = absf(direction.x) > DIAGONAL_THRESHOLD
+	var strong_y: bool = absf(direction.y) > DIAGONAL_THRESHOLD
 
-	if has_horizontal and has_vertical:
-		if facing == "left" or facing == "right":
-			facing = horizontal_facing
-		else:
-			facing = vertical_facing
-	elif has_horizontal:
-		facing = horizontal_facing
+	if strong_x and strong_y:
+		facing = vertical + "_" + horizontal
+	elif absf(direction.x) > absf(direction.y):
+		facing = horizontal
 	else:
-		facing = vertical_facing
+		facing = vertical
 
 
 func _update_animation(is_moving: bool) -> void:
 	var prefix: String = "walk_" if is_moving else "idle_"
 	var animation_name: String = prefix + facing
+	var is_diagonal: bool = facing.contains("_")
 
-	sprite.offset = FEET_OFFSETS[facing]
+	var wanted_frames: SpriteFrames = DIAGONAL_FRAMES if is_diagonal else _cardinal_frames
+	if sprite.sprite_frames != wanted_frames:
+		sprite.sprite_frames = wanted_frames
 
-	if sprite.animation != animation_name:
+	if is_diagonal:
+		sprite.offset = _diagonal_feet_offset
+		sprite.scale = Vector2.ONE * sprite_scale * diagonal_scale_factor
+	else:
+		sprite.offset = FEET_OFFSETS[facing]
+		sprite.scale = Vector2.ONE * sprite_scale
+
+	if sprite.animation != animation_name or not sprite.is_playing():
 		sprite.play(animation_name)
 
 

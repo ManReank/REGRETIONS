@@ -1,0 +1,39 @@
+[gd_scene format=3 uid="uid://cnqnv5o68e7s3"]
+
+[ext_resource type="Script" uid="uid://pajruqmnmyy4" path="res://scenes/white_room/door_scene.gd" id="1_kvyo8"]
+[ext_resource type="Texture2D" uid="uid://dgng2nwro7bly" path="res://assets/environment/ENV _03 Metal Door 02.png.png" id="1_n2x76"]
+[ext_resource type="Texture2D" uid="uid://drmucbtf7db73" path="res://assets/environment/ENV__03_Metal_Door_03_png_96x96.png" id="2_kvyo8"]
+[ext_resource type="AudioStream" uid="uid://d2jbpepuwo547" path="res://assets/audio/sfx/doorslam.wav" id="4_04557"]
+[ext_resource type="AudioStream" uid="uid://f5es36x4umhk" path="res://assets/audio/sfx/doorcreak.wav" id="5_605k2"]
+
+[node name="DoorScene" type="Node2D" unique_id=53235107]
+script = ExtResource("1_kvyo8")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=601138532]
+
+[node name="ClosedDoor" type="Sprite2D" parent="." unique_id=863903319]
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("1_n2x76")
+
+[node name="OpenDoor" type="Sprite2D" parent="." unique_id=625636864]
+visible = false
+texture = ExtResource("2_kvyo8")
+flip_h = true
+
+[node name="Creak" type="AudioStreamPlayer" parent="." unique_id=1169925350]
+stream = ExtResource("5_605k2")
+
+[node name="Bang" type="AudioStreamPlayer" parent="." unique_id=2142260649]
+stream = ExtResource("4_04557")
+
+[node name="FlashLayer" type="CanvasLayer" parent="." unique_id=1701496169]
+layer = 10
+
+[node name="Flash" type="ColorRect" parent="FlashLayer" unique_id=1547628379]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(1, 0.97, 0.85, 0)

@@ -15,11 +15,26 @@
 	"flower_wreath": {
 		"default": [
 			"BUNGA LAYU JIR"
-			]
+		]
 	},
 	"door": {
 		"default": [
 			"Pintu terkunci"
+		]
+	},
+	"child": {
+		"default": [
+			"[TEKS SEMENTARA] Dialog Anak."
+		]
+	},
+	"husband": {
+		"default": [
+			"[TEKS SEMENTARA] Dialog Suami."
+		]
+	},
+	"past_self": {
+		"default": [
+			"[TEKS SEMENTARA] Dialog Diri Masa Lalu."
 		]
 	}
 }
