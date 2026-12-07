@@ -71,6 +71,7 @@ func _physics_process(_delta: float) -> void:
 	_update_animation(is_moving)
 
 
+
 func _unhandled_input(event: InputEvent) -> void:
 	if not GameManager.player_controls_enabled:
 		return
@@ -81,8 +82,13 @@ func _unhandled_input(event: InputEvent) -> void:
 	if DialogueManager.is_dialogue_active:
 		return
 
+	var viewport := get_viewport()
+	if viewport == null:
+		return
+
+	viewport.set_input_as_handled()
 	InteractionManager.interact()
-	get_viewport().set_input_as_handled()
+
 
 func _update_facing(direction: Vector2) -> void:
 	var horizontal: String = "right" if direction.x > 0.0 else "left"

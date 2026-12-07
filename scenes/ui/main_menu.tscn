@@ -23,8 +23,6 @@ region = Rect2(277, 983, 1749, 338)
 atlas = ExtResource("3_buttons")
 region = Rect2(277, 1458, 1749, 338)
 
-
-
 [sub_resource type="AtlasTexture" id="AtlasTexture_credit_panel"]
 atlas = ExtResource("4_ui_panel")
 region = Rect2(0, 0, 7000, 2134)

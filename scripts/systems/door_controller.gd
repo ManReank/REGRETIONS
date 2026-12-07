@@ -3,7 +3,6 @@ extends StaticBody2D
 
 var ending_started: bool = false
 var door_is_open: bool = false
-var player_entered_passage: bool = false
 var transition_started: bool = false
 
 @onready var door_animation: Node2D = get_node(
@@ -14,9 +13,12 @@ var transition_started: bool = false
 	"../Door Open"
 )
 
+@onready var exit_interaction: Area2D = get_node(
+	"../Door Open/ExitInteraction"
+)
+
 @onready var physical_collision: CollisionPolygon2D = $CollisionPolygon2D
 @onready var sleep_area: Area2D = $SleepArea
-@onready var passage_area: Area2D = $PassageArea
 
 
 func _ready() -> void:
@@ -27,23 +29,18 @@ func _ready() -> void:
 	sleep_area.monitoring = false
 	sleep_area.monitorable = false
 
-	passage_area.monitoring = false
+	exit_interaction.monitorable = false
 
 	StoryObjectManager.story_object_completed.connect(
 		_on_story_object_completed
 	)
 
-	door_animation.connect(
-		"door_opened",
+	door_animation.door_opened.connect(
 		_on_door_animation_finished
 	)
 
-	passage_area.body_entered.connect(
-		_on_passage_body_entered
-	)
-
-	passage_area.body_exited.connect(
-		_on_passage_body_exited
+	exit_interaction.interacted.connect(
+		_on_exit_door_interacted
 	)
 
 
@@ -68,7 +65,7 @@ func _on_story_object_completed(object_id: String) -> void:
 
 	visible = false
 	door_animation.visible = true
-	door_animation.call("open_door_dramatic")
+	door_animation.open_door_dramatic()
 
 
 func _on_door_animation_finished() -> void:
@@ -81,35 +78,22 @@ func _on_door_animation_finished() -> void:
 	opened_visual.visible = true
 
 	physical_collision.set_deferred("disabled", true)
-	passage_area.monitoring = true
+
+	exit_interaction.monitorable = true
 
 	GameManager.player_controls_enabled = true
 
-	print("[DoorController] Door opened. Passage is now accessible.")
+	print("[DoorController] Door opened. Exit interaction enabled.")
 
 
-func _on_passage_body_entered(body: Node2D) -> void:
+func _on_exit_door_interacted(object_id: String) -> void:
+	if object_id != "exit_door":
+		return
+
 	if not door_is_open or transition_started:
 		return
 
-	if body.name != "Eira":
-		return
-
-	player_entered_passage = true
-
-
-func _on_passage_body_exited(body: Node2D) -> void:
-	if not player_entered_passage or transition_started:
-		return
-
-	if body.name != "Eira":
-		return
-
-	player_entered_passage = false
-
-	# Eira datang dari bawah dan harus keluar di sisi atas pintu.
-	if body.global_position.y >= global_position.y:
-		return
+	print("[DoorController] Eira interacted with opened door.")
 
 	_start_hall_transition()
 
@@ -121,7 +105,7 @@ func _start_hall_transition() -> void:
 	transition_started = true
 	GameManager.player_controls_enabled = false
 
-	print("[DoorController] Eira passed the door. Entering hallway transition.")
+	print("[DoorController] Entering hallway transition.")
 
 	var error := get_tree().change_scene_to_file(
 		"res://scenes/endings/hallpng.tscn"
@@ -130,4 +114,7 @@ func _start_hall_transition() -> void:
 	if error != OK:
 		transition_started = false
 		GameManager.player_controls_enabled = true
-		push_error("Gagal membuka hallpng.tscn. Error: " + str(error))
+
+		push_error(
+			"Gagal membuka hallpng.tscn. Error: " + str(error)
+		)
