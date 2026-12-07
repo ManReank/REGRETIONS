@@ -7,7 +7,7 @@ extends Control
 const PANEL_TOP: float = -130.0
 const PANEL_BOTTOM: float = -30.0
 
-const FONT_SIZE: int = 24
+const FONT_SIZE: int = 32
 const NORMAL_TEXT: Color = Color(0.85, 0.85, 0.85)
 const SELECTED_TEXT: Color = Color.WHITE
 const OUTLINE_COLOR: Color = Color.WHITE

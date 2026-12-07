@@ -1,14 +1,14 @@
-
 [gd_scene format=3 uid="uid://d1w75cslpj552"]
 
 [ext_resource type="Texture2D" uid="uid://dgng2nwro7bly" path="res://assets/environment/ENV _03 Metal Door 02.png.png" id="1_7hses"]
 [ext_resource type="Script" uid="uid://d0inivwfyhyov" path="res://core/interaction/interactable.gd" id="2_fp32g"]
-[ext_resource type="Script" path="res://scripts/systems/door_controller.gd" id="3_door"]
+[ext_resource type="Script" uid="uid://s5xh0txbnvwm" path="res://scripts/systems/door_controller.gd" id="3_door"]
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_8bkan"]
-size = Vector2(93.125, 148.75)
+size = Vector2(91.44876, 68.17247)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_passage"]
-size = Vector2(100, 36)
+size = Vector2(118, 42)
 
 [node name="Bed" type="StaticBody2D" unique_id=116703087]
 script = ExtResource("3_door")
@@ -27,13 +27,15 @@ script = ExtResource("2_fp32g")
 object_id = "door"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="SleepArea" unique_id=103370508]
-position = Vector2(-23.5625, 4.625)
+position = Vector2(-24.04819, 30.875465)
+rotation = -2.7471483
+scale = Vector2(0.99999994, 0.9999999)
+skew = -0.1797688
 shape = SubResource("RectangleShape2D_8bkan")
 
-[node name="PassageArea" type="Area2D" parent="."]
+[node name="PassageArea" type="Area2D" parent="." unique_id=984637726]
 collision_layer = 0
-collision_mask = 1
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="PassageArea"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PassageArea" unique_id=452298402]
+position = Vector2(-7, -11)
 shape = SubResource("RectangleShape2D_passage")
-

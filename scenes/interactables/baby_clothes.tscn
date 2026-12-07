@@ -2,10 +2,10 @@
 
 [ext_resource type="Script" uid="uid://d0inivwfyhyov" path="res://core/interaction/interactable.gd" id="1_qu3ai"]
 [ext_resource type="Texture2D" uid="uid://cioamp8bf2ju4" path="res://assets/objects/OBJ_02_Baju_Bayi_64x64.png" id="2_qu3ai"]
-[ext_resource type="PackedScene" path="res://scenes/lighting/blob_shadow.tscn" id="9_blob_shadow"]
+[ext_resource type="PackedScene" uid="uid://csnn2m13i2c6b" path="res://scenes/lighting/blob_shadow.tscn" id="9_blob_shadow"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_235oj"]
-size = Vector2(52.5, 74.5)
+size = Vector2(35, 31)
 
 [node name="Clothes" type="Area2D" unique_id=297100894]
 visibility_layer = 2
@@ -14,8 +14,8 @@ collision_mask = 0
 script = ExtResource("1_qu3ai")
 object_id = "baby_clothes"
 
-[node name="Shadow" parent="." instance=ExtResource("9_blob_shadow")]
-position = Vector2(-9.0, 4.0)
+[node name="Shadow" parent="." unique_id=16699084 instance=ExtResource("9_blob_shadow")]
+position = Vector2(-9, 4)
 scale = Vector2(0.312, 0.131)
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1680625716]
@@ -24,5 +24,5 @@ texture = ExtResource("2_qu3ai")
 offset = Vector2(-45, -811)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1161558661]
-position = Vector2(-11, 1)
+position = Vector2(-9.5, -6.5)
 shape = SubResource("RectangleShape2D_235oj")

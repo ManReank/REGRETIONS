@@ -1,11 +1,10 @@
-
 [gd_scene format=3 uid="uid://cljn56j22moko"]
 
 [ext_resource type="Texture2D" uid="uid://drmucbtf7db73" path="res://assets/environment/ENV__03_Metal_Door_03_png_96x96.png" id="1_open_door"]
-[ext_resource type="Script" path="res://core/interaction/interactable.gd" id="2_interactable"]
+[ext_resource type="Script" uid="uid://d0inivwfyhyov" path="res://core/interaction/interactable.gd" id="2_interactable"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_exit"]
-size = Vector2(48, 64)
+size = Vector2(19, 50)
 
 [node name="Door Open" type="Node2D" unique_id=116703087]
 
@@ -16,7 +15,7 @@ texture = ExtResource("1_open_door")
 offset = Vector2(-6.5, -330)
 flip_h = true
 
-[node name="ExitInteraction" type="Area2D" parent="."]
+[node name="ExitInteraction" type="Area2D" parent="." unique_id=34633425]
 collision_layer = 2
 collision_mask = 0
 monitorable = false
@@ -24,7 +23,6 @@ script = ExtResource("2_interactable")
 object_id = "exit_door"
 interaction_text = "Masuk"
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="ExitInteraction"]
-position = Vector2(9, 0)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ExitInteraction" unique_id=674366200]
+position = Vector2(2.5, -7)
 shape = SubResource("RectangleShape2D_exit")
-

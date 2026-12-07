@@ -25,6 +25,7 @@ var _fade_tween: Tween = null
 
 
 func _ready() -> void:
+	MenuAudio.play_menu_music()
 	warning_overlay.hide()
 	fade_overlay.color = Color(0.0, 0.0, 0.0, 1.0)
 
@@ -102,6 +103,7 @@ func _setup_button_feedback(button: TextureButton) -> void:
 		_animate_button.bind(button, COLOR_PRESSED, Vector2(0.97, 0.97))
 	)
 	button.button_up.connect(_on_button_released.bind(button))
+	button.pressed.connect(MenuAudio.play_click)
 
 
 func _update_button_pivot(button: TextureButton) -> void:
@@ -164,6 +166,7 @@ func _on_warning_start_pressed() -> void:
 		return
 
 	_is_transitioning = true
+	MenuAudio.stop_menu_music()
 	_set_menu_buttons_disabled(true)
 	warning_start_button.disabled = true
 	warning_back_button.disabled = true
@@ -190,6 +193,7 @@ func _on_warning_start_pressed() -> void:
 		)
 
 		_is_transitioning = false
+		MenuAudio.play_menu_music()
 		_set_menu_buttons_disabled(false)
 		warning_start_button.disabled = false
 		warning_back_button.disabled = false

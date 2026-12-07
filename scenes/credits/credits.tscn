@@ -6,7 +6,6 @@
 [ext_resource type="Texture2D" uid="uid://04tbxa5bmyp6" path="res://assets/ui/logo uin.png" id="3_8ggla"]
 [ext_resource type="FontFile" uid="uid://b3wc7pu257gl5" path="res://assets/font/VT323/VT323-Regular.ttf" id="3_17l06"]
 [ext_resource type="Texture2D" uid="uid://b6a5087mswh4r" path="res://assets/ui/inforce.jpeg" id="3_huu5m"]
-[ext_resource type="AudioStream" uid="uid://pvuw7r6mh0bk" path="res://assets/audio/bgm/bgm menu.wav" id="6_icb2l"]
 
 [node name="Credits" type="Control" unique_id=394191388]
 layout_mode = 3
@@ -162,7 +161,3 @@ mouse_filter = 2
 texture = ExtResource("3_huu5m")
 expand_mode = 1
 stretch_mode = 5
-
-[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=1130291193]
-stream = ExtResource("6_icb2l")
-autoplay = true

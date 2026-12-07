@@ -2,15 +2,15 @@
 
 [ext_resource type="SpriteFrames" uid="uid://dwnun8qg6nrqr" path="res://scenes/npc/anak_frames.tres" id="1_frames"]
 [ext_resource type="Script" uid="uid://d0inivwfyhyov" path="res://core/interaction/interactable.gd" id="2_interactable"]
-[ext_resource type="PackedScene" path="res://scenes/lighting/blob_shadow.tscn" id="9_blob_shadow"]
+[ext_resource type="PackedScene" uid="uid://csnn2m13i2c6b" path="res://scenes/lighting/blob_shadow.tscn" id="9_blob_shadow"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_interact"]
-size = Vector2(56, 36)
+size = Vector2(23, 14)
 
 [node name="Child" type="StaticBody2D" unique_id=1774068970]
 
-[node name="Shadow" parent="." instance=ExtResource("9_blob_shadow")]
-position = Vector2(0.0, -3.0)
+[node name="Shadow" parent="." unique_id=1312771891 instance=ExtResource("9_blob_shadow")]
+position = Vector2(0, -3)
 scale = Vector2(0.25, 0.109)
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=607771724]
@@ -29,5 +29,5 @@ object_id = "child"
 interaction_text = "Interaksi"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="InteractArea" unique_id=701773713]
-position = Vector2(0, -6)
+position = Vector2(-0.5, -5)
 shape = SubResource("RectangleShape2D_interact")

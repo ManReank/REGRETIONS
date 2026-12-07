@@ -15,6 +15,7 @@
 [ext_resource type="PackedScene" uid="uid://cnqnv5o68e7s3" path="res://scenes/white_room/door_scene.tscn" id="8_ccupw"]
 [ext_resource type="PackedScene" uid="uid://bgmb2vh06pqhs" path="res://scenes/furniture/Table.tscn" id="8_wh18a"]
 [ext_resource type="PackedScene" path="res://scenes/lighting/ceiling_light.tscn" id="9_ceiling_light"]
+[ext_resource type="Script" uid="uid://cwnjg7mp21ehm" path="res://scripts/systems/day_lighting.gd" id="9_day_lighting"]
 [ext_resource type="PackedScene" uid="uid://cljn56j22moko" path="res://scenes/furniture/door_open.tscn" id="12_3m65h"]
 [ext_resource type="PackedScene" uid="uid://cdlue7cadcteu" path="res://scenes/interactables/baby_clothes.tscn" id="12_8xwrs"]
 [ext_resource type="PackedScene" uid="uid://cf6u5erghwud2" path="res://scenes/interactables/knife.tscn" id="14_gcmxu"]
@@ -25,7 +26,6 @@
 [ext_resource type="PackedScene" uid="uid://5aaem7eo8l0u" path="res://scenes/npc/Child.tscn" id="29_ccupw"]
 [ext_resource type="PackedScene" uid="uid://qwk8pk7bf2jv" path="res://scenes/npc/Husband.tscn" id="30_jg4i3"]
 [ext_resource type="Texture2D" uid="uid://dva3wau4fh724" path="res://assets/environment/Coretan Merah 2.png" id="env_redscribbledecal2"]
-[ext_resource type="Script" path="res://scripts/systems/day_lighting.gd" id="9_day_lighting"]
 
 [node name="WhiteRoom" type="Node2D" unique_id=844027306]
 y_sort_enabled = true
@@ -166,10 +166,14 @@ scale = Vector2(1.15, 1.15)
 [node name="Lighting" type="Node2D" parent="." unique_id=23520138]
 
 [node name="AmbientDark" type="CanvasModulate" parent="Lighting" unique_id=1861701978]
-script = ExtResource("9_day_lighting")
 color = Color(0.33, 0.37, 0.45, 1)
+script = ExtResource("9_day_lighting")
 
 [node name="CeilingLight" parent="Lighting" unique_id=783912041 instance=ExtResource("9_ceiling_light")]
+position = Vector2(374, 356)
+texture_scale = 2.81
+
+[node name="CeilingLight2" parent="Lighting" unique_id=193225456 instance=ExtResource("9_ceiling_light")]
 position = Vector2(374, 356)
 texture_scale = 2.81
 
@@ -177,6 +181,7 @@ texture_scale = 2.81
 position = Vector2(233, 343)
 
 [node name="RoomBounds" type="StaticBody2D" parent="." unique_id=1212725919]
+visible = false
 position = Vector2(640, 380)
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="RoomBounds" unique_id=438238916]

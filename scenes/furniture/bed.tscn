@@ -2,14 +2,14 @@
 
 [ext_resource type="Texture2D" uid="uid://dmfuvsd8ip0od" path="res://assets/environment/ENV_04 Bed.png" id="1_bed"]
 [ext_resource type="Script" uid="uid://d0inivwfyhyov" path="res://core/interaction/interactable.gd" id="2_qx5gi"]
-[ext_resource type="PackedScene" path="res://scenes/lighting/blob_shadow.tscn" id="9_blob_shadow"]
+[ext_resource type="PackedScene" uid="uid://csnn2m13i2c6b" path="res://scenes/lighting/blob_shadow.tscn" id="9_blob_shadow"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_8bkan"]
-size = Vector2(223, 123.5)
+size = Vector2(176.48618, 90.077934)
 
 [node name="Bed" type="StaticBody2D" unique_id=116703087]
 
-[node name="Shadow" parent="." instance=ExtResource("9_blob_shadow")]
+[node name="Shadow" parent="." unique_id=1186520604 instance=ExtResource("9_blob_shadow")]
 position = Vector2(0.4, 31.1)
 scale = Vector2(1.831, 0.769)
 
@@ -26,5 +26,7 @@ script = ExtResource("2_qx5gi")
 object_id = "bed"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="SleepArea" unique_id=103370508]
-position = Vector2(3, -21)
+position = Vector2(11.136629, -52.87813)
+rotation = -0.50440013
+skew = -0.7557277
 shape = SubResource("RectangleShape2D_8bkan")

@@ -2,17 +2,17 @@
 
 [ext_resource type="Script" uid="uid://d0inivwfyhyov" path="res://core/interaction/interactable.gd" id="1_script"]
 [ext_resource type="Texture2D" uid="uid://bhs1vm0pyqy18" path="res://assets/objects/OBJ_01 Karangan Bunga.png" id="2_tex"]
-[ext_resource type="PackedScene" path="res://scenes/lighting/blob_shadow.tscn" id="9_blob_shadow"]
+[ext_resource type="PackedScene" uid="uid://csnn2m13i2c6b" path="res://scenes/lighting/blob_shadow.tscn" id="9_blob_shadow"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_flower"]
-size = Vector2(116, 95)
+size = Vector2(35, 30.021307)
 
 [node name="FlowerWreath" type="Area2D" unique_id=1148825633]
 script = ExtResource("1_script")
 object_id = "flower_wreath"
 
-[node name="Shadow" parent="." instance=ExtResource("9_blob_shadow")]
-position = Vector2(0.0, -5.3)
+[node name="Shadow" parent="." unique_id=721473379 instance=ExtResource("9_blob_shadow")]
+position = Vector2(0, -5.3)
 scale = Vector2(0.328, 0.138)
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=305043911]
@@ -21,5 +21,6 @@ texture = ExtResource("2_tex")
 offset = Vector2(78, -701)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1315648735]
-position = Vector2(5, -15)
+position = Vector2(-19.388184, 10.959928)
+rotation = 0.7718892
 shape = SubResource("RectangleShape2D_flower")

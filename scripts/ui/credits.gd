@@ -6,6 +6,11 @@ const MAIN_MENU_SCENE_PATH: String = "res://scenes/ui/main_menu.tscn"
 var _returning: bool = false
 
 
+func _ready() -> void:
+	# Musik menu dilanjutkan, bukan diulang dari awal
+	MenuAudio.play_menu_music()
+
+
 func _unhandled_input(event: InputEvent) -> void:
 	if _returning:
 		return
@@ -23,6 +28,7 @@ func _return_to_main_menu() -> void:
 		return
 
 	_returning = true
+	MenuAudio.play_click()
 
 	var error: Error = get_tree().change_scene_to_file(
 		MAIN_MENU_SCENE_PATH

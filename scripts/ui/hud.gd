@@ -15,7 +15,7 @@ func _ready() -> void:
 
 
 func _on_day_started(day: int) -> void:
-	day_label.text = "Hari %d" % day
+	day_label.text = " %d " % day
 
 
 func _on_nearby_object_changed(object: Area2D) -> void:
@@ -23,8 +23,7 @@ func _on_nearby_object_changed(object: Area2D) -> void:
 		interaction_hint.hide()
 		return
 
-	var action_text: String = str(object.get("interaction_text"))
-	interaction_hint.text = "[E] " + action_text
+	interaction_hint.text = " E "
 	interaction_hint.show()
 
 

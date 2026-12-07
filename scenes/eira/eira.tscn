@@ -36,7 +36,7 @@ shape = SubResource("CircleShape2D_d11ye")
 [node name="InteractionRay" type="RayCast2D" parent="." unique_id=1877980609]
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1964824181]
-zoom = Vector2(1.5, 1.5)
+zoom = Vector2(1.6, 1.6)
 position_smoothing_enabled = true
 
 [node name="Light" type="PointLight2D" parent="." unique_id=720734599]

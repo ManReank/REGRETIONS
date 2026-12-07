@@ -4,7 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://cl5mrv83a06ob" path="res://assets/environment/Noda Darah 6.png" id="2_6nx7s"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_flower"]
-size = Vector2(60.25, 42.6875)
+size = Vector2(42, 38.34375)
 
 [node name="FlowerWreath" type="Area2D" unique_id=1148825633]
 script = ExtResource("1_6nx7s")
@@ -16,5 +16,5 @@ texture = ExtResource("2_6nx7s")
 offset = Vector2(78, -701)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1315648735]
-position = Vector2(1, -25)
+position = Vector2(0, -22.828125)
 shape = SubResource("RectangleShape2D_flower")

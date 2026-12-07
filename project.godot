@@ -23,6 +23,7 @@ DialogueManager="*uid://cerdek2v243j4"
 DayProgress="*uid://gju1gjr55egy"
 InterpretationManager="*uid://cfhgde017ua50"
 StoryObjectManager="*res://src/autoload/story_object_manager.gd"
+MenuAudio="*uid://4r12sm4uhli2"
 
 [display]
 

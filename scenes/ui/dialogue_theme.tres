@@ -1,0 +1,7 @@
+[gd_resource type="Theme" format=3 uid="uid://523cyfyr2akx"]
+
+[ext_resource type="FontFile" uid="uid://b3wc7pu257gl5" path="res://assets/font/VT323/VT323-Regular.ttf" id="1_tlkhd"]
+
+[resource]
+default_font = ExtResource("1_tlkhd")
+default_font_size = 32

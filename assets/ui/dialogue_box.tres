@@ -1,0 +1,14 @@
+[gd_resource type="StyleBoxTexture" format=3 uid="uid://cevqu2qxx7rhd"]
+
+[ext_resource type="Texture2D" uid="uid://cpp2gl6f0guh" path="res://assets/ui/dialogue_box.png" id="1_frht8"]
+
+[resource]
+content_margin_left = 32.0
+content_margin_top = 18.0
+content_margin_right = 32.0
+content_margin_bottom = 18.0
+texture = ExtResource("1_frht8")
+texture_margin_left = 16.0
+texture_margin_top = 16.0
+texture_margin_right = 16.0
+texture_margin_bottom = 16.0
