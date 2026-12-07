@@ -4,9 +4,9 @@ extends Node2D
 signal door_opened
 
 @export_group("Ukuran & Posisi")
-@export var door_height: float = 200.0
+@export var door_height: float = 127.0
 @export var floor_y: float = 0.0
-@export var open_scale_adjust: float = 1.0
+@export var open_scale_adjust: float = 1.13
 @export var open_offset: Vector2 = Vector2.ZERO
 
 @export_group("Animasi")
@@ -64,7 +64,7 @@ func _fit_sprite(
 	sprite.scale = Vector2(sprite_scale, sprite_scale)
 	sprite.position = Vector2(
 		0.0,
-		floor_y - (used_rect.size.y * sprite_scale) / 2.0
+		floor_y - (used_rect.size.y * sprite_scale) / 0
 	) + extra_offset
 
 
