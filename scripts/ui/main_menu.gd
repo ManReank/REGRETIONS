@@ -2,6 +2,7 @@
 extends Control
 
 const GAME_SCENE_PATH: String = "res://scenes/main/main.tscn"
+const CREDITS_SCENE_PATH: String = "res://scenes/credits/credits.tscn"
 const FADE_DURATION: float = 0.35
 
 const COLOR_NORMAL: Color = Color(0.95, 0.96, 0.98, 1.0)
@@ -12,9 +13,6 @@ const COLOR_PRESSED: Color = Color(0.84, 0.78, 0.8, 1.0)
 @onready var play_button: TextureButton = $MenuMargin/MenuContent/ButtonsBox/PlayButton
 @onready var credit_button: TextureButton = $MenuMargin/MenuContent/ButtonsBox/CreditButton
 @onready var exit_button: TextureButton = $MenuMargin/MenuContent/ButtonsBox/ExitButton
-
-@onready var credit_overlay: Control = $CreditOverlay
-@onready var close_credit_button: TextureButton = $CreditOverlay/Center/CreditPanel/ContentMargin/CreditVBox/CloseCenter/CloseButton
 
 @onready var warning_overlay: Control = $WarningOverlay
 @onready var warning_start_button: TextureButton = $WarningOverlay/Center/WarningPanel/ContentMargin/WarningVBox/Buttons/StartButton
@@ -27,14 +25,12 @@ var _fade_tween: Tween = null
 
 
 func _ready() -> void:
-	credit_overlay.hide()
 	warning_overlay.hide()
 	fade_overlay.color = Color(0.0, 0.0, 0.0, 1.0)
 
 	play_button.pressed.connect(_on_play_pressed)
 	credit_button.pressed.connect(_on_credit_pressed)
 	exit_button.pressed.connect(_on_exit_pressed)
-	close_credit_button.pressed.connect(_on_close_credit_pressed)
 
 	warning_start_button.pressed.connect(_on_warning_start_pressed)
 	warning_back_button.pressed.connect(_on_warning_back_pressed)
@@ -43,7 +39,6 @@ func _ready() -> void:
 		play_button,
 		credit_button,
 		exit_button,
-		close_credit_button,
 		warning_start_button,
 		warning_back_button
 	]:
@@ -60,29 +55,34 @@ func _notification(what: int) -> void:
 	if what == NOTIFICATION_WM_GO_BACK_REQUEST:
 		if warning_overlay.visible:
 			_on_warning_back_pressed()
-		elif credit_overlay.visible:
-			_on_close_credit_pressed()
 		elif not _is_transitioning:
 			_on_exit_pressed()
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if event.is_action_pressed("ui_cancel"):
-		if warning_overlay.visible:
-			_on_warning_back_pressed()
-			get_viewport().set_input_as_handled()
-		elif credit_overlay.visible:
-			_on_close_credit_pressed()
-			get_viewport().set_input_as_handled()
+	if event.is_action_pressed("ui_cancel") and warning_overlay.visible:
+		_on_warning_back_pressed()
+		get_viewport().set_input_as_handled()
 
 
 func _play_intro() -> void:
 	_fade_tween = create_tween()
-	_fade_tween.tween_property(fade_overlay, "color:a", 0.0, FADE_DURATION)
+	_fade_tween.tween_property(
+		fade_overlay,
+		"color:a",
+		0.0,
+		FADE_DURATION
+	)
 
 	title_logo.modulate.a = 0.0
+
 	var title_tween: Tween = create_tween()
-	title_tween.tween_property(title_logo, "modulate:a", 1.0, 0.6)
+	title_tween.tween_property(
+		title_logo,
+		"modulate:a",
+		1.0,
+		0.6
+	)
 
 
 func _setup_button_feedback(button: TextureButton) -> void:
@@ -90,11 +90,17 @@ func _setup_button_feedback(button: TextureButton) -> void:
 	button.resized.connect(_update_button_pivot.bind(button))
 	call_deferred("_update_button_pivot", button)
 
-	button.mouse_entered.connect(_animate_button.bind(button, COLOR_HOVER, Vector2(1.04, 1.04)))
+	button.mouse_entered.connect(
+		_animate_button.bind(button, COLOR_HOVER, Vector2(1.04, 1.04))
+	)
 	button.mouse_exited.connect(_reset_button_visual.bind(button))
-	button.focus_entered.connect(_animate_button.bind(button, COLOR_HOVER, Vector2(1.04, 1.04)))
+	button.focus_entered.connect(
+		_animate_button.bind(button, COLOR_HOVER, Vector2(1.04, 1.04))
+	)
 	button.focus_exited.connect(_reset_button_visual.bind(button))
-	button.button_down.connect(_animate_button.bind(button, COLOR_PRESSED, Vector2(0.97, 0.97)))
+	button.button_down.connect(
+		_animate_button.bind(button, COLOR_PRESSED, Vector2(0.97, 0.97))
+	)
 	button.button_up.connect(_on_button_released.bind(button))
 
 
@@ -116,15 +122,21 @@ func _on_button_released(button: TextureButton) -> void:
 		_animate_button(button, COLOR_NORMAL, Vector2.ONE)
 
 
-func _animate_button(button: TextureButton, target_color: Color, target_scale: Vector2) -> void:
+func _animate_button(
+	button: TextureButton,
+	target_color: Color,
+	target_scale: Vector2
+) -> void:
 	if button.has_meta("_hover_tween"):
 		var existing_tween: Tween = button.get_meta("_hover_tween") as Tween
+
 		if existing_tween != null and existing_tween.is_valid():
 			existing_tween.kill()
 
 	var tween: Tween = create_tween().set_parallel(true)
 	tween.tween_property(button, "modulate", target_color, 0.12)
 	tween.tween_property(button, "scale", target_scale, 0.12)
+
 	button.set_meta("_hover_tween", tween)
 
 
@@ -160,13 +172,23 @@ func _on_warning_start_pressed() -> void:
 		_fade_tween.kill()
 
 	_fade_tween = create_tween()
-	_fade_tween.tween_property(fade_overlay, "color:a", 1.0, FADE_DURATION)
+	_fade_tween.tween_property(
+		fade_overlay,
+		"color:a",
+		1.0,
+		FADE_DURATION
+	)
+
 	await _fade_tween.finished
 
 	var error: Error = get_tree().change_scene_to_file(GAME_SCENE_PATH)
 
 	if error != OK:
-		push_error("Gagal memuat scene gameplay: %s (error %d)" % [GAME_SCENE_PATH, error])
+		push_error(
+			"Gagal memuat scene gameplay: %s (error %d)"
+			% [GAME_SCENE_PATH, error]
+		)
+
 		_is_transitioning = false
 		_set_menu_buttons_disabled(false)
 		warning_start_button.disabled = false
@@ -178,13 +200,33 @@ func _on_credit_pressed() -> void:
 	if _is_transitioning:
 		return
 
-	credit_overlay.show()
-	close_credit_button.grab_focus()
+	_is_transitioning = true
+	_set_menu_buttons_disabled(true)
 
+	if _fade_tween != null and _fade_tween.is_valid():
+		_fade_tween.kill()
 
-func _on_close_credit_pressed() -> void:
-	credit_overlay.hide()
-	credit_button.grab_focus()
+	_fade_tween = create_tween()
+	_fade_tween.tween_property(
+		fade_overlay,
+		"color:a",
+		1.0,
+		FADE_DURATION
+	)
+
+	await _fade_tween.finished
+
+	var error: Error = get_tree().change_scene_to_file(CREDITS_SCENE_PATH)
+
+	if error != OK:
+		push_error(
+			"Gagal memuat scene Credits: %s (error %d)"
+			% [CREDITS_SCENE_PATH, error]
+		)
+
+		_is_transitioning = false
+		_set_menu_buttons_disabled(false)
+		fade_overlay.color.a = 0.0
 
 
 func _on_exit_pressed() -> void:

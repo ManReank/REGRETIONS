@@ -1,8 +1,35 @@
+
 extends Control
 
-signal credits_finished
+const MAIN_MENU_SCENE_PATH: String = "res://scenes/ui/main_menu.tscn"
+
+var _returning: bool = false
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if event.is_action_pressed("ui_accept") or event.is_action_pressed("ui_cancel"):
-		credits_finished.emit()
+	if _returning:
+		return
+
+	if not event.is_action_pressed("ui_accept") \
+	and not event.is_action_pressed("ui_cancel"):
+		return
+
+	get_viewport().set_input_as_handled()
+	_return_to_main_menu()
+
+
+func _return_to_main_menu() -> void:
+	if _returning:
+		return
+
+	_returning = true
+
+	var error: Error = get_tree().change_scene_to_file(
+		MAIN_MENU_SCENE_PATH
+	)
+
+	if error != OK:
+		_returning = false
+		push_error(
+			"Gagal kembali ke Main Menu. Error: %d" % error
+		)
