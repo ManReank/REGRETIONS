@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://b10cnxjtak7ny" path="res://assets/environment/derived/LORONG GABUNGAN)-pixel-snapper-export.png" id="1_13w08"]
 [ext_resource type="PackedScene" uid="uid://d12x6e6tsbduv" path="res://scenes/eira/eira.tscn" id="2_k8kbu"]
 [ext_resource type="PackedScene" uid="uid://1ihpgw1p3162" path="res://scenes/furniture/chair.tscn" id="3_k8kbu"]
+[ext_resource type="PackedScene" path="res://scenes/lighting/ceiling_light.tscn" id="9_ceiling_light"]
 
 [node name="Hall" type="Node2D" unique_id=1506430908]
 
@@ -68,3 +69,28 @@ polygon = PackedVector2Array(1484, -827, 1677, -731, 118, 44, -48, -68)
 position = Vector2(1146.0001, 143)
 scale = Vector2(0.6, 0.6)
 script = null
+
+[node name="Lighting" type="Node2D" parent="."]
+
+[node name="AmbientDark" type="CanvasModulate" parent="Lighting"]
+color = Color(0.2, 0.23, 0.3, 1)
+
+[node name="Light1" parent="Lighting" instance=ExtResource("9_ceiling_light")]
+position = Vector2(266, 600)
+energy = 1.0
+texture_scale = 1.6
+
+[node name="Light2" parent="Lighting" instance=ExtResource("9_ceiling_light")]
+position = Vector2(620, 430)
+energy = 1.0
+texture_scale = 1.6
+
+[node name="Light3" parent="Lighting" instance=ExtResource("9_ceiling_light")]
+position = Vector2(973, 255)
+energy = 1.0
+texture_scale = 1.6
+
+[node name="Light4" parent="Lighting" instance=ExtResource("9_ceiling_light")]
+position = Vector2(1328, 80)
+energy = 1.0
+texture_scale = 1.6

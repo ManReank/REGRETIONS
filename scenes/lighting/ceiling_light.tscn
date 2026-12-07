@@ -1,0 +1,9 @@
+[gd_scene format=3]
+
+[ext_resource type="GradientTexture2D" path="res://scenes/lighting/light_gradient.tres" id="1_tex"]
+
+[node name="CeilingLight" type="PointLight2D"]
+color = Color(0.87, 0.91, 1, 1)
+energy = 1.2
+texture = ExtResource("1_tex")
+texture_scale = 4.0

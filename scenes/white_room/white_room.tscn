@@ -14,6 +14,7 @@
 [ext_resource type="PackedScene" uid="uid://ubdhwj6jmdkr" path="res://scenes/furniture/Sink.tscn" id="7_ercdp"]
 [ext_resource type="PackedScene" uid="uid://cnqnv5o68e7s3" path="res://scenes/white_room/door_scene.tscn" id="8_ccupw"]
 [ext_resource type="PackedScene" uid="uid://bgmb2vh06pqhs" path="res://scenes/furniture/Table.tscn" id="8_wh18a"]
+[ext_resource type="PackedScene" path="res://scenes/lighting/ceiling_light.tscn" id="9_ceiling_light"]
 [ext_resource type="PackedScene" uid="uid://cljn56j22moko" path="res://scenes/furniture/door_open.tscn" id="12_3m65h"]
 [ext_resource type="PackedScene" uid="uid://cdlue7cadcteu" path="res://scenes/interactables/baby_clothes.tscn" id="12_8xwrs"]
 [ext_resource type="PackedScene" uid="uid://cf6u5erghwud2" path="res://scenes/interactables/knife.tscn" id="14_gcmxu"]
@@ -24,6 +25,7 @@
 [ext_resource type="PackedScene" uid="uid://5aaem7eo8l0u" path="res://scenes/npc/Child.tscn" id="29_ccupw"]
 [ext_resource type="PackedScene" uid="uid://qwk8pk7bf2jv" path="res://scenes/npc/Husband.tscn" id="30_jg4i3"]
 [ext_resource type="Texture2D" uid="uid://dva3wau4fh724" path="res://assets/environment/Coretan Merah 2.png" id="env_redscribbledecal2"]
+[ext_resource type="Script" path="res://scripts/systems/day_lighting.gd" id="9_day_lighting"]
 
 [node name="WhiteRoom" type="Node2D" unique_id=844027306]
 y_sort_enabled = true
@@ -87,7 +89,6 @@ y_sort_enabled = true
 y_sort_enabled = true
 
 [node name="Door" parent="WorldObjects/Furniture" unique_id=116703087 instance=ExtResource("2_88utd")]
-visible = false
 position = Vector2(450, 253)
 scale = Vector2(0.5, 0.5)
 skew = 0.02617991
@@ -105,7 +106,6 @@ position = Vector2(528, 338)
 scale = Vector2(0.5, 0.5)
 
 [node name="Door Open" parent="WorldObjects/Furniture" unique_id=1079751018 instance=ExtResource("12_3m65h")]
-visible = false
 position = Vector2(431, 261)
 scale = Vector2(2, 2)
 
@@ -164,6 +164,14 @@ position = Vector2(226, 318)
 scale = Vector2(1.15, 1.15)
 
 [node name="Lighting" type="Node2D" parent="." unique_id=23520138]
+
+[node name="AmbientDark" type="CanvasModulate" parent="Lighting" unique_id=1861701978]
+script = ExtResource("9_day_lighting")
+color = Color(0.33, 0.37, 0.45, 1)
+
+[node name="CeilingLight" parent="Lighting" unique_id=783912041 instance=ExtResource("9_ceiling_light")]
+position = Vector2(374, 356)
+texture_scale = 2.81
 
 [node name="Foreground" type="Node2D" parent="." unique_id=1076815780]
 position = Vector2(233, 343)

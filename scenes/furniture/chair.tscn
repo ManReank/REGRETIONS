@@ -2,9 +2,14 @@
 
 [ext_resource type="Script" uid="uid://s5xh0txbnvwm" path="res://scripts/systems/door_controller.gd" id="1_w3pvj"]
 [ext_resource type="Texture2D" uid="uid://bkdds8mt3t2h6" path="res://assets/environment/kursi _96 x 96.png" id="2_w3pvj"]
+[ext_resource type="PackedScene" path="res://scenes/lighting/blob_shadow.tscn" id="9_blob_shadow"]
 
 [node name="Bed" type="StaticBody2D" unique_id=116703087]
 script = ExtResource("1_w3pvj")
+
+[node name="Shadow" parent="." instance=ExtResource("9_blob_shadow")]
+position = Vector2(-6.5, 37.9)
+scale = Vector2(0.504, 0.212)
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=2014144641]
 position = Vector2(7, 484)

@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://d0inivwfyhyov" path="res://core/interaction/interactable.gd" id="1_g25hg"]
 [ext_resource type="Texture2D" uid="uid://drys4b3055pqx" path="res://assets/objects/OBJ_05 Cincin Pernikahan.png" id="2_g25hg"]
+[ext_resource type="PackedScene" path="res://scenes/lighting/blob_shadow.tscn" id="9_blob_shadow"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_flower"]
 size = Vector2(37.25, 26.6875)
@@ -9,6 +10,10 @@ size = Vector2(37.25, 26.6875)
 [node name="FlowerWreath" type="Area2D" unique_id=1148825633]
 script = ExtResource("1_g25hg")
 object_id = "wedding_ring"
+
+[node name="Shadow" parent="." instance=ExtResource("9_blob_shadow")]
+position = Vector2(0.3, -17.8)
+scale = Vector2(0.104, 0.047)
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=305043911]
 scale = Vector2(0.031, 0.035)

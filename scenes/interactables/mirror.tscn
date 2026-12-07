@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://d0inivwfyhyov" path="res://core/interaction/interactable.gd" id="1_hj66i"]
 [ext_resource type="Texture2D" uid="uid://5v1vfeen85dq" path="res://assets/objects/OBJ_07 Cermin 02.png" id="2_hj66i"]
+[ext_resource type="PackedScene" path="res://scenes/lighting/blob_shadow.tscn" id="9_blob_shadow"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_235oj"]
 size = Vector2(117, 231)
@@ -12,6 +13,10 @@ collision_layer = 0
 collision_mask = 0
 script = ExtResource("1_hj66i")
 object_id = "mirror"
+
+[node name="Shadow" parent="." instance=ExtResource("9_blob_shadow")]
+position = Vector2(42.1, 21.0)
+scale = Vector2(0.667, 0.28)
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1680625716]
 position = Vector2(58.771484, 26.500347)

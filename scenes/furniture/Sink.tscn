@@ -1,8 +1,13 @@
 [gd_scene format=3 uid="uid://ubdhwj6jmdkr"]
 
 [ext_resource type="Texture2D" uid="uid://c3f8cox7yaqrc" path="res://assets/environment/ENV_05 Sink 01.png.png" id="1_2haqc"]
+[ext_resource type="PackedScene" path="res://scenes/lighting/blob_shadow.tscn" id="9_blob_shadow"]
 
 [node name="Bed" type="StaticBody2D" unique_id=116703087]
+
+[node name="Shadow" parent="." instance=ExtResource("9_blob_shadow")]
+position = Vector2(-0.7, 27.0)
+scale = Vector2(1.264, 0.531)
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=2014144641]
 scale = Vector2(0.1, 0.1)

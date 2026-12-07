@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://d0inivwfyhyov" path="res://core/interaction/interactable.gd" id="1_script"]
 [ext_resource type="Texture2D" uid="uid://bhs1vm0pyqy18" path="res://assets/objects/OBJ_01 Karangan Bunga.png" id="2_tex"]
+[ext_resource type="PackedScene" path="res://scenes/lighting/blob_shadow.tscn" id="9_blob_shadow"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_flower"]
 size = Vector2(116, 95)
@@ -9,6 +10,10 @@ size = Vector2(116, 95)
 [node name="FlowerWreath" type="Area2D" unique_id=1148825633]
 script = ExtResource("1_script")
 object_id = "flower_wreath"
+
+[node name="Shadow" parent="." instance=ExtResource("9_blob_shadow")]
+position = Vector2(0.0, -5.3)
+scale = Vector2(0.328, 0.138)
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=305043911]
 scale = Vector2(0.031, 0.035)

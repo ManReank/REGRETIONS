@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://csnn2m13i2c6b"]
+
+[ext_resource type="Texture2D" path="res://scenes/lighting/shadow_gradient.tres" id="1_tex"]
+
+[node name="Shadow" type="Sprite2D" unique_id=151366829]
+texture = ExtResource("1_tex")

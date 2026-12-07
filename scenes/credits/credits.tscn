@@ -87,20 +87,20 @@ theme_override_fonts/bold_italics_font = ExtResource("3_17l06")
 theme_override_fonts/italics_font = ExtResource("3_17l06")
 theme_override_fonts/mono_font = ExtResource("3_17l06")
 bbcode_enabled = true
-text = "[font_size=25][color=#bdbdbd]Story by[/color][/font_size]
-[font_size=35][b]Aflah Nur Hidayat[/b][/font_size]
+text = "[font_size=30][color=#bdbdbd]Story by[/color][/font_size]
+[font_size=40][b]Aflah Nur Hidayat[/b][/font_size]
 
-[font_size=25][color=#bdbdbd]2D Artist[/color][/font_size]
-[font_size=35][b]Fitri Nur Janati[/b][/font_size]
+[font_size=30][color=#bdbdbd]2D Artist[/color][/font_size]
+[font_size=40][b]Fitri Nur Janati[/b][/font_size]
 
-[font_size=25][color=#bdbdbd]Sound Designer[/color][/font_size]
-[font_size=35][b]M.Rausyan Fikri[/b][/font_size]
-[font_size=35][b]Maula Kafka Athoya[/b][/font_size]
+[font_size=30][color=#bdbdbd]Sound Designer[/color][/font_size]
+[font_size=40][b]M.Rausyan Fikri[/b][/font_size]
+[font_size=40][b]Maula Kafka Athoya[/b][/font_size]
 
-[font_size=25][color=#bdbdbd]Game Engineer[/color][/font_size]
-[font_size=35][b]Yovaris Ranu Ardian[/b][/font_size]
-[font_size=35][b]Aflah Nur Hidayat[/b][/font_size]
-[font_size=35][b]Faiz Fajar Tri Handoko[/b][/font_size]"
+[font_size=30][color=#bdbdbd]Game Engineer[/color][/font_size]
+[font_size=40][b]Yovaris Ranu Ardian[/b][/font_size]
+[font_size=40][b]Aflah Nur Hidayat[/b][/font_size]
+[font_size=40][b]Faiz Fajar Tri Handoko[/b][/font_size]"
 fit_content = true
 scroll_active = false
 
@@ -115,13 +115,13 @@ theme_override_fonts/bold_italics_font = ExtResource("3_17l06")
 theme_override_fonts/italics_font = ExtResource("3_17l06")
 theme_override_fonts/mono_font = ExtResource("3_17l06")
 bbcode_enabled = true
-text = "[font_size=25][color=#bdbdbd]Special Thanks to[/color][/font_size]
-[font_size=35][b]Rozikna Hafiz \"MUSO\"[/b][/font_size]
-[font_size=35][b]Edy Subowo[/b][/font_size]
-[font_size=35][b]Ahmad Awwabin[/b][/font_size]
-[font_size=35][b]Muhammad Rifqi[/b][/font_size]
-[font_size=35][b]Zaky Ubaidillah[/b][/font_size]
-[font_size=35][b]Jounatan[/b][/font_size]"
+text = "[font_size=30][color=#bdbdbd]Special Thanks to[/color][/font_size]
+[font_size=40][b]Rozikna Hafiz \"MUSO\"[/b][/font_size]
+[font_size=40][b]Edy Subowo[/b][/font_size]
+[font_size=40][b]Ahmad Awwabin[/b][/font_size]
+[font_size=40][b]Muhammad Rifqi[/b][/font_size]
+[font_size=40][b]Zaky Ubaidillah[/b][/font_size]
+[font_size=40][b]Jounatan[/b][/font_size]"
 fit_content = true
 scroll_active = false
 
