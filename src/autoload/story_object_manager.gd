@@ -2,6 +2,7 @@
 extends Node
 
 signal story_object_interacted(object_id: String)
+signal story_object_completed(object_id: String)
 
 const STORY_OBJECTS_PATH: String = "res://data/story/story_objects.json"
 const CHOICE_PROMPT: String = "Bagaimana Eira memahami ingatan ini?"
@@ -94,8 +95,14 @@ func _start_narrative(entry: Dictionary) -> void:
 
 func _on_dialogue_finished() -> void:
 	if awaiting_response:
+		var completed_id := pending_object_id
+
 		awaiting_response = false
 		pending_object_id = ""
+
+		if not completed_id.is_empty():
+			story_object_completed.emit(completed_id)
+
 		return
 
 	if awaiting_narrative:
@@ -125,11 +132,12 @@ func _start_choices() -> void:
 			"StoryObjectManager: Harus tersedia tiga pilihan interpretasi."
 		)
 		return
+
 	print(
-	"[StoryObjectManager] Membuka pilihan untuk: ",
-	pending_object_id,
-	" | Pilihan: ",
-	choices
+		"[StoryObjectManager] Membuka pilihan untuk: ",
+		pending_object_id,
+		" | Pilihan: ",
+		choices
 	)
 
 	DialogueManager.start_choices(CHOICE_PROMPT, choices)

@@ -23,6 +23,8 @@ region = Rect2(277, 983, 1749, 338)
 atlas = ExtResource("3_buttons")
 region = Rect2(277, 1458, 1749, 338)
 
+
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_credit_panel"]
 atlas = ExtResource("4_ui_panel")
 region = Rect2(0, 0, 7000, 2134)
@@ -141,107 +143,6 @@ theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_fonts/font = ExtResource("4_uhagc")
 theme_override_font_sizes/font_size = 50
 text = "EXIT"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="CreditOverlay" type="Control" parent="." unique_id=885843504]
-visible = false
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-
-[node name="Backdrop" type="ColorRect" parent="CreditOverlay" unique_id=1323883845]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-color = Color(0.02, 0.02, 0.03, 0.8)
-
-[node name="Center" type="CenterContainer" parent="CreditOverlay" unique_id=704764798]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-
-[node name="CreditPanel" type="Control" parent="CreditOverlay/Center" unique_id=458577052]
-custom_minimum_size = Vector2(680, 360)
-layout_mode = 2
-
-[node name="PanelFrame" type="TextureRect" parent="CreditOverlay/Center/CreditPanel" unique_id=206908321]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-texture = SubResource("AtlasTexture_credit_panel")
-expand_mode = 1
-
-[node name="ContentMargin" type="MarginContainer" parent="CreditOverlay/Center/CreditPanel" unique_id=1428163064]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_constants/margin_left = 56
-theme_override_constants/margin_top = 42
-theme_override_constants/margin_right = 56
-theme_override_constants/margin_bottom = 42
-
-[node name="CreditVBox" type="VBoxContainer" parent="CreditOverlay/Center/CreditPanel/ContentMargin" unique_id=1461050665]
-layout_mode = 2
-theme_override_constants/separation = 16
-alignment = 1
-
-[node name="CreditTitle" type="Label" parent="CreditOverlay/Center/CreditPanel/ContentMargin/CreditVBox" unique_id=484339049]
-layout_mode = 2
-theme_override_colors/font_color = Color(0.92, 0.94, 0.95, 1)
-theme_override_font_sizes/font_size = 28
-text = "CREDIT"
-horizontal_alignment = 1
-
-[node name="CreditText" type="Label" parent="CreditOverlay/Center/CreditPanel/ContentMargin/CreditVBox" unique_id=1213957622]
-layout_mode = 2
-theme_override_colors/font_color = Color(0.75, 0.79, 0.81, 1)
-theme_override_fonts/font = ExtResource("4_uhagc")
-theme_override_font_sizes/font_size = 18
-text = "REGRETIONS
-
-Game Design, Programming & Art
-Tim Pengembang REGRETIONS
-
-Built with Godot Engine 4.x"
-horizontal_alignment = 1
-autowrap_mode = 3
-
-[node name="CloseCenter" type="CenterContainer" parent="CreditOverlay/Center/CreditPanel/ContentMargin/CreditVBox" unique_id=1141293734]
-layout_mode = 2
-
-[node name="CloseButton" type="TextureButton" parent="CreditOverlay/Center/CreditPanel/ContentMargin/CreditVBox/CloseCenter" unique_id=165050804]
-custom_minimum_size = Vector2(220, 48)
-layout_mode = 2
-texture_normal = SubResource("AtlasTexture_btn_play")
-ignore_texture_size = true
-stretch_mode = 5
-
-[node name="Label" type="Label" parent="CreditOverlay/Center/CreditPanel/ContentMargin/CreditVBox/CloseCenter/CloseButton" unique_id=389923491]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_colors/font_color = Color(0.08, 0.09, 0.11, 1)
-theme_override_font_sizes/font_size = 20
-text = "BACK"
 horizontal_alignment = 1
 vertical_alignment = 1
 

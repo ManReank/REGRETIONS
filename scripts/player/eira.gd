@@ -41,6 +41,12 @@ func _ready() -> void:
 
 
 func _physics_process(_delta: float) -> void:
+	if not GameManager.player_controls_enabled:
+		velocity = Vector2.ZERO
+		move_and_slide()
+		_update_animation(false)
+		return
+
 	if DialogueManager.is_dialogue_active:
 		velocity = Vector2.ZERO
 		move_and_slide()
@@ -66,16 +72,17 @@ func _physics_process(_delta: float) -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
+	if not GameManager.player_controls_enabled:
+		return
+
 	if not event.is_action_pressed("interact"):
 		return
 
-	# Saat dialog aktif, DialogueUI yang menangani tombol interaksi.
 	if DialogueManager.is_dialogue_active:
 		return
 
 	InteractionManager.interact()
 	get_viewport().set_input_as_handled()
-
 
 func _update_facing(direction: Vector2) -> void:
 	var horizontal: String = "right" if direction.x > 0.0 else "left"

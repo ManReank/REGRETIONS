@@ -1,27 +1,15 @@
-extends Node2D
-# Pintu terbuka dramatis dengan 2 asset (Godot 4).
-#
-# CARA PAKAI DI GAME:
-#  1. Instance door_scene.tscn di level Anda (drag ke scene level).
-#  2. Taruh node DoorScene tepat di TENGAH-BAWAH pintu aslinya (titik pijak pintu di lantai).
-#  3. Atur door_height = tinggi pintu di layar (samakan dengan pintu Anda), lalu hapus pintu lama.
-#  4. Panggil open_door_dramatic() dari script Anda, mis. saat pemain menekan tombol interaksi.
-#     Contoh:  $DoorScene.open_door_dramatic()
-#  5. Matikan "open_on_click" kalau sudah tidak mau tes dengan klik.
-#
-# Efek kamera memakai Camera2D yang sedang aktif di game (scene ini tidak punya kamera sendiri).
-# Syarat gambar: background TRANSPARAN (PNG).
 
-signal door_opened   # terkirim tepat saat pintu terbuka (bisa dipakai untuk membuka akses ke ruangan, dsb.)
+extends Node2D
+
+signal door_opened
 
 @export_group("Ukuran & Posisi")
-@export var door_height: float = 200.0       # tinggi pintu di layar (piksel), samakan dengan pintu di game
-@export var floor_y: float = 0.0             # 0 = titik node berada di lantai (tengah-bawah pintu)
-@export var open_scale_adjust: float = 1.0   # ubah kalau pintu terbuka terlalu besar/kecil (mis. 0.9 / 1.1)
-@export var open_offset: Vector2 = Vector2.ZERO  # geser manual pintu terbuka bila kurang pas
+@export var door_height: float = 200.0
+@export var floor_y: float = 0.0
+@export var open_scale_adjust: float = 1.0
+@export var open_offset: Vector2 = Vector2.ZERO
 
 @export_group("Animasi")
-@export var open_on_click: bool = true       # untuk tes saja; matikan di game
 @export var rattle_count: int = 8
 @export var rattle_strength: float = 3.0
 @export var tension_pause: float = 0.6
@@ -37,83 +25,201 @@ signal door_opened   # terkirim tepat saat pintu terbuka (bisa dipakai untuk mem
 @onready var bang: AudioStreamPlayer = $Bang
 @onready var flash: ColorRect = $FlashLayer/Flash
 
-var opened := false
-var closed_base_pos := Vector2.ZERO
-var open_base_scale := Vector2.ONE
+var opened: bool = false
+var closed_base_pos: Vector2 = Vector2.ZERO
+var open_base_scale: Vector2 = Vector2.ONE
+
 
 func _ready() -> void:
 	_fit_sprite(closed_door, 1.0, Vector2.ZERO)
 	_fit_sprite(open_door, open_scale_adjust, open_offset)
+
 	closed_base_pos = closed_door.position
 	open_base_scale = open_door.scale
 
-# Potong area kosong, skala ke door_height, rata ke lantai (tengah-bawah)
-func _fit_sprite(s: Sprite2D, scale_adjust: float, extra_offset: Vector2) -> void:
-	if s.texture == null:
-		return
-	var img := s.texture.get_image()
-	var used := Rect2(img.get_used_rect())
-	if used.size.y <= 0.0:
-		used = Rect2(Vector2.ZERO, s.texture.get_size())
-	s.centered = true
-	s.region_enabled = true
-	s.region_rect = used
-	var k := (door_height / used.size.y) * scale_adjust
-	s.scale = Vector2(k, k)
-	s.position = Vector2(0.0, floor_y - (used.size.y * k) / 2.0) + extra_offset
+	closed_door.visible = true
+	open_door.visible = false
 
-func _unhandled_input(event: InputEvent) -> void:
-	if not open_on_click:
+
+func _fit_sprite(
+	sprite: Sprite2D,
+	scale_adjust: float,
+	extra_offset: Vector2
+) -> void:
+	if sprite.texture == null:
 		return
-	if event.is_action_pressed("ui_accept") or (event is InputEventMouseButton and event.pressed):
-		open_door_dramatic()
+
+	var image := sprite.texture.get_image()
+	var used_rect := Rect2(image.get_used_rect())
+
+	if used_rect.size.y <= 0.0:
+		used_rect = Rect2(Vector2.ZERO, sprite.texture.get_size())
+
+	sprite.centered = true
+	sprite.region_enabled = true
+	sprite.region_rect = used_rect
+
+	var sprite_scale := (door_height / used_rect.size.y) * scale_adjust
+
+	sprite.scale = Vector2(sprite_scale, sprite_scale)
+	sprite.position = Vector2(
+		0.0,
+		floor_y - (used_rect.size.y * sprite_scale) / 2.0
+	) + extra_offset
+
 
 func open_door_dramatic() -> void:
 	if opened:
 		return
+
 	opened = true
 	creak.play()
 
-	var cam := get_viewport().get_camera_2d()
-	var base_x := closed_base_pos.x
+	var camera := get_viewport().get_camera_2d()
+	var original_zoom := Vector2.ONE
 
-	var t := create_tween()
-	for i in rattle_count:
-		t.tween_property(closed_door, "position:x", base_x + randf_range(-rattle_strength, rattle_strength), 0.05)
-	t.tween_property(closed_door, "position:x", base_x, 0.05)
-	if cam and camera_zoom:
-		var z0 := cam.zoom
-		t.tween_property(cam, "zoom", z0 * camera_zoom_amount, tension_pause).set_trans(Tween.TRANS_SINE)
-		t.tween_callback(_burst.bind(cam, z0))
+	if camera != null:
+		original_zoom = camera.zoom
+
+	var tween := create_tween()
+
+	for i in range(rattle_count):
+		var offset := randf_range(
+			-rattle_strength,
+			rattle_strength
+		)
+
+		tween.tween_property(
+			closed_door,
+			"position:x",
+			closed_base_pos.x + offset,
+			0.05
+		)
+
+	tween.tween_property(
+		closed_door,
+		"position:x",
+		closed_base_pos.x,
+		0.05
+	)
+
+	if camera != null and camera_zoom:
+		tween.tween_property(
+			camera,
+			"zoom",
+			original_zoom * camera_zoom_amount,
+			tension_pause
+		).set_trans(Tween.TRANS_SINE)
 	else:
-		t.tween_interval(tension_pause)
-		t.tween_callback(_burst.bind(cam, Vector2.ONE))
+		tween.tween_interval(tension_pause)
 
-func _burst(cam: Camera2D, z0: Vector2) -> void:
+	tween.tween_callback(
+		_begin_open_effects.bind(camera, original_zoom)
+	)
+
+
+func _begin_open_effects(
+	camera: Camera2D,
+	original_zoom: Vector2
+) -> void:
 	bang.play()
+
 	closed_door.visible = false
 	open_door.visible = true
-	door_opened.emit()
-
 	open_door.scale = open_base_scale * 1.06
-	var t := create_tween().set_parallel(true)
-	t.tween_property(open_door, "scale", open_base_scale, 0.5).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
-	if cam and camera_zoom:
-		t.tween_property(cam, "zoom", z0, 0.6).set_trans(Tween.TRANS_QUINT).set_ease(Tween.EASE_OUT)
 
+	var tween := create_tween()
+	tween.set_parallel(true)
+
+	# Animasi visual pintu terbuka.
+	tween.tween_property(
+		open_door,
+		"scale",
+		open_base_scale,
+		0.5
+	).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+
+	# Kembalikan zoom kamera.
+	if camera != null and camera_zoom:
+		tween.tween_property(
+			camera,
+			"zoom",
+			original_zoom,
+			0.6
+		).set_trans(Tween.TRANS_QUINT).set_ease(Tween.EASE_OUT)
+
+	# Efek kilatan layar.
 	if screen_flash:
 		flash.color.a = 0.95
-		t.tween_property(flash, "color:a", 0.0, 0.9).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 
-	if cam and camera_shake:
-		_shake_camera(cam)
+		tween.tween_property(
+			flash,
+			"color:a",
+			0.0,
+			0.9
+		).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 
-func _shake_camera(cam: Camera2D) -> void:
-	var original := cam.offset
-	var t := create_tween()
+	# Getaran kamera dijalankan setelah efek paralel selesai.
+	if camera != null and camera_shake:
+		var original_offset := camera.offset
+
+		tween.chain()
+
+		var steps := 12
+
+		for i in range(steps):
+			var falloff := 1.0 - float(i) / float(steps)
+
+			var offset := Vector2(
+				randf_range(-1.0, 1.0),
+				randf_range(-1.0, 1.0)
+			) * shake_strength * falloff
+
+			tween.tween_property(
+				camera,
+				"offset",
+				original_offset + offset,
+				0.04
+			)
+
+		tween.tween_property(
+			camera,
+			"offset",
+			original_offset,
+			0.05
+		)
+
+	# Tunggu satu Tween utama sampai benar-benar selesai.
+	await tween.finished
+
+	door_opened.emit()
+
+
+func _shake_camera(camera: Camera2D) -> Tween:
+	var original_offset := camera.offset
+	var tween := create_tween()
 	var steps := 12
-	for i in steps:
-		var falloff := 1.0 - float(i) / steps
-		var off := Vector2(randf_range(-1, 1), randf_range(-1, 1)) * shake_strength * falloff
-		t.tween_property(cam, "offset", original + off, 0.04)
-	t.tween_property(cam, "offset", original, 0.05)
+
+	for i in range(steps):
+		var falloff := 1.0 - float(i) / float(steps)
+
+		var offset := Vector2(
+			randf_range(-1.0, 1.0),
+			randf_range(-1.0, 1.0)
+		) * shake_strength * falloff
+
+		tween.tween_property(
+			camera,
+			"offset",
+			original_offset + offset,
+			0.04
+		)
+
+	tween.tween_property(
+		camera,
+		"offset",
+		original_offset,
+		0.05
+	)
+
+	return tween
