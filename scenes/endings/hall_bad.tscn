@@ -79,7 +79,7 @@ polygon = PackedVector2Array(1054, -614, 1212, -505, -89, 155, -286, 57)
 [node name="Lighting" type="Node2D" parent="." unique_id=15791517]
 
 [node name="AmbientDark" type="CanvasModulate" parent="Lighting" unique_id=388047242]
-color = Color(0.2, 0.23, 0.3, 1)
+color = Color(0.0688801, 0.08448566, 0.11964268, 1)
 
 [node name="Light1" parent="Lighting" unique_id=1052877178 instance=ExtResource("4_k1ktw")]
 position = Vector2(266, 600)
@@ -93,11 +93,6 @@ texture_scale = 2.0
 
 [node name="Light3" parent="Lighting" unique_id=1116696623 instance=ExtResource("4_k1ktw")]
 position = Vector2(973, 255)
-energy = 1.0
-texture_scale = 2.0
-
-[node name="Light4" parent="Lighting" unique_id=816666375 instance=ExtResource("4_k1ktw")]
-position = Vector2(1328, 80)
 energy = 1.0
 texture_scale = 2.0
 

@@ -2,10 +2,12 @@
 extends ColorRect
 
 const FADE_DURATION: float = 1.0
+const NARRATION_UI_SCENE: PackedScene = preload(
+	"res://scenes/ui/narration_ui.tscn"
+)
 
-# Narasi pergantian hari akan diisi setelah konten naratif tersedia.
 const DAY_NARRATIVES: Dictionary = {
-	2: ["ketika luka tak pernah terbuka"],
+	2: ["Ketika luka tak pernah terbuka."],
 	3: [],
 	4: [],
 	5: [],
@@ -16,22 +18,22 @@ const DAY_NARRATIVES: Dictionary = {
 var transition_active: bool = false
 var waiting_for_narrative: bool = false
 
+var narration_ui: Control
+
 
 func _ready() -> void:
 	color = Color(0, 0, 0, 0)
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 
-	var dialogue_ui: Control = get_parent().get_node(
-		"DialogueUI"
+	narration_ui = NARRATION_UI_SCENE.instantiate()
+	add_child(narration_ui)
+
+	narration_ui.narration_finished.connect(
+		_on_narration_finished
 	)
-	dialogue_ui.z_index = 1
 
 	DayProgress.day_transition_requested.connect(
 		_start_transition
-	)
-
-	DialogueManager.dialogue_finished.connect(
-		_on_dialogue_finished
 	)
 
 
@@ -43,6 +45,7 @@ func _start_transition() -> void:
 		return
 
 	transition_active = true
+	GameManager.player_controls_enabled = false
 
 	print(
 		"[DayTransition] Memulai transisi hari ",
@@ -69,10 +72,10 @@ func _show_day_narrative() -> void:
 		return
 
 	waiting_for_narrative = true
-	DialogueManager.start_dialogue(lines)
+	narration_ui.play(lines)
 
 
-func _on_dialogue_finished() -> void:
+func _on_narration_finished() -> void:
 	if not waiting_for_narrative:
 		return
 
@@ -86,6 +89,7 @@ func _advance_day() -> void:
 	await _fade_to(0.0)
 
 	transition_active = false
+	GameManager.player_controls_enabled = true
 
 	print(
 		"[DayTransition] Transisi selesai. Hari: ",

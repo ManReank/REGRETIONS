@@ -3,7 +3,13 @@ extends Control
 
 const GAME_SCENE_PATH: String = "res://scenes/main/main.tscn"
 const CREDITS_SCENE_PATH: String = "res://scenes/credits/credits.tscn"
+const NARRATION_UI_SCENE: PackedScene = preload(
+	"res://scenes/ui/narration_ui.tscn"
+)
+
 const FADE_DURATION: float = 0.35
+
+const WARNING_TEXT: String = "REGRETIONS tidak menyediakan fitur Continue. Setiap permainan dimulai dari awal.\n\nUntuk pengalaman bermain yang optimal, disarankan menggunakan headset."
 
 const COLOR_NORMAL: Color = Color(0.95, 0.96, 0.98, 1.0)
 const COLOR_HOVER: Color = Color(1.08, 1.04, 1.04, 1.0)
@@ -23,25 +29,29 @@ const COLOR_PRESSED: Color = Color(0.84, 0.78, 0.8, 1.0)
 var _is_transitioning: bool = false
 var _fade_tween: Tween = null
 
+var narration_ui: Control
+var warning_buttons: HBoxContainer
+
 
 func _ready() -> void:
 	MenuAudio.play_menu_music()
+
 	warning_overlay.hide()
 	fade_overlay.color = Color(0.0, 0.0, 0.0, 1.0)
+
+	_setup_warning_screen()
 
 	play_button.pressed.connect(_on_play_pressed)
 	credit_button.pressed.connect(_on_credit_pressed)
 	exit_button.pressed.connect(_on_exit_pressed)
 
 	warning_start_button.pressed.connect(_on_warning_start_pressed)
-	warning_back_button.pressed.connect(_on_warning_back_pressed)
 
 	for button in [
 		play_button,
 		credit_button,
 		exit_button,
-		warning_start_button,
-		warning_back_button
+		warning_start_button
 	]:
 		_setup_button_feedback(button)
 
@@ -52,17 +62,51 @@ func _ready() -> void:
 	_play_intro()
 
 
+func _setup_warning_screen() -> void:
+	# Panel peringatan lama tidak lagi digunakan.
+	$WarningOverlay/Center.hide()
+
+	warning_back_button.hide()
+	warning_back_button.disabled = true
+
+	# Buat tampilan narasi hitam.
+	narration_ui = NARRATION_UI_SCENE.instantiate()
+	warning_overlay.add_child(narration_ui)
+	narration_ui.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+
+	# Gunakan signal khusus yang dipancarkan setelah teks selesai diketik.
+	narration_ui.narration_displayed.connect(
+		_on_warning_narration_finished
+	)
+
+	# Tombol Mulai ditampilkan setelah seluruh peringatan selesai.
+	warning_buttons = HBoxContainer.new()
+	warning_buttons.alignment = BoxContainer.ALIGNMENT_CENTER
+	warning_buttons.add_theme_constant_override("separation", 32)
+
+	warning_overlay.add_child(warning_buttons)
+	warning_buttons.set_anchors_preset(Control.PRESET_CENTER_BOTTOM)
+	warning_buttons.position = Vector2(-236, -110)
+	warning_buttons.size = Vector2(472, 62)
+
+	var old_buttons: Control = $WarningOverlay/Center/WarningPanel/ContentMargin/WarningVBox/Buttons
+	old_buttons.remove_child(warning_start_button)
+	warning_buttons.add_child(warning_start_button)
+
+	warning_buttons.hide()
+
+
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_WM_GO_BACK_REQUEST:
 		if warning_overlay.visible:
-			_on_warning_back_pressed()
+			return
 		elif not _is_transitioning:
 			_on_exit_pressed()
 
 
 func _unhandled_input(event: InputEvent) -> void:
+	# Tidak ada tombol kembali pada layar peringatan.
 	if event.is_action_pressed("ui_cancel") and warning_overlay.visible:
-		_on_warning_back_pressed()
 		get_viewport().set_input_as_handled()
 
 
@@ -153,12 +197,15 @@ func _on_play_pressed() -> void:
 		return
 
 	warning_overlay.show()
+	warning_buttons.hide()
+
+	# Satu blok teks, tanpa pergantian baris manual.
+	narration_ui.play_once(WARNING_TEXT)
+
+
+func _on_warning_narration_finished() -> void:
+	warning_buttons.show()
 	warning_start_button.grab_focus()
-
-
-func _on_warning_back_pressed() -> void:
-	warning_overlay.hide()
-	play_button.grab_focus()
 
 
 func _on_warning_start_pressed() -> void:
@@ -169,7 +216,6 @@ func _on_warning_start_pressed() -> void:
 	MenuAudio.stop_menu_music()
 	_set_menu_buttons_disabled(true)
 	warning_start_button.disabled = true
-	warning_back_button.disabled = true
 
 	if _fade_tween != null and _fade_tween.is_valid():
 		_fade_tween.kill()
@@ -196,7 +242,6 @@ func _on_warning_start_pressed() -> void:
 		MenuAudio.play_menu_music()
 		_set_menu_buttons_disabled(false)
 		warning_start_button.disabled = false
-		warning_back_button.disabled = false
 		fade_overlay.color.a = 0.0
 
 

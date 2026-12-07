@@ -12,6 +12,9 @@ const NORMAL_TEXT: Color = Color(0.85, 0.85, 0.85)
 const SELECTED_TEXT: Color = Color.WHITE
 const OUTLINE_COLOR: Color = Color.WHITE
 
+# Typewriter
+const CHARACTERS_PER_SECOND: float = 35.0
+
 var content_container: VBoxContainer
 var choice_container: VBoxContainer
 
@@ -21,6 +24,11 @@ var choice_markers: Array[Label] = []
 var choice_labels: Array[Label] = []
 
 var selected_choice_index: int = 0
+
+var full_dialogue_text: String = ""
+var visible_characters: int = 0
+var is_typing: bool = false
+var typing_timer: float = 0.0
 
 
 func _ready() -> void:
@@ -41,6 +49,23 @@ func _ready() -> void:
 	DialogueManager.choices_started.connect(
 		_on_choices_started
 	)
+
+
+func _process(delta: float) -> void:
+	if not is_typing:
+		return
+
+	typing_timer += delta
+
+	var character_interval := 1.0 / CHARACTERS_PER_SECOND
+
+	while typing_timer >= character_interval and is_typing:
+		typing_timer -= character_interval
+		visible_characters += 1
+		dialogue_text.visible_characters = visible_characters
+
+		if visible_characters >= dialogue_text.get_total_character_count():
+			_finish_typing()
 
 
 func _setup_layout() -> void:
@@ -99,11 +124,16 @@ func _unhandled_input(event: InputEvent) -> void:
 			return
 
 	elif event.is_action_pressed("interact"):
-		DialogueManager.next_line()
+		if is_typing:
+			_finish_typing()
+		else:
+			DialogueManager.next_line()
+
 		get_viewport().set_input_as_handled()
 
 
 func _on_dialogue_started() -> void:
+	_stop_typing()
 	_clear_choice_rows()
 
 	dialogue_text.show()
@@ -112,13 +142,33 @@ func _on_dialogue_started() -> void:
 
 
 func _on_dialogue_line_changed(text: String) -> void:
-	dialogue_text.text = text.trim_prefix("Eira: ")
+	full_dialogue_text = text.trim_prefix("Eira: ")
+
+	dialogue_text.text = full_dialogue_text
+	dialogue_text.visible_characters = 0
+
+	visible_characters = 0
+	typing_timer = 0.0
+	is_typing = true
+
+
+func _finish_typing() -> void:
+	is_typing = false
+	visible_characters = dialogue_text.get_total_character_count()
+	dialogue_text.visible_characters = -1
+
+
+func _stop_typing() -> void:
+	is_typing = false
+	typing_timer = 0.0
+	visible_characters = 0
 
 
 func _on_choices_started(
 	_prompt: String,
 	choices: Dictionary
 ) -> void:
+	_stop_typing()
 	_clear_choice_rows()
 
 	selected_choice_index = 0
@@ -138,8 +188,6 @@ func _on_choices_started(
 	choice_container.show()
 	_update_selection_visual()
 	dialogue_panel.show()
-	
-	
 
 
 func _create_choice_row(choice_text: String) -> void:
@@ -252,6 +300,7 @@ func _on_dialogue_finished() -> void:
 	if DialogueManager.is_dialogue_active:
 		return
 
+	_stop_typing()
 	_clear_choice_rows()
 
 	dialogue_text.show()
