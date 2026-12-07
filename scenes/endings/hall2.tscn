@@ -1,0 +1,105 @@
+[gd_scene format=3 uid="uid://buld2wh82i6f1"]
+
+[ext_resource type="Texture2D" uid="uid://dyeqt6k22gjj1" path="res://assets/blackhole.png" id="1_jrc3c"]
+[ext_resource type="Texture2D" uid="uid://b10cnxjtak7ny" path="res://assets/environment/derived/LORONG GABUNGAN)-pixel-snapper-export.png" id="2_3ot5o"]
+[ext_resource type="PackedScene" uid="uid://d12x6e6tsbduv" path="res://scenes/eira/eira.tscn" id="4_pq70v"]
+[ext_resource type="PackedScene" path="res://scenes/lighting/ceiling_light.tscn" id="5_7rwts"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8bkan"]
+size = Vector2(347, 304)
+
+[node name="Hall" type="Node2D" unique_id=1506430908]
+
+[node name="Node2D" type="Node2D" parent="." unique_id=383928060]
+y_sort_enabled = true
+
+[node name="Sprite2D4" type="Sprite2D" parent="Node2D" unique_id=77985894]
+position = Vector2(830.5084, 294.76422)
+scale = Vector2(40.2012, 29.557785)
+skew = 1.1117747
+texture = ExtResource("1_jrc3c")
+
+[node name="Lorong" type="Node2D" parent="." unique_id=1699591705]
+
+[node name="Sprite2D5" type="Sprite2D" parent="Lorong" unique_id=345752600]
+position = Vector2(1681, -143)
+scale = Vector2(0.15, 0.15)
+texture = ExtResource("2_3ot5o")
+flip_h = true
+
+[node name="Sprite2D4" type="Sprite2D" parent="Lorong" unique_id=549327299]
+position = Vector2(1328, 34)
+scale = Vector2(0.15, 0.15)
+texture = ExtResource("2_3ot5o")
+flip_h = true
+
+[node name="Sprite2D3" type="Sprite2D" parent="Lorong" unique_id=1417189618]
+position = Vector2(973.00006, 210)
+scale = Vector2(0.15, 0.15)
+texture = ExtResource("2_3ot5o")
+flip_h = true
+
+[node name="Sprite2D2" type="Sprite2D" parent="Lorong" unique_id=1901395381]
+position = Vector2(620, 386)
+scale = Vector2(0.15, 0.15)
+texture = ExtResource("2_3ot5o")
+flip_h = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Lorong" unique_id=708674955]
+position = Vector2(266.0001, 562.99994)
+scale = Vector2(0.15, 0.15)
+texture = ExtResource("2_3ot5o")
+flip_h = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Lorong" unique_id=1659802154]
+position = Vector2(1867.0001, -163)
+skew = -1.0297443
+shape = SubResource("RectangleShape2D_8bkan")
+
+[node name="char" type="Node2D" parent="." unique_id=363299978]
+
+[node name="Eira" parent="char" unique_id=819956635 instance=ExtResource("4_pq70v")]
+position = Vector2(186, 595)
+scale = Vector2(0.6, 0.6)
+
+[node name="RoomBounds" type="StaticBody2D" parent="." unique_id=1886873216]
+visible = false
+position = Vector2(640, 380)
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="RoomBounds" unique_id=1402355323]
+position = Vector2(-355, 209)
+build_mode = 1
+polygon = PackedVector2Array(1484, -827, 1677, -731, -89, 155, -286, 57)
+
+[node name="Lighting" type="Node2D" parent="." unique_id=15791517]
+
+[node name="PointLight2D" type="PointLight2D" parent="Lighting" unique_id=882656208]
+position = Vector2(2161, -347)
+
+[node name="AmbientDark" type="CanvasModulate" parent="Lighting" unique_id=388047242]
+color = Color(0.2, 0.23, 0.3, 1)
+
+[node name="Light1" parent="Lighting" unique_id=1052877178 instance=ExtResource("5_7rwts")]
+position = Vector2(266, 600)
+energy = 1.0
+texture_scale = 2.0
+
+[node name="Light2" parent="Lighting" unique_id=1177952449 instance=ExtResource("5_7rwts")]
+position = Vector2(620, 430)
+energy = 1.0
+texture_scale = 2.0
+
+[node name="Light3" parent="Lighting" unique_id=1116696623 instance=ExtResource("5_7rwts")]
+position = Vector2(973, 255)
+energy = 1.0
+texture_scale = 2.0
+
+[node name="Light4" parent="Lighting" unique_id=816666375 instance=ExtResource("5_7rwts")]
+position = Vector2(1328, 80)
+energy = 1.0
+texture_scale = 2.0
+
+[node name="Light5" parent="Lighting" unique_id=1329779965 instance=ExtResource("5_7rwts")]
+position = Vector2(2161, -347)
+energy = 80.0
+texture_scale = 7.0

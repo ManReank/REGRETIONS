@@ -2,12 +2,16 @@
 
 [ext_resource type="Script" uid="uid://s5xh0txbnvwm" path="res://scripts/systems/door_controller.gd" id="1_w3pvj"]
 [ext_resource type="Texture2D" uid="uid://bkdds8mt3t2h6" path="res://assets/environment/kursi _96 x 96.png" id="2_w3pvj"]
-[ext_resource type="PackedScene" path="res://scenes/lighting/blob_shadow.tscn" id="9_blob_shadow"]
+[ext_resource type="Script" uid="uid://d0inivwfyhyov" path="res://core/interaction/interactable.gd" id="4_5bhwd"]
+[ext_resource type="PackedScene" uid="uid://csnn2m13i2c6b" path="res://scenes/lighting/blob_shadow.tscn" id="9_blob_shadow"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vec8y"]
+size = Vector2(63, 76.5)
 
 [node name="Bed" type="StaticBody2D" unique_id=116703087]
 script = ExtResource("1_w3pvj")
 
-[node name="Shadow" parent="." instance=ExtResource("9_blob_shadow")]
+[node name="Shadow" parent="." unique_id=1925443222 instance=ExtResource("9_blob_shadow")]
 position = Vector2(-6.5, 37.9)
 scale = Vector2(0.504, 0.212)
 
@@ -19,5 +23,14 @@ offset = Vector2(-6.5, -330)
 flip_h = true
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="." unique_id=607445480]
-position = Vector2(11, 29)
+position = Vector2(5, 30)
 polygon = PackedVector2Array(-39, 11, 18, 11, 19, -32, -40, -25)
+
+[node name="InteractArea" type="Area2D" parent="." unique_id=1982062134]
+script = ExtResource("4_5bhwd")
+object_id = "kursi"
+interaction_text = "Interaksi"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractArea" unique_id=475667050]
+position = Vector2(-9.5, 7.25)
+shape = SubResource("RectangleShape2D_vec8y")

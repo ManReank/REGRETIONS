@@ -2,8 +2,8 @@
 
 [ext_resource type="Script" uid="uid://b668mb7guqg7a" path="res://scripts/player/eira.gd" id="1_negk1"]
 [ext_resource type="SpriteFrames" uid="uid://dboyc5jfecip1" path="res://scenes/eira/eira_frames.tres" id="2_d11ye"]
+[ext_resource type="PackedScene" uid="uid://csnn2m13i2c6b" path="res://scenes/lighting/blob_shadow.tscn" id="9_blob_shadow"]
 [ext_resource type="Texture2D" uid="uid://cvug26hqdc104" path="res://scenes/lighting/light_gradient.tres" id="9_light_tex"]
-[ext_resource type="PackedScene" path="res://scenes/lighting/blob_shadow.tscn" id="9_blob_shadow"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_body"]
 radius = 12.0
@@ -14,8 +14,8 @@ radius = 35.0
 [node name="Eira" type="CharacterBody2D" unique_id=819956635]
 script = ExtResource("1_negk1")
 
-[node name="Shadow" parent="." instance=ExtResource("9_blob_shadow")]
-position = Vector2(0.0, -2.0)
+[node name="Shadow" parent="." unique_id=1236003256 instance=ExtResource("9_blob_shadow")]
+position = Vector2(0, -2)
 scale = Vector2(0.406, 0.172)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=989030180]
@@ -24,7 +24,7 @@ shape = SubResource("CircleShape2D_body")
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1000023527]
 scale = Vector2(0.3, 0.251)
 sprite_frames = ExtResource("2_d11ye")
-animation = &"idle_left"
+animation = &"idle_right"
 
 [node name="InteractionArea" type="Area2D" parent="." unique_id=1088023267]
 collision_layer = 0
