@@ -6,6 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://04tbxa5bmyp6" path="res://assets/ui/logo uin.png" id="3_8ggla"]
 [ext_resource type="FontFile" uid="uid://b3wc7pu257gl5" path="res://assets/font/VT323/VT323-Regular.ttf" id="3_17l06"]
 [ext_resource type="Texture2D" uid="uid://b6a5087mswh4r" path="res://assets/ui/inforce.jpeg" id="3_huu5m"]
+[ext_resource type="Texture2D" uid="uid://b8irvq4dv1epy" path="res://assets/ui/SAURUS CIRCLE.png" id="4_17l06"]
 
 [node name="Credits" type="Control" unique_id=394191388]
 layout_mode = 3
@@ -40,10 +41,10 @@ color = Color(0, 0, 0, 0.55)
 
 [node name="LeftColumn2" type="RichTextLabel" parent="Dim" unique_id=1664210263]
 layout_mode = 0
-offset_left = 102.0
-offset_top = 66.0
-offset_right = 567.0
-offset_bottom = 317.0
+offset_left = 143.0
+offset_top = 54.0
+offset_right = 608.0
+offset_bottom = 305.0
 size_flags_horizontal = 3
 size_flags_vertical = 4
 mouse_filter = 2
@@ -53,15 +54,30 @@ theme_override_fonts/bold_italics_font = ExtResource("3_17l06")
 theme_override_fonts/italics_font = ExtResource("3_17l06")
 theme_override_fonts/mono_font = ExtResource("3_17l06")
 bbcode_enabled = true
-text = "[font_size=65][b]SAURUS PRODUCTION[/b][/font_size]"
+text = "[font_size=65][b]SAURUS STUDIO[/b][/font_size]"
 fit_content = true
 scroll_active = false
+
+[node name="Logo1" type="TextureRect" parent="Dim" unique_id=692048359]
+texture_filter = 1
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 0
+offset_left = -4.0
+offset_top = 17.0
+offset_right = 165.0
+offset_bottom = 149.0
+mouse_filter = 2
+texture = ExtResource("4_17l06")
+expand_mode = 1
+stretch_mode = 5
 
 [node name="Margin" type="MarginContainer" parent="." unique_id=192169087]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_top = 40.0
+offset_bottom = 40.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
@@ -138,7 +154,7 @@ mouse_filter = 2
 theme_override_constants/separation = 24
 alignment = 2
 
-[node name="Logo1" type="TextureRect" parent="LogoRow" unique_id=692048359]
+[node name="Logo4" type="TextureRect" parent="LogoRow" unique_id=17481892]
 custom_minimum_size = Vector2(100, 100)
 layout_mode = 2
 mouse_filter = 2
