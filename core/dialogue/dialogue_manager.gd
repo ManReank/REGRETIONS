@@ -69,6 +69,20 @@ func start_dialogue(lines: Array[String]) -> void:
 	if is_dialogue_active:
 		finish_dialogue()
 
+	dialogue_lines = lines.duplicate()
+	current_line_index = 0
+	is_dialogue_active = true
+	is_choice_active = false
+	choice_options.clear()
+
+	dialogue_started.emit()
+	dialogue_line_changed.emit(dialogue_lines[0])
+	if lines.is_empty():
+		return
+
+	if is_dialogue_active:
+		finish_dialogue()
+
 	dialogue_lines = lines
 	current_line_index = 0
 	is_dialogue_active = true

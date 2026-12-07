@@ -4,8 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://bva1ekn3gxkb8" path="res://assets/endings/END-03 Good Ending Artwork _ makam bunga _256x256.png" id="2_66e4u"]
 [ext_resource type="PackedScene" uid="uid://d12x6e6tsbduv" path="res://scenes/eira/eira.tscn" id="3_y8s5m"]
 [ext_resource type="Script" uid="uid://d0inivwfyhyov" path="res://core/interaction/interactable.gd" id="4_rleb3"]
-
-[ext_resource type="Script" path="res://scenes/endings/graveyard.gd" id="5_script"]
+[ext_resource type="Script" uid="uid://3j7wiwsbylcp" path="res://scenes/endings/graveyard.gd" id="5_script"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_rleb3"]
 size = Vector2(56, 36)

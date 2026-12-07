@@ -1,6 +1,15 @@
 [gd_scene format=3 uid="uid://bi8xbeaupyupb"]
 
 [ext_resource type="Texture2D" uid="uid://bchta48shfuv7" path="res://assets/endings/END-03_Good_Ending_Artwork 2.png" id="1_3b51j"]
+[ext_resource type="Script" path="res://scenes/endings/goodendpng.gd" id="2_script"]
+[ext_resource type="Script" uid="uid://uo8i8bni8db8" path="res://scripts/ui/dialogue_ui.gd" id="3_dialogue"]
+[ext_resource type="Theme" uid="uid://523cyfyr2akx" path="res://scenes/ui/dialogue_theme.tres" id="4_theme"]
+[ext_resource type="FontFile" uid="uid://b3wc7pu257gl5" path="res://assets/font/VT323/VT323-Regular.ttf" id="5_font"]
+[ext_resource type="StyleBox" uid="uid://cevqu2qxx7rhd" path="res://assets/ui/dialogue_box.tres" id="6_style"]
+
+[sub_resource type="Theme" id="Theme_good_ending"]
+default_font = ExtResource("5_font")
+default_font_size = 32
 
 [node name="Control" type="Control" unique_id=369343346]
 layout_mode = 3
@@ -9,7 +18,41 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("2_script")
 
 [node name="End03GoodEndingArtwork2" type="Sprite2D" parent="." unique_id=125443409]
 position = Vector2(655, 425)
 texture = ExtResource("1_3b51j")
+
+[node name="UI" type="CanvasLayer" parent="."]
+
+[node name="DialogueUI" type="Control" parent="UI"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme = SubResource("Theme_good_ending")
+script = ExtResource("3_dialogue")
+
+[node name="DialoguePanel" type="PanelContainer" parent="UI/DialogueUI"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 40.0
+offset_top = -130.0
+offset_right = -40.0
+offset_bottom = -30.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_styles/panel = ExtResource("6_style")
+
+[node name="DialogueText" type="Label" parent="UI/DialogueUI/DialoguePanel"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+vertical_alignment = 1
+autowrap_mode = 3
