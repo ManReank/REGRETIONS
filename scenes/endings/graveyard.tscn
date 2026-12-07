@@ -5,10 +5,13 @@
 [ext_resource type="PackedScene" uid="uid://d12x6e6tsbduv" path="res://scenes/eira/eira.tscn" id="3_y8s5m"]
 [ext_resource type="Script" uid="uid://d0inivwfyhyov" path="res://core/interaction/interactable.gd" id="4_rleb3"]
 
+[ext_resource type="Script" path="res://scenes/endings/graveyard.gd" id="5_script"]
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_rleb3"]
 size = Vector2(56, 36)
 
 [node name="Hall" type="Node2D" unique_id=1506430908]
+script = ExtResource("5_script")
 
 [node name="Node2D" type="Node2D" parent="." unique_id=383928060]
 y_sort_enabled = true
@@ -30,7 +33,7 @@ texture = ExtResource("2_66e4u")
 [node name="char" type="Node2D" parent="." unique_id=363299978]
 
 [node name="Eira" parent="char" unique_id=819956635 instance=ExtResource("3_y8s5m")]
-position = Vector2(615, 392)
+position = Vector2(461, 489)
 scale = Vector2(0.6, 0.6)
 
 [node name="RoomBounds" type="StaticBody2D" parent="." unique_id=1886873216]
@@ -49,13 +52,14 @@ position = Vector2(-718, -388)
 polygon = PackedVector2Array(685, 287, 716, 292, 715, 260, 693, 253)
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="RoomBounds" unique_id=1402355323]
+visible = false
 position = Vector2(-543, 251)
 build_mode = 1
-polygon = PackedVector2Array(520, -391, 773, -225, 643, -234, 640, -212, 624, -205, 595, -158, 580, -160, 521, -165, 500, -150, 460, -171, 455, -201, 434, -214, 405, -194, 365, -183, 363, -261, 335, -274, 373, -298, 382, -295)
+polygon = PackedVector2Array(520, -391, 773, -225, 643, -234, 640, -212, 624, -205, 595, -158, 580, -160, 521, -165, 500, -150, 460, -171, 455, -201, 434, -214, 410, -195, 376, -185, 379, -100, 342, -144, 363, -261, 335, -274, 373, -298, 382, -295)
 
 [node name="InteractArea" type="Area2D" parent="." unique_id=1349314498]
 script = ExtResource("4_rleb3")
-object_id = "child"
+object_id = "nisan"
 interaction_text = "Interaksi"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="InteractArea" unique_id=446028774]

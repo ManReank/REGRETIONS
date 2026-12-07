@@ -1,12 +1,16 @@
-[gd_scene format=3 uid="uid://cir1nry8r5pjv"]
+[gd_scene format=3 uid="uid://7tvwyh550p0h"]
 
-[ext_resource type="Texture2D" uid="uid://dyeqt6k22gjj1" path="res://assets/blackhole.png" id="1_8weiw"]
-[ext_resource type="Texture2D" uid="uid://b10cnxjtak7ny" path="res://assets/environment/derived/LORONG GABUNGAN)-pixel-snapper-export.png" id="1_13w08"]
-[ext_resource type="PackedScene" uid="uid://d12x6e6tsbduv" path="res://scenes/eira/eira.tscn" id="2_k8kbu"]
-[ext_resource type="PackedScene" uid="uid://1ihpgw1p3162" path="res://scenes/furniture/chair.tscn" id="3_k8kbu"]
-[ext_resource type="PackedScene" path="res://scenes/lighting/ceiling_light.tscn" id="9_ceiling_light"]
+[ext_resource type="Texture2D" uid="uid://dyeqt6k22gjj1" path="res://assets/blackhole.png" id="1_gvy75"]
+[ext_resource type="Texture2D" uid="uid://b10cnxjtak7ny" path="res://assets/environment/derived/LORONG GABUNGAN)-pixel-snapper-export.png" id="2_ujiag"]
+[ext_resource type="PackedScene" uid="uid://d12x6e6tsbduv" path="res://scenes/eira/eira.tscn" id="3_rr4o2"]
+[ext_resource type="PackedScene" path="res://scenes/lighting/ceiling_light.tscn" id="4_k1ktw"]
+[ext_resource type="Script" uid="uid://dp70hlj4kb1h3" path="res://scenes/endings/hall_bad.gd" id="5_bad"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vhpgh"]
+size = Vector2(347, 304)
 
 [node name="Hall" type="Node2D" unique_id=1506430908]
+script = ExtResource("5_bad")
 
 [node name="Node2D" type="Node2D" parent="." unique_id=383928060]
 y_sort_enabled = true
@@ -15,87 +19,89 @@ y_sort_enabled = true
 position = Vector2(830.5084, 294.76422)
 scale = Vector2(40.2012, 29.557785)
 skew = 1.1117747
-texture = ExtResource("1_8weiw")
+texture = ExtResource("1_gvy75")
 
 [node name="Lorong" type="Node2D" parent="." unique_id=1699591705]
 
 [node name="Sprite2D5" type="Sprite2D" parent="Lorong" unique_id=345752600]
 position = Vector2(1681, -143)
 scale = Vector2(0.15, 0.15)
-texture = ExtResource("1_13w08")
+texture = ExtResource("2_ujiag")
 flip_h = true
 
 [node name="Sprite2D4" type="Sprite2D" parent="Lorong" unique_id=549327299]
 position = Vector2(1328, 34)
 scale = Vector2(0.15, 0.15)
-texture = ExtResource("1_13w08")
+texture = ExtResource("2_ujiag")
 flip_h = true
 
 [node name="Sprite2D3" type="Sprite2D" parent="Lorong" unique_id=1417189618]
 position = Vector2(973.00006, 210)
 scale = Vector2(0.15, 0.15)
-texture = ExtResource("1_13w08")
+texture = ExtResource("2_ujiag")
 flip_h = true
 
 [node name="Sprite2D2" type="Sprite2D" parent="Lorong" unique_id=1901395381]
 position = Vector2(620, 386)
 scale = Vector2(0.15, 0.15)
-texture = ExtResource("1_13w08")
+texture = ExtResource("2_ujiag")
 flip_h = true
 
 [node name="Sprite2D" type="Sprite2D" parent="Lorong" unique_id=708674955]
 position = Vector2(266.0001, 562.99994)
 scale = Vector2(0.15, 0.15)
-texture = ExtResource("1_13w08")
+texture = ExtResource("2_ujiag")
 flip_h = true
 
-[node name="obj" type="Node2D" parent="." unique_id=1876867653]
+[node name="EndingTrigger" type="Area2D" parent="Lorong" unique_id=836719239]
+collision_layer = 0
 
-[node name="Chair" parent="obj" unique_id=116703087 instance=ExtResource("3_k8kbu")]
-position = Vector2(1323, 64)
-scale = Vector2(0.6, 0.6)
-script = null
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Lorong/EndingTrigger" unique_id=926987922]
+position = Vector2(1518, 10)
+skew = -0.9721484
+shape = SubResource("RectangleShape2D_vhpgh")
 
 [node name="char" type="Node2D" parent="." unique_id=363299978]
 
-[node name="Eira" parent="char" unique_id=819956635 instance=ExtResource("2_k8kbu")]
+[node name="Eira" parent="char" unique_id=819956635 instance=ExtResource("3_rr4o2")]
 position = Vector2(226, 590)
 scale = Vector2(0.6, 0.6)
 
 [node name="RoomBounds" type="StaticBody2D" parent="." unique_id=1886873216]
+visible = false
 position = Vector2(640, 380)
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="RoomBounds" unique_id=1402355323]
 position = Vector2(-355, 209)
 build_mode = 1
-polygon = PackedVector2Array(1048, -611, 1212, -505, -89, 155, -286, 57)
+polygon = PackedVector2Array(1054, -614, 1212, -505, -89, 155, -286, 57)
 
 [node name="Lighting" type="Node2D" parent="." unique_id=15791517]
 
 [node name="AmbientDark" type="CanvasModulate" parent="Lighting" unique_id=388047242]
 color = Color(0.2, 0.23, 0.3, 1)
 
-[node name="Light1" parent="Lighting" unique_id=1052877178 instance=ExtResource("9_ceiling_light")]
+[node name="Light1" parent="Lighting" unique_id=1052877178 instance=ExtResource("4_k1ktw")]
 position = Vector2(266, 600)
 energy = 1.0
 texture_scale = 2.0
 
-[node name="Light2" parent="Lighting" unique_id=1177952449 instance=ExtResource("9_ceiling_light")]
+[node name="Light2" parent="Lighting" unique_id=1177952449 instance=ExtResource("4_k1ktw")]
 position = Vector2(620, 430)
 energy = 1.0
 texture_scale = 2.0
 
-[node name="Light3" parent="Lighting" unique_id=1116696623 instance=ExtResource("9_ceiling_light")]
+[node name="Light3" parent="Lighting" unique_id=1116696623 instance=ExtResource("4_k1ktw")]
 position = Vector2(973, 255)
 energy = 1.0
 texture_scale = 2.0
 
-[node name="Light4" parent="Lighting" unique_id=816666375 instance=ExtResource("9_ceiling_light")]
+[node name="Light4" parent="Lighting" unique_id=816666375 instance=ExtResource("4_k1ktw")]
 position = Vector2(1328, 80)
 energy = 1.0
 texture_scale = 2.0
 
-[node name="Light5" parent="Lighting" unique_id=1329779965 instance=ExtResource("9_ceiling_light")]
+[node name="Light5" parent="Lighting" unique_id=1329779965 instance=ExtResource("4_k1ktw")]
 visible = false
 position = Vector2(2161, -347)
 energy = 80.0
