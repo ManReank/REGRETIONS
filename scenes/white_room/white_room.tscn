@@ -86,6 +86,7 @@ texture = ExtResource("env_redscribbledecal2")
 y_sort_enabled = true
 
 [node name="Furniture" type="Node2D" parent="WorldObjects" unique_id=2097136642]
+visible = false
 y_sort_enabled = true
 
 [node name="Door" parent="WorldObjects/Furniture" unique_id=116703087 instance=ExtResource("2_88utd")]
@@ -110,6 +111,7 @@ position = Vector2(431, 261)
 scale = Vector2(2, 2)
 
 [node name="Interactables" type="Node2D" parent="WorldObjects" unique_id=373447528]
+visible = false
 y_sort_enabled = true
 
 [node name="DoorScene" parent="WorldObjects/Interactables" unique_id=522847211 instance=ExtResource("8_ccupw")]
@@ -149,6 +151,7 @@ position = Vector2(499, 396)
 scale = Vector2(0.6, 0.6)
 
 [node name="NPCs" type="Node2D" parent="Characters" unique_id=1470480740]
+visible = false
 y_sort_enabled = true
 position = Vector2(165, 210)
 
