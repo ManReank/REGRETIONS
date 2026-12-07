@@ -73,13 +73,82 @@ position = Vector2(246, 229)
 scale = Vector2(0.06, 0.06)
 texture = ExtResource("3_tfgyh")
 
+[node name="Sprite2D7" type="Sprite2D" parent="Ground" unique_id=1164295947]
+texture_filter = 1
+position = Vector2(206.00725, 248.20497)
+rotation = 3.1974432
+scale = Vector2(0.093464255, 0.05)
+skew = -0.20943952
+texture = ExtResource("env_redscribbledecal2")
+
 [node name="Metal Bar" type="Sprite2D" parent="Ground" unique_id=1088566017]
 position = Vector2(259, 225)
 texture = ExtResource("4_tfgyh")
 
 [node name="Sprite2D" type="Sprite2D" parent="Ground" unique_id=219558499]
-position = Vector2(239, 302)
-scale = Vector2(0.03, 0.03)
+texture_filter = 1
+position = Vector2(161, 250.99998)
+rotation = 1.8378317
+scale = Vector2(0.05, 0.05)
+skew = 0.6806784
+texture = ExtResource("env_redscribbledecal2")
+
+[node name="Sprite2D2" type="Sprite2D" parent="Ground" unique_id=1535130341]
+texture_filter = 1
+position = Vector2(545, 255.9999)
+rotation = 1.4137167
+scale = Vector2(0.06804355, 0.038571347)
+skew = -1.3020157
+texture = ExtResource("env_redscribbledecal2")
+
+[node name="Sprite2D9" type="Sprite2D" parent="Ground" unique_id=1375105540]
+texture_filter = 1
+position = Vector2(226, 337.99994)
+rotation = 1.4137167
+scale = Vector2(0.016584393, 0.038571347)
+skew = -1.3020157
+texture = ExtResource("env_redscribbledecal2")
+
+[node name="Sprite2D3" type="Sprite2D" parent="Ground" unique_id=1409790041]
+y_sort_enabled = true
+texture_filter = 1
+position = Vector2(504.00006, 284.99994)
+rotation = -0.43982297
+scale = Vector2(0.1, 0.064)
+skew = 0.75398225
+texture = ExtResource("env_redscribbledecal2")
+
+[node name="Sprite2D8" type="Sprite2D" parent="Ground" unique_id=1416355665]
+y_sort_enabled = true
+texture_filter = 1
+position = Vector2(505, 328.9999)
+rotation = -1.1013027
+scale = Vector2(0.086317725, 0.054748908)
+skew = 0.75398225
+texture = ExtResource("env_redscribbledecal2")
+
+[node name="Sprite2D4" type="Sprite2D" parent="Ground" unique_id=676465875]
+texture_filter = 1
+position = Vector2(309, 234.00003)
+rotation = -5.0701814
+scale = Vector2(0.05, 0.05)
+skew = -0.08028515
+texture = ExtResource("env_redscribbledecal2")
+
+[node name="Sprite2D5" type="Sprite2D" parent="Ground" unique_id=118141538]
+texture_filter = 1
+position = Vector2(565.00006, 350)
+rotation = -6.2831855
+scale = Vector2(0.08, 0.08)
+skew = -0.08028515
+texture = ExtResource("env_redscribbledecal2")
+
+[node name="Sprite2D6" type="Sprite2D" parent="Ground" unique_id=894409643]
+texture_filter = 1
+position = Vector2(188.28026, 320.9947)
+rotation = -0.9546951
+scale = Vector2(0.0758847, 0.067355596)
+skew = -0.55676
 texture = ExtResource("env_redscribbledecal2")
 
 [node name="WorldObjects" type="Node2D" parent="." unique_id=425917522]
@@ -113,8 +182,8 @@ scale = Vector2(2, 2)
 y_sort_enabled = true
 
 [node name="DoorScene" parent="WorldObjects/Interactables" unique_id=522847211 instance=ExtResource("8_ccupw")]
+visible = false
 position = Vector2(450, 228)
-scale = Vector2(0.07, 0.07)
 
 [node name="Mirror" parent="WorldObjects/Interactables" unique_id=297100894 instance=ExtResource("2_e61mm")]
 position = Vector2(149, 319)

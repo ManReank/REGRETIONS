@@ -6,7 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://04tbxa5bmyp6" path="res://assets/ui/logo uin.png" id="3_8ggla"]
 [ext_resource type="FontFile" uid="uid://b3wc7pu257gl5" path="res://assets/font/VT323/VT323-Regular.ttf" id="3_17l06"]
 [ext_resource type="Texture2D" uid="uid://b6a5087mswh4r" path="res://assets/ui/inforce.jpeg" id="3_huu5m"]
-[ext_resource type="Texture2D" uid="uid://b8irvq4dv1epy" path="res://assets/ui/SAURUS CIRCLE.png" id="4_17l06"]
+[ext_resource type="Texture2D" uid="uid://cf5c8jdje663" path="res://assets/ui/SAURUS (3).png" id="4_17l06"]
 
 [node name="Credits" type="Control" unique_id=394191388]
 layout_mode = 3
@@ -39,6 +39,19 @@ grow_vertical = 2
 mouse_filter = 2
 color = Color(0, 0, 0, 0.55)
 
+[node name="Logo1" type="TextureRect" parent="Dim" unique_id=692048359]
+texture_filter = 1
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 0
+offset_left = -4.0
+offset_top = 17.0
+offset_right = 165.0
+offset_bottom = 149.0
+mouse_filter = 2
+texture = ExtResource("4_17l06")
+expand_mode = 1
+stretch_mode = 5
+
 [node name="LeftColumn2" type="RichTextLabel" parent="Dim" unique_id=1664210263]
 layout_mode = 0
 offset_left = 143.0
@@ -57,19 +70,6 @@ bbcode_enabled = true
 text = "[font_size=65][b]SAURUS STUDIO[/b][/font_size]"
 fit_content = true
 scroll_active = false
-
-[node name="Logo1" type="TextureRect" parent="Dim" unique_id=692048359]
-texture_filter = 1
-custom_minimum_size = Vector2(100, 100)
-layout_mode = 0
-offset_left = -4.0
-offset_top = 17.0
-offset_right = 165.0
-offset_bottom = 149.0
-mouse_filter = 2
-texture = ExtResource("4_17l06")
-expand_mode = 1
-stretch_mode = 5
 
 [node name="Margin" type="MarginContainer" parent="." unique_id=192169087]
 layout_mode = 1
@@ -136,7 +136,16 @@ text = "[font_size=30][color=#bdbdbd]Special Thanks to[/color][/font_size]
 [font_size=40][b]Ahmad Awwabin[/b][/font_size]
 [font_size=40][b]Muhammad Rifqi[/b][/font_size]
 [font_size=40][b]Zaky Ubaidillah[/b][/font_size]
-[font_size=40][b]Jounatan[/b][/font_size]"
+[font_size=40][b]Jounatan[/b][/font_size]
+
+
+
+
+
+
+
+
+[font_size=30][color=#bdbdbd]GPL-3.0 License[/color][/font_size]"
 fit_content = true
 scroll_active = false
 

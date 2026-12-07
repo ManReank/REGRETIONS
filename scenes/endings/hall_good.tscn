@@ -4,7 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://b10cnxjtak7ny" path="res://assets/environment/derived/LORONG GABUNGAN)-pixel-snapper-export.png" id="2_3ot5o"]
 [ext_resource type="PackedScene" uid="uid://d12x6e6tsbduv" path="res://scenes/eira/eira.tscn" id="4_pq70v"]
 [ext_resource type="PackedScene" path="res://scenes/lighting/ceiling_light.tscn" id="5_7rwts"]
-[ext_resource type="Script" path="res://scenes/endings/hall_good.gd" id="6_script"]
+[ext_resource type="Script" uid="uid://cxxrvonsdaq6" path="res://scenes/endings/hall_good.gd" id="6_script"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_8bkan"]
 size = Vector2(347, 304)
@@ -53,7 +53,7 @@ scale = Vector2(0.15, 0.15)
 texture = ExtResource("2_3ot5o")
 flip_h = true
 
-[node name="EndingTrigger" type="Area2D" parent="Lorong"]
+[node name="EndingTrigger" type="Area2D" parent="Lorong" unique_id=227137693]
 collision_layer = 0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Lorong/EndingTrigger" unique_id=1659802154]
@@ -107,5 +107,4 @@ texture_scale = 2.0
 [node name="Light5" parent="Lighting" unique_id=1329779965 instance=ExtResource("5_7rwts")]
 position = Vector2(2168, -346)
 energy = 80.0
-blend_mode = 2
 texture_scale = 7.0

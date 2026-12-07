@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://wmjlegsk0ar3"]
 
-[ext_resource type="Texture2D" uid="uid://dyeqt6k22gjj1" path="res://assets/blackhole.png" id="1_rleb3"]
 [ext_resource type="Texture2D" uid="uid://bva1ekn3gxkb8" path="res://assets/endings/END-03 Good Ending Artwork _ makam bunga _256x256.png" id="2_66e4u"]
+[ext_resource type="Texture2D" uid="uid://dl2ay8i2nfgnb" path="res://assets/whitehole.png" id="2_d03w2"]
 [ext_resource type="PackedScene" uid="uid://d12x6e6tsbduv" path="res://scenes/eira/eira.tscn" id="3_y8s5m"]
 [ext_resource type="Script" uid="uid://d0inivwfyhyov" path="res://core/interaction/interactable.gd" id="4_rleb3"]
 [ext_resource type="Script" uid="uid://3j7wiwsbylcp" path="res://scenes/endings/graveyard.gd" id="5_script"]
@@ -16,10 +16,10 @@ script = ExtResource("5_script")
 y_sort_enabled = true
 
 [node name="Sprite2D4" type="Sprite2D" parent="Node2D" unique_id=77985894]
-position = Vector2(830.5084, 294.76422)
+position = Vector2(664.99994, 316.00003)
 scale = Vector2(40.2012, 29.557785)
 skew = 1.1117747
-texture = ExtResource("1_rleb3")
+texture = ExtResource("2_d03w2")
 
 [node name="Node2D2" type="Node2D" parent="." unique_id=203625280]
 
@@ -32,7 +32,7 @@ texture = ExtResource("2_66e4u")
 [node name="char" type="Node2D" parent="." unique_id=363299978]
 
 [node name="Eira" parent="char" unique_id=819956635 instance=ExtResource("3_y8s5m")]
-position = Vector2(461, 489)
+position = Vector2(478.00003, 443.00003)
 scale = Vector2(0.6, 0.6)
 
 [node name="RoomBounds" type="StaticBody2D" parent="." unique_id=1886873216]
@@ -54,7 +54,7 @@ polygon = PackedVector2Array(685, 287, 716, 292, 715, 260, 693, 253)
 visible = false
 position = Vector2(-543, 251)
 build_mode = 1
-polygon = PackedVector2Array(520, -391, 773, -225, 643, -234, 640, -212, 624, -205, 595, -158, 580, -160, 521, -165, 500, -150, 460, -171, 455, -201, 434, -214, 410, -195, 376, -185, 379, -100, 342, -144, 363, -261, 335, -274, 373, -298, 382, -295)
+polygon = PackedVector2Array(520, -391, 773, -225, 643, -234, 640, -212, 624, -205, 595, -158, 580, -160, 521, -165, 500, -150, 460, -171, 455, -201, 434, -214, 407, -183, 381, -174, 363, -180, 360, -260, 335, -274, 373, -298, 382, -295)
 
 [node name="InteractArea" type="Area2D" parent="." unique_id=1349314498]
 script = ExtResource("4_rleb3")
