@@ -3,7 +3,7 @@ extends Node
 # Karena autoload tidak ikut hilang saat pindah scene, musik menu
 # tetap berjalan saat Main Menu -> Credits -> Main Menu (tidak mengulang dari awal).
 
-const MENU_MUSIC: AudioStream = preload("res://assets/audio/bgm/bgm menu.wav")
+const MENU_MUSIC: AudioStream = preload("res://assets/audio/bgm/menu bgm.mp3")
 # GANTI path ini dengan file suara klik Anda:
 const CLICK_SFX_PATH: String = "res://assets/audio/sfx/click.mp3"
 

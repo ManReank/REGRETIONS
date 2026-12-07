@@ -30,11 +30,11 @@ const DAILY_CONDITIONS: Dictionary = {
 
 # Jadwal NPC baru.
 const DAILY_CHARACTERS: Dictionary = {
-	1: ["past_self"],
-	2: [],
+	1: [],
+	2: ["child"],
 	3: ["husband"],
 	4: [],
-	5: ["child"],
+	5: ["past_self"],
 	6: [],
 	7: []
 }
