@@ -278,6 +278,4 @@ func _on_glitch_finished() -> void:
 	if is_instance_valid(video_layer):
 		video_layer.queue_free()
 
-	# DayTransitionManager yang menangani fade dan pergantian hari.
-	DayProgress.day_transition_requested.emit()
-
+	DayProgress.day_transition_from_black_requested.emit()

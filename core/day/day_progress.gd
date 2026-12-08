@@ -2,6 +2,7 @@
 extends Node
 
 signal day_transition_requested
+signal day_transition_from_black_requested
 
 const SLEEP_SOURCE_ID: String = "bed"
 const LOCKED_DIALOGUE_KEY: String = "bed_locked"

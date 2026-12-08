@@ -36,6 +36,10 @@ func _ready() -> void:
 		_start_transition
 	)
 
+	DayProgress.day_transition_from_black_requested.connect(
+		_start_transition_from_black
+	)
+
 
 func _start_transition() -> void:
 	if transition_active:
@@ -55,6 +59,39 @@ func _start_transition() -> void:
 	await _fade_to(1.0)
 
 	_show_day_narrative()
+
+
+func _start_transition_from_black() -> void:
+	if transition_active:
+		return
+
+	if DialogueManager.is_dialogue_active:
+		return
+
+	transition_active = true
+	GameManager.player_controls_enabled = false
+
+	print(
+		"[DayTransition] Transisi dari layar hitam. Hari: ",
+		GameManager.current_day
+	)
+
+	# Pertahankan layar hitam tanpa fade-out tambahan.
+	color = Color.BLACK
+
+	# Jalankan lifecycle pergantian hari seperti biasa.
+	GameManager.end_day()
+
+	# Fade-in untuk memperlihatkan hari berikutnya.
+	await _fade_to(0.0)
+
+	transition_active = false
+	GameManager.player_controls_enabled = true
+
+	print(
+		"[DayTransition] Transisi dari hitam selesai. Hari: ",
+		GameManager.current_day
+	)
 
 
 func _show_day_narrative() -> void:
