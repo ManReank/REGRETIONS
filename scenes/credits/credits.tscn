@@ -18,6 +18,7 @@ grow_vertical = 2
 script = ExtResource("1_credits")
 
 [node name="Background" type="TextureRect" parent="." unique_id=356391944]
+texture_filter = 1
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -26,8 +27,6 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 texture = ExtResource("2_huu5m")
-expand_mode = 1
-stretch_mode = 6
 
 [node name="Dim" type="ColorRect" parent="." unique_id=1092417859]
 layout_mode = 1

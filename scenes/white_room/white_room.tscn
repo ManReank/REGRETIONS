@@ -185,9 +185,8 @@ scale = Vector2(2, 2)
 y_sort_enabled = true
 
 [node name="DoorScene" parent="WorldObjects/Interactables" unique_id=522847211 instance=ExtResource("8_ccupw")]
-visible = false
 y_sort_enabled = true
-position = Vector2(438, 310)
+position = Vector2(433, 313)
 scale = Vector2(1, 1)
 
 [node name="Mirror" parent="WorldObjects/Interactables" unique_id=297100894 instance=ExtResource("2_e61mm")]

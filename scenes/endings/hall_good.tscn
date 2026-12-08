@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://b10cnxjtak7ny" path="res://assets/environment/derived/LORONG GABUNGAN)-pixel-snapper-export.png" id="2_3ot5o"]
 [ext_resource type="PackedScene" uid="uid://d12x6e6tsbduv" path="res://scenes/eira/eira.tscn" id="4_pq70v"]
 [ext_resource type="PackedScene" path="res://scenes/lighting/ceiling_light.tscn" id="5_7rwts"]
+[ext_resource type="AudioStream" uid="uid://b8hlih4q8qinm" path="res://assets/audio/bgm/lorong.wav" id="6_5ocmd"]
 [ext_resource type="Script" uid="uid://cxxrvonsdaq6" path="res://scenes/endings/hall_good.gd" id="6_script"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_8bkan"]
@@ -108,3 +109,8 @@ texture_scale = 2.0
 position = Vector2(2168, -346)
 energy = 80.0
 texture_scale = 7.0
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=871471331]
+stream = ExtResource("6_5ocmd")
+volume_db = -4.191
+autoplay = true

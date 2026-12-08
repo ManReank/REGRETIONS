@@ -3,8 +3,9 @@
 [ext_resource type="Script" uid="uid://bg1sooj7cf73n" path="res://scripts/ui/main_menu.gd" id="1_script"]
 [ext_resource type="Texture2D" uid="uid://splrirhtnsrt" path="res://assets/ui/mainbg.png" id="2_btxxm"]
 [ext_resource type="Texture2D" uid="uid://bnmqomnw5rgue" path="res://assets/ui/Title.png" id="2_title"]
-[ext_resource type="Texture2D" uid="uid://cxccdidmgdgdc" path="res://assets/ui/SAURUS (5).png" id="2_uhagc"]
 [ext_resource type="Texture2D" uid="uid://d26k2p2ame40j" path="res://assets/ui/ASSET GAME (28).png" id="3_buttons"]
+[ext_resource type="Texture2D" uid="uid://30l3fbb7482w" path="res://assets/ui/bgbgbg.png" id="3_wb0q5"]
+[ext_resource type="Texture2D" uid="uid://bs2otnvyq3oco" path="res://assets/ui/pngngng.png" id="4_q85j6"]
 [ext_resource type="FontFile" uid="uid://b3wc7pu257gl5" path="res://assets/font/VT323/VT323-Regular.ttf" id="4_uhagc"]
 [ext_resource type="Texture2D" uid="uid://dyhmci2nty4ur" path="res://assets/ui/UI.png" id="4_ui_panel"]
 
@@ -38,6 +39,7 @@ grow_vertical = 2
 script = ExtResource("1_script")
 
 [node name="Background2" type="TextureRect" parent="." unique_id=694361339]
+visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -50,6 +52,7 @@ expand_mode = 1
 stretch_mode = 6
 
 [node name="Background3" type="TextureRect" parent="." unique_id=1161810170]
+texture_filter = 1
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -57,7 +60,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
-texture = ExtResource("2_btxxm")
+texture = ExtResource("3_wb0q5")
 expand_mode = 1
 stretch_mode = 6
 
@@ -72,6 +75,7 @@ grow_vertical = 2
 color = Color(0, 0, 0, 1)
 
 [node name="TitleLogo2" type="TextureRect" parent="." unique_id=1393546211]
+texture_filter = 1
 custom_minimum_size = Vector2(600, 300)
 layout_mode = 0
 offset_left = 2.9999962
@@ -80,7 +84,7 @@ offset_right = 603.0
 offset_bottom = 897.0
 scale = Vector2(0.4, 0.4)
 size_flags_horizontal = 4
-texture = ExtResource("2_uhagc")
+texture = ExtResource("4_q85j6")
 expand_mode = 1
 stretch_mode = 5
 
