@@ -19,7 +19,11 @@ func start_new_game() -> void:
 	ending_result = ""
 	player_controls_enabled = true
 
+	# Reset interpretasi dan kandidat interaksi dari sesi sebelumnya.
 	InterpretationManager.reset_interpretations()
+	InteractionManager.reset()
+
+	print("[GameManager] Starting new game. Day: ", current_day)
 
 	day_started.emit(current_day)
 
@@ -51,6 +55,8 @@ func resolve_ending() -> String:
 		maxi(self_blame_score, acceptance_score)
 	)
 
+	# Prioritas jika skor seri tetap mengikuti aturan sebelumnya:
+	# denial > self_blame > acceptance.
 	if denial_score == highest_score:
 		ending_result = "denial"
 	elif self_blame_score == highest_score:

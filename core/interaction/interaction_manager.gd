@@ -8,6 +8,14 @@ var nearby_object: Area2D = null
 var _candidates: Array[Area2D] = []
 
 
+func reset() -> void:
+	_candidates.clear()
+	nearby_object = null
+	nearby_object_changed.emit(null)
+
+	print("[InteractionManager] Interaction state reset.")
+
+
 func set_nearby_object(object: Area2D) -> void:
 	if not _is_valid_candidate(object):
 		return
@@ -60,16 +68,27 @@ func _refresh_nearby_object() -> void:
 		nearby_object = new_nearby
 		nearby_object_changed.emit(nearby_object)
 
+	print(
+		"[InteractionManager] Candidates: ",
+		_candidates.size(),
+		" | Nearby: ",
+		nearby_object
+	)
+
 
 func interact() -> void:
 	if not _is_valid_candidate(nearby_object):
+		print("[InteractionManager] No valid nearby object.")
 		_refresh_nearby_object()
 		return
 
 	var object_id: String = str(nearby_object.get("object_id"))
 
 	if object_id.is_empty():
+		push_warning("[InteractionManager] Nearby object has empty object_id.")
 		return
+
+	print("[InteractionManager] Interacting with: ", object_id)
 
 	nearby_object.interact()
 	interaction_triggered.emit(object_id)

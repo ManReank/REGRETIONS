@@ -1,9 +1,51 @@
+
 extends Node2D
 
 var object_nodes: Dictionary = {}
 var npc_nodes: Dictionary = {}
 
 var decorations_node: Node2D
+
+
+# Retakan dinding: bertambah secara bertahap sampai hari ke-5.
+const DAILY_CRACKS: Dictionary = {
+	1: [],
+	2: ["Sprite2D3"],
+	3: ["Sprite2D3", "Sprite2D4"],
+	4: ["Sprite2D3", "Sprite2D4", "Sprite2D5", "Sprite2D6"],
+	5: [
+		"Sprite2D3",
+		"Sprite2D4",
+		"Sprite2D5",
+		"Sprite2D6",
+		"Sprite2D8",
+		"Sprite2D9"
+	],
+	6: [
+		"Sprite2D3",
+		"Sprite2D4",
+		"Sprite2D5",
+		"Sprite2D6",
+		"Sprite2D8",
+		"Sprite2D9"
+	],
+	7: [
+		"Sprite2D3",
+		"Sprite2D4",
+		"Sprite2D5",
+		"Sprite2D6",
+		"Sprite2D8",
+		"Sprite2D9"
+	]
+}
+
+
+# Semua coretan merah muncul bersamaan mulai hari ke-6.
+const RED_SCRIBBLES: Array[String] = [
+	"Sprite2D",
+	"Sprite2D2",
+	"Sprite2D7"
+]
 
 
 func _ready() -> void:
@@ -176,6 +218,8 @@ func _apply_room_state(state: Dictionary) -> void:
 
 
 func _apply_decorations(day: int) -> void:
+	_apply_wall_progression(day)
+
 	if not is_instance_valid(decorations_node):
 		return
 
@@ -195,3 +239,48 @@ func _apply_decorations(day: int) -> void:
 				child.visible = day >= 6
 			elif is_blood_stain:
 				child.visible = day >= 4
+
+
+func _apply_wall_progression(day: int) -> void:
+	var visible_cracks: Array = DAILY_CRACKS.get(
+		day,
+		[]
+	)
+
+	# Atur seluruh retakan agar kondisi hari sebelumnya
+	# tidak terbawa ketika scene dimuat ulang.
+	for crack_name in DAILY_CRACKS[5]:
+		var crack_node: Node = get_node_or_null(
+			"Ground/" + crack_name
+		)
+
+		if crack_node is Sprite2D:
+			crack_node.visible = visible_cracks.has(crack_name)
+		else:
+			push_warning(
+				"WhiteRoomController: Sprite retakan tidak ditemukan: "
+				+ crack_name
+			)
+
+	# Ketiga coretan merah muncul bersamaan pada hari ke-6.
+	for scribble_name in RED_SCRIBBLES:
+		var scribble_node: Node = get_node_or_null(
+			"Ground/" + scribble_name
+		)
+
+		if scribble_node is Sprite2D:
+			scribble_node.visible = day >= 6
+		else:
+			push_warning(
+				"WhiteRoomController: Sprite coretan merah tidak ditemukan: "
+				+ scribble_name
+			)
+
+	print(
+		"[WallProgression] Day: ",
+		day,
+		" | Cracks: ",
+		visible_cracks.size(),
+		" | Red scribbles: ",
+		day >= 6
+	)

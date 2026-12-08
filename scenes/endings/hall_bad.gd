@@ -1,7 +1,7 @@
 
 extends Node2D
 
-const WHITE_ROOM_SCENE := "res://scenes/white_room/white_room.tscn"
+const MAIN_SCENE := "res://scenes/main/main.tscn"
 
 var ending_started := false
 var fade_rect: ColorRect
@@ -50,13 +50,11 @@ func _on_ending_trigger_body_entered(body: Node2D) -> void:
 	tween.tween_property(fade_rect, "color:a", 1.0, 2.0)
 	await tween.finished
 
-	GameManager.start_new_game()
-
-	var error := get_tree().change_scene_to_file(WHITE_ROOM_SCENE)
+	var error := get_tree().change_scene_to_file(MAIN_SCENE)
 
 	if error != OK:
 		GameManager.player_controls_enabled = true
-		push_error("[BadEnding] Failed to load White Room: %s" % error)
+		push_error("[BadEnding] Failed to load Main Scene: %s" % error)
 		return
 
-	print("[BadEnding] Restarting at Day 1.")
+	print("[BadEnding] Returning to Main Scene.")
