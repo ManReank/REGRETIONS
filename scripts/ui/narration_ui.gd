@@ -42,6 +42,8 @@ func play_once(full_text: String) -> void:
 	auto_complete = true
 
 	if full_text.is_empty():
+		is_active = false
+		is_typing = false
 		narration_displayed.emit()
 		return
 
@@ -76,11 +78,7 @@ func _process(delta: float) -> void:
 	)
 
 	if narration_text.visible_characters >= total_characters:
-		is_typing = false
-
-		if auto_complete:
-			is_active = false
-			narration_displayed.emit()
+		_finish_typing()
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -94,7 +92,7 @@ func _unhandled_input(event: InputEvent) -> void:
 
 	if is_typing:
 		_finish_typing()
-	else:
+	elif not auto_complete:
 		_next_line()
 
 
@@ -109,6 +107,10 @@ func _show_current_line() -> void:
 func _finish_typing() -> void:
 	narration_text.visible_characters = -1
 	is_typing = false
+
+	if auto_complete:
+		is_active = false
+		narration_displayed.emit()
 
 
 func _next_line() -> void:

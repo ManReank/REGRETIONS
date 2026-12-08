@@ -37,6 +37,8 @@ func _ready() -> void:
 	MenuAudio.play_menu_music()
 
 	warning_overlay.hide()
+	warning_overlay.mouse_filter = Control.MOUSE_FILTER_STOP
+
 	fade_overlay.color = Color(0.0, 0.0, 0.0, 1.0)
 
 	_setup_warning_screen()
@@ -63,23 +65,19 @@ func _ready() -> void:
 
 
 func _setup_warning_screen() -> void:
-	# Panel peringatan lama tidak lagi digunakan.
 	$WarningOverlay/Center.hide()
 
 	warning_back_button.hide()
 	warning_back_button.disabled = true
 
-	# Buat tampilan narasi hitam.
 	narration_ui = NARRATION_UI_SCENE.instantiate()
 	warning_overlay.add_child(narration_ui)
 	narration_ui.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 
-	# Gunakan signal khusus yang dipancarkan setelah teks selesai diketik.
 	narration_ui.narration_displayed.connect(
 		_on_warning_narration_finished
 	)
 
-	# Tombol Mulai ditampilkan setelah seluruh peringatan selesai.
 	warning_buttons = HBoxContainer.new()
 	warning_buttons.alignment = BoxContainer.ALIGNMENT_CENTER
 	warning_buttons.add_theme_constant_override("separation", 32)
@@ -105,8 +103,7 @@ func _notification(what: int) -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	# Tidak ada tombol kembali pada layar peringatan.
-	if event.is_action_pressed("ui_cancel") and warning_overlay.visible:
+	if warning_overlay.visible and event.is_action_pressed("ui_cancel"):
 		get_viewport().set_input_as_handled()
 
 
@@ -193,13 +190,21 @@ func _set_menu_buttons_disabled(disabled: bool) -> void:
 
 
 func _on_play_pressed() -> void:
-	if _is_transitioning:
+	if _is_transitioning or warning_overlay.visible:
 		return
 
+	# Kunci seluruh interaksi menu utama.
+	_set_menu_buttons_disabled(true)
+
+	# Pastikan klik mouse tidak diteruskan ke menu di belakangnya.
+	warning_overlay.mouse_filter = Control.MOUSE_FILTER_STOP
 	warning_overlay.show()
 	warning_buttons.hide()
 
-	# Satu blok teks, tanpa pergantian baris manual.
+	# Lepaskan fokus dari tombol Play.
+	play_button.release_focus()
+
+	# Tampilkan peringatan dalam satu blok teks.
 	narration_ui.play_once(WARNING_TEXT)
 
 
@@ -214,6 +219,7 @@ func _on_warning_start_pressed() -> void:
 
 	_is_transitioning = true
 	MenuAudio.stop_menu_music()
+
 	_set_menu_buttons_disabled(true)
 	warning_start_button.disabled = true
 
@@ -246,7 +252,7 @@ func _on_warning_start_pressed() -> void:
 
 
 func _on_credit_pressed() -> void:
-	if _is_transitioning:
+	if _is_transitioning or warning_overlay.visible:
 		return
 
 	_is_transitioning = true
@@ -279,7 +285,7 @@ func _on_credit_pressed() -> void:
 
 
 func _on_exit_pressed() -> void:
-	if _is_transitioning:
+	if _is_transitioning or warning_overlay.visible:
 		return
 
 	get_tree().quit()

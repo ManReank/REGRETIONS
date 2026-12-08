@@ -5,7 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://1ihpgw1p3162" path="res://scenes/furniture/chair.tscn" id="3_tui7q"]
 [ext_resource type="PackedScene" uid="uid://d12x6e6tsbduv" path="res://scenes/eira/eira.tscn" id="4_8kc35"]
 [ext_resource type="PackedScene" path="res://scenes/lighting/ceiling_light.tscn" id="5_lekap"]
-[ext_resource type="Script" path="res://scenes/endings/hall_true.gd" id="6_true"]
+[ext_resource type="Script" uid="uid://dhvw8cuf8qgry" path="res://scenes/endings/hall_true.gd" id="6_true"]
 
 [node name="Hall" type="Node2D" unique_id=1506430908]
 script = ExtResource("6_true")
@@ -56,7 +56,6 @@ flip_h = true
 [node name="Chair" parent="obj" unique_id=116703087 instance=ExtResource("3_tui7q")]
 position = Vector2(1323, 64)
 scale = Vector2(0.6, 0.6)
-script = null
 
 [node name="char" type="Node2D" parent="." unique_id=363299978]
 
