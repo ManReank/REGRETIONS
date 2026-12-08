@@ -12,8 +12,10 @@
 [ext_resource type="PackedScene" uid="uid://dgkebhf7fpnve" path="res://scenes/interactables/flower_wreath.tscn" id="4_smdds"]
 [ext_resource type="Texture2D" uid="uid://dpdt4pkwmiiy" path="res://assets/environment/ENV-06 Metal Bars 96x96 (1).png" id="4_tfgyh"]
 [ext_resource type="PackedScene" uid="uid://ubdhwj6jmdkr" path="res://scenes/furniture/Sink.tscn" id="7_ercdp"]
+[ext_resource type="Texture2D" uid="uid://bq0jql5ktwctn" path="res://assets/environment/ENV-07Wall Crack_128x128(1).png" id="8_1c0ru"]
 [ext_resource type="PackedScene" uid="uid://cnqnv5o68e7s3" path="res://scenes/white_room/door_scene.tscn" id="8_ccupw"]
 [ext_resource type="PackedScene" uid="uid://bgmb2vh06pqhs" path="res://scenes/furniture/Table.tscn" id="8_wh18a"]
+[ext_resource type="Texture2D" uid="uid://bvk3kochgdfd2" path="res://assets/environment/ENV-07Wall Crack_128x128.png" id="9_ccupw"]
 [ext_resource type="PackedScene" path="res://scenes/lighting/ceiling_light.tscn" id="9_ceiling_light"]
 [ext_resource type="Script" uid="uid://cwnjg7mp21ehm" path="res://scripts/systems/day_lighting.gd" id="9_day_lighting"]
 [ext_resource type="PackedScene" uid="uid://cljn56j22moko" path="res://scenes/furniture/door_open.tscn" id="12_3m65h"]
@@ -25,8 +27,8 @@
 [ext_resource type="PackedScene" uid="uid://dnoxjj0f47loq" path="res://scenes/npc/diri_masa_lalu.tscn" id="28_jg4i3"]
 [ext_resource type="PackedScene" uid="uid://5aaem7eo8l0u" path="res://scenes/npc/Child.tscn" id="29_ccupw"]
 [ext_resource type="PackedScene" uid="uid://qwk8pk7bf2jv" path="res://scenes/npc/Husband.tscn" id="30_jg4i3"]
+[ext_resource type="Script" uid="uid://dwsu4es3uscgt" path="res://scripts/systems/day5_event_controller.gd" id="31_day5_event"]
 [ext_resource type="Texture2D" uid="uid://dva3wau4fh724" path="res://assets/environment/Coretan Merah 2.png" id="env_redscribbledecal2"]
-[ext_resource type="Script" path="res://scripts/systems/day5_event_controller.gd" id="31_day5_event"]
 
 [node name="WhiteRoom" type="Node2D" unique_id=844027306]
 y_sort_enabled = true
@@ -76,9 +78,9 @@ texture = ExtResource("3_tfgyh")
 
 [node name="Sprite2D7" type="Sprite2D" parent="Ground" unique_id=1164295947]
 texture_filter = 1
-position = Vector2(236, 278)
+position = Vector2(225.00003, 279)
 rotation = 3.1974432
-scale = Vector2(0.093464255, 0.05)
+scale = Vector2(0.056132864, 0.080486655)
 skew = -0.20943952
 texture = ExtResource("env_redscribbledecal2")
 
@@ -88,69 +90,69 @@ texture = ExtResource("4_tfgyh")
 
 [node name="Sprite2D" type="Sprite2D" parent="Ground" unique_id=219558499]
 texture_filter = 1
-position = Vector2(160, 279)
-rotation = 1.8378317
-scale = Vector2(0.05, 0.05)
+position = Vector2(178, 323)
+rotation = 2.3527038
+scale = Vector2(0.05, 0.069323786)
 skew = 0.6806784
 texture = ExtResource("env_redscribbledecal2")
 
 [node name="Sprite2D2" type="Sprite2D" parent="Ground" unique_id=1535130341]
 texture_filter = 1
-position = Vector2(545, 255.9999)
-rotation = 1.4137167
-scale = Vector2(0.06804355, 0.038571347)
-skew = -1.3020157
+position = Vector2(562.146, 300.92236)
+rotation = -0.2617994
+scale = Vector2(0.07298185, 0.061918315)
+skew = 0.29496065
 texture = ExtResource("env_redscribbledecal2")
 
 [node name="Sprite2D9" type="Sprite2D" parent="Ground" unique_id=1375105540]
 texture_filter = 1
-position = Vector2(226, 348)
+position = Vector2(287.99997, 257.99997)
 rotation = 1.4137167
-scale = Vector2(0.016584393, 0.038571347)
-skew = -1.3020157
-texture = ExtResource("env_redscribbledecal2")
+scale = Vector2(1.2432028, 1.1597737)
+skew = 0.075049154
+texture = ExtResource("8_1c0ru")
 
 [node name="Sprite2D3" type="Sprite2D" parent="Ground" unique_id=1409790041]
 y_sort_enabled = true
 texture_filter = 1
-position = Vector2(483.99994, 307.0001)
+position = Vector2(529, 262)
 rotation = -0.43982297
-scale = Vector2(0.1, 0.064)
+scale = Vector2(0.8611042, 0.7415933)
 skew = 0.75398225
-texture = ExtResource("env_redscribbledecal2")
+texture = ExtResource("9_ccupw")
 
 [node name="Sprite2D8" type="Sprite2D" parent="Ground" unique_id=1416355665]
 y_sort_enabled = true
 texture_filter = 1
-position = Vector2(505, 328.9999)
-rotation = -1.1013027
-scale = Vector2(0.086317725, 0.054748908)
+position = Vector2(498.99997, 198.00003)
+rotation = 2.2060962
+scale = Vector2(0.7451006, 1.3442721)
 skew = 0.75398225
-texture = ExtResource("env_redscribbledecal2")
+texture = ExtResource("8_1c0ru")
 
 [node name="Sprite2D4" type="Sprite2D" parent="Ground" unique_id=676465875]
 texture_filter = 1
-position = Vector2(223.00003, 223.99994)
+position = Vector2(233, 248)
 rotation = -5.0701814
-scale = Vector2(0.05, 0.05)
-skew = -0.08028515
-texture = ExtResource("env_redscribbledecal2")
+scale = Vector2(0.929057, 0.5746528)
+skew = 0.3228859
+texture = ExtResource("9_ccupw")
 
 [node name="Sprite2D5" type="Sprite2D" parent="Ground" unique_id=118141538]
 texture_filter = 1
-position = Vector2(565.00006, 350)
+position = Vector2(584.9099, 292.14874)
 rotation = -6.2831855
-scale = Vector2(0.08, 0.08)
+scale = Vector2(0.59175944, 1.2891291)
 skew = -0.08028515
-texture = ExtResource("env_redscribbledecal2")
+texture = ExtResource("8_1c0ru")
 
 [node name="Sprite2D6" type="Sprite2D" parent="Ground" unique_id=894409643]
 texture_filter = 1
-position = Vector2(192.99998, 342)
-rotation = -0.9546951
-scale = Vector2(0.0758847, 0.067355596)
+position = Vector2(184, 281)
+rotation = 0.36826447
+scale = Vector2(0.9579376, 0.7249151)
 skew = -0.55676
-texture = ExtResource("env_redscribbledecal2")
+texture = ExtResource("8_1c0ru")
 
 [node name="WorldObjects" type="Node2D" parent="." unique_id=425917522]
 y_sort_enabled = true
@@ -258,5 +260,5 @@ position = Vector2(-123, -51)
 build_mode = 1
 polygon = PackedVector2Array(-142, -74, 95, 66, -125, 220, -381, 67)
 
-[node name="Day5EventController" type="Node" parent="."]
+[node name="Day5EventController" type="Node" parent="." unique_id=998585373]
 script = ExtResource("31_day5_event")
