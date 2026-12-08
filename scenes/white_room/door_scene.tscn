@@ -7,7 +7,7 @@
 [ext_resource type="AudioStream" uid="uid://f5es36x4umhk" path="res://assets/audio/sfx/doorcreak.wav" id="5_605k2"]
 
 [node name="DoorScene" type="Node2D" unique_id=522847211]
-scale = Vector2(5, 5)
+scale = Vector2(2, 2)
 script = ExtResource("1_04557")
 
 [node name="ClosedDoor" type="Sprite2D" parent="." unique_id=14431769]

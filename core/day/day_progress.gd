@@ -6,14 +6,18 @@ signal day_transition_requested
 const SLEEP_SOURCE_ID: String = "bed"
 const LOCKED_DIALOGUE_KEY: String = "bed_locked"
 
+const EVENT_ONLY_SOURCES: Dictionary = {
+	4: ["door_day4"]
+}
+
+var completed_event_sources: Array[String] = []
+
 
 func _ready() -> void:
 	GameManager.day_started.connect(_on_day_started)
-
 	InteractionManager.interaction_triggered.connect(
 		_on_interaction_triggered
 	)
-
 	InterpretationManager.interpretation_locked.connect(
 		_on_interpretation_locked
 	)
@@ -23,9 +27,14 @@ func get_missing_sources() -> Array[String]:
 	var missing: Array[String] = []
 
 	for source_id in RoomStateManager.get_required_sources():
-		if not InterpretationManager.has_locked_interpretation(
-			source_id
-		):
+		if _is_event_only_source(source_id):
+			if completed_event_sources.has(source_id):
+				continue
+
+			missing.append(source_id)
+			continue
+
+		if not InterpretationManager.has_locked_interpretation(source_id):
 			missing.append(source_id)
 
 	return missing
@@ -35,9 +44,47 @@ func can_end_day() -> bool:
 	return get_missing_sources().is_empty()
 
 
-func _on_day_started(day: int) -> void:
+func complete_event_source(source_id: String) -> void:
+	if not _is_event_only_source(source_id):
+		push_warning(
+			"DayProgress: Bukan sumber event khusus: " + source_id
+		)
+		return
+
+	if not RoomStateManager.get_required_sources().has(source_id):
+		push_warning(
+			"DayProgress: Sumber tidak diwajibkan hari ini: " + source_id
+		)
+		return
+
+	if completed_event_sources.has(source_id):
+		return
+
+	completed_event_sources.append(source_id)
+
 	print(
-		"[DayProgress] Hari: ", day,
+		"[DayProgress] Event selesai: ",
+		source_id,
+		" | Sisa: ",
+		get_missing_sources()
+	)
+
+
+func _is_event_only_source(source_id: String) -> bool:
+	var sources: Array = EVENT_ONLY_SOURCES.get(
+		GameManager.current_day,
+		[]
+	)
+
+	return sources.has(source_id)
+
+
+func _on_day_started(day: int) -> void:
+	completed_event_sources.clear()
+
+	print(
+		"[DayProgress] Hari: ",
+		day,
 		" | Sumber wajib: ",
 		RoomStateManager.get_required_sources()
 	)
@@ -58,9 +105,12 @@ func _on_interpretation_locked(
 		return
 
 	print(
-		"[DayProgress] Interpretasi selesai: ", source_id,
-		" | Hari: ", GameManager.current_day,
-		" | Sisa: ", get_missing_sources()
+		"[DayProgress] Interpretasi selesai: ",
+		source_id,
+		" | Hari: ",
+		GameManager.current_day,
+		" | Sisa: ",
+		get_missing_sources()
 	)
 
 
@@ -68,7 +118,6 @@ func _try_sleep() -> void:
 	if DialogueManager.is_dialogue_active:
 		return
 
-	# Hari ketujuh tidak lagi menggunakan mekanisme tidur.
 	if GameManager.current_day >= GameManager.TOTAL_DAYS:
 		return
 

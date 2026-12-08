@@ -62,6 +62,28 @@ func _on_interaction_triggered(object_id: String) -> void:
 	if GameManager.current_day < required_day:
 		return
 
+	# Mirror hanya menampilkan dialog default sebelum hari interpretasi.
+	var interpretation_day: int = int(
+		entry.get("interpretation_day", required_day)
+	)
+
+	if GameManager.current_day < interpretation_day:
+		if object_id == "mirror":
+			var default_lines: Array[String] = _to_string_array(
+				entry.get("default_interaction", [])
+			)
+
+			if default_lines.is_empty():
+				push_warning(
+					"StoryObjectManager: Dialog default kosong untuk "
+					+ object_id
+				)
+				return
+
+			DialogueManager.start_dialogue(default_lines)
+
+		return
+
 	pending_object_id = object_id
 	story_object_interacted.emit(object_id)
 

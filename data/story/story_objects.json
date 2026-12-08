@@ -173,35 +173,39 @@
 	}
   },
   "mirror": {
-	"day": 7,
-	"first_interaction": [
-	  "Eira berdiri di hadapan sebuah cermin.",
-	  "Pantulannya terlihat begitu asing.",
-	  "Eira: Jadi... ini diriku sekarang?",
-	  "Eira: Aku sudah mengingat semuanya.",
-	  "Eira: Hal-hal yang ingin kulupakan. Hal-hal yang terus menyalahkanku.",
-      "Eira: Aku tidak bisa mengubah apa yang telah terjadi."
-	],
-	"choices": {
-	  "denial": "Aku tidak ingin menerima semua ini. Aku ingin kembali ke awal.",
-	  "self_blame": "Aku harus menanggung semuanya. Aku tidak pantas melanjutkan hidup.",
-	  "acceptance": "Aku akan mengakui apa yang terjadi, tanpa menyangkal kekerasan dan tanpa menghukum diriku selamanya."
-	},
-	"responses": {
-	  "denial": [
-		"Eira: Tidak ada yang berubah.",
-        "Eira: Aku masih ingin semuanya kembali seperti dulu."
-	  ],
-	  "self_blame": [
-		"Eira: Aku tidak bisa melepaskan kesalahan ini.",
-        "Eira: Mungkin memang tidak ada jalan keluar untukku."
-	  ],
-	  "acceptance": [
-		"Eira: Aku pernah mencintai. Aku pernah disakiti. Aku juga pernah melakukan sesuatu yang tidak bisa kuubah.",
-        "Eira: Aku akan berhenti bersembunyi dari semuanya."
-	  ]
-	}
+  "day": 1,
+  "interpretation_day": 7,
+  "default_interaction": [
+	"Kran nya mati, tidak mengalirkan air ",
+  ],
+  "first_interaction": [
+	"Eira berdiri di hadapan sebuah cermin.",
+	"Pantulannya terlihat begitu asing.",
+	"Eira: Jadi... ini diriku sekarang?",
+	"Eira: Aku sudah mengingat semuanya.",
+	"Eira: Hal-hal yang ingin kulupakan. Hal-hal yang terus menyalahkanku.",
+    "Eira: Aku tidak bisa mengubah apa yang telah terjadi."
+  ],
+  "choices": {
+	"denial": "Aku tidak ingin menerima semua ini. Aku ingin kembali ke awal.",
+	"self_blame": "Aku harus menanggung semuanya. Aku tidak pantas melanjutkan hidup.",
+	"acceptance": "Aku akan mengakui apa yang terjadi, tanpa menyangkal kekerasan dan tanpa menghukum diriku selamanya."
   },
+  "responses": {
+	"denial": [
+	  "Eira: Tidak ada yang berubah.",
+      "Eira: Aku masih ingin semuanya kembali seperti dulu."
+	],
+	"self_blame": [
+	  "Eira: Aku tidak bisa melepaskan kesalahan ini.",
+      "Eira: Mungkin memang tidak ada jalan keluar untukku."
+	],
+	"acceptance": [
+	  "Eira: Aku pernah mencintai. Aku pernah disakiti. Aku juga pernah melakukan sesuatu yang tidak bisa kuubah.",
+      "Eira: Aku akan berhenti bersembunyi dari semuanya."
+	]
+  }
+},
   "husband": {
 	"day": 3,
 	"first_interaction": [

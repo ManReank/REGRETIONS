@@ -1,3 +1,4 @@
+
 extends Node
 
 signal room_state_changed(day: int, state: Dictionary)
@@ -7,13 +8,13 @@ var available_characters: Array[String] = []
 
 
 const DAILY_OBJECTS: Dictionary = {
-	1: ["flower_wreath"],
+	1: ["flower_wreath", "mirror"],
 	2: ["baby_clothes"],
 	3: ["knife"],
 	4: ["blood_stain"],
 	5: ["wedding_ring"],
 	6: ["red_scribble"],
-	7: ["mirror"]
+	7: []
 }
 
 
@@ -28,7 +29,6 @@ const DAILY_CONDITIONS: Dictionary = {
 }
 
 
-# Jadwal NPC baru.
 const DAILY_CHARACTERS: Dictionary = {
 	1: ["past_self"],
 	2: ["child"],
@@ -44,8 +44,6 @@ func _ready() -> void:
 	GameManager.day_started.connect(_on_day_started)
 
 
-# Dipanggil WhiteRoomController berdasarkan scene NPC
-# yang benar-benar tersedia di White Room.
 func set_available_characters(
 	characters: Array[String]
 ) -> void:
@@ -63,38 +61,31 @@ func set_available_characters(
 		[]
 	)
 
-	var scheduled_characters: Array = (
-		current_room_state.get(
-			"visible_characters",
-			[]
-		)
-	)
-
-	current_room_state["required_sources"] = (
-		_build_required_sources(
-			objects,
-			scheduled_characters
-		)
+	var scheduled_characters: Array = current_room_state.get(
+		"visible_characters",
+		[]
 	)
 
 	var day: int = int(current_room_state.get("day", 1))
 
-	room_state_changed.emit(
-		day,
-		get_current_room_state()
+	current_room_state["required_sources"] = (
+		_build_required_sources(
+			objects,
+			scheduled_characters,
+			day
+		)
 	)
+
+	room_state_changed.emit(day, get_current_room_state())
 
 
 func _on_day_started(day: int) -> void:
 	if not DAILY_OBJECTS.has(day):
-		push_warning(
-			"RoomStateManager: Unknown day %d" % day
-		)
+		push_warning("RoomStateManager: Unknown day %d" % day)
 		return
 
 	var visible_objects: Array[String] = []
 
-	# Objek cerita terakumulasi dari hari sebelumnya.
 	for previous_day in range(1, day + 1):
 		var daily_objects: Array = DAILY_OBJECTS[previous_day]
 
@@ -106,7 +97,6 @@ func _on_day_started(day: int) -> void:
 
 	var visible_characters: Array[String] = []
 
-	# NPC hanya mengikuti jadwal hari aktif.
 	var daily_characters: Array = DAILY_CHARACTERS[day]
 
 	for character_id in daily_characters:
@@ -123,14 +113,12 @@ func _on_day_started(day: int) -> void:
 	current_room_state["required_sources"] = (
 		_build_required_sources(
 			visible_objects,
-			visible_characters
+			visible_characters,
+			day
 		)
 	)
 
-	room_state_changed.emit(
-		day,
-		get_current_room_state()
-	)
+	room_state_changed.emit(day, get_current_room_state())
 
 	print("Room State: ", get_current_room_state())
 	print("Required Sources: ", get_required_sources())
@@ -138,25 +126,29 @@ func _on_day_started(day: int) -> void:
 
 func _build_required_sources(
 	objects: Array,
-	characters: Array
+	characters: Array,
+	day: int
 ) -> Array[String]:
 	var sources: Array[String] = []
 
 	for object_id in objects:
 		var id: String = str(object_id)
 
+		if id == "mirror" and day < 7:
+			continue
+
 		if not sources.has(id):
 			sources.append(id)
 
-	# NPC hanya diwajibkan jika scene-nya tersedia.
 	for character_id in characters:
 		var id: String = str(character_id)
 
-		if (
-			available_characters.has(id)
-			and not sources.has(id)
-		):
+		if available_characters.has(id) and not sources.has(id):
 			sources.append(id)
+
+	# Interaksi pintu menjadi sumber wajib khusus hari ke-4.
+	if day == 4 and not sources.has("door_day4"):
+		sources.append("door_day4")
 
 	return sources
 

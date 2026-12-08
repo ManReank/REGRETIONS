@@ -18,10 +18,13 @@
 		]
 	},
 	"door": {
-		"default": [
-			"Pintu terkunci"
-		]
-	},
+	"default": [
+        "Pintu terkunci."
+	],
+	"4": [
+        "[TEKS SEMENTARA] Dialog khusus pintu hari ke-4."
+	]
+},
 	"child": {
 		"default": [
 			"[TEKS SEMENTARA] Dialog Anak."

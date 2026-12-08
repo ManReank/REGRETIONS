@@ -5,6 +5,11 @@ var ending_started: bool = false
 var door_is_open: bool = false
 var transition_started: bool = false
 
+var day4_event_ready: bool = false
+var day4_event_completed: bool = false
+var day4_dialogue_active: bool = false
+var knocking_started: bool = false
+
 @onready var door_animation: Node2D = get_node(
 	"../../Interactables/DoorScene"
 )
@@ -17,8 +22,12 @@ var transition_started: bool = false
 	"../Door Open/ExitInteraction"
 )
 
+@onready var physical_door_sprite: Sprite2D = $Sprite2D
 @onready var physical_collision: CollisionPolygon2D = $CollisionPolygon2D
 @onready var sleep_area: Area2D = $SleepArea
+@onready var knock_audio: AudioStreamPlayer = door_animation.get_node(
+	"Bang"
+)
 
 
 func _ready() -> void:
@@ -27,12 +36,20 @@ func _ready() -> void:
 	opened_visual.visible = false
 
 	sleep_area.monitoring = false
-	sleep_area.monitorable = false
+	sleep_area.monitorable = true
 
 	exit_interaction.monitorable = false
 
+	sleep_area.interacted.connect(
+		_on_door_interacted
+	)
+
 	StoryObjectManager.story_object_completed.connect(
 		_on_story_object_completed
+	)
+
+	DialogueManager.dialogue_finished.connect(
+		_on_dialogue_finished
 	)
 
 	door_animation.door_opened.connect(
@@ -45,6 +62,10 @@ func _ready() -> void:
 
 
 func _on_story_object_completed(object_id: String) -> void:
+	if GameManager.current_day == 4:
+		if object_id == "blood_stain":
+			_start_day4_knocking()
+
 	if object_id != "mirror":
 		return
 
@@ -66,6 +87,116 @@ func _on_story_object_completed(object_id: String) -> void:
 	visible = false
 	door_animation.visible = true
 	door_animation.open_door_dramatic()
+
+
+func _start_day4_knocking() -> void:
+	if knocking_started or day4_event_completed:
+		return
+
+	knocking_started = true
+
+	print("[DoorController] Day 4 door event started.")
+
+	var base_position: Vector2 = physical_door_sprite.position
+	var tween: Tween = create_tween()
+
+	for i in range(3):
+		tween.tween_callback(
+			func() -> void:
+				knock_audio.play()
+		)
+
+		tween.tween_property(
+			physical_door_sprite,
+			"position",
+			base_position + Vector2(-3, 0),
+			0.06
+		)
+
+		tween.tween_property(
+			physical_door_sprite,
+			"position",
+			base_position + Vector2(3, 0),
+			0.06
+		)
+
+		tween.tween_property(
+			physical_door_sprite,
+			"position",
+			base_position,
+			0.06
+		)
+
+		tween.tween_interval(0.15)
+
+	await tween.finished
+
+	if not is_inside_tree():
+		return
+
+	physical_door_sprite.position = base_position
+	day4_event_ready = true
+
+	print("[DoorController] Day 4 door interaction unlocked.")
+
+
+func _on_door_interacted(object_id: String) -> void:
+	if object_id != "door":
+		return
+
+	if GameManager.current_day == 4:
+		if day4_event_ready and not day4_event_completed:
+			_start_day4_dialogue()
+			return
+
+	# Default berlaku di semua hari ketika event khusus tidak aktif.
+	_start_default_door_dialogue()
+
+
+func _start_day4_dialogue() -> void:
+	if day4_dialogue_active:
+		return
+
+	var lines: Array[String] = (
+		DialogueManager.get_interaction_lines("door", 4)
+	)
+
+	if lines.is_empty():
+		push_warning(
+			"[DoorController] Dialog khusus hari 4 kosong."
+		)
+		return
+
+	day4_dialogue_active = true
+	DialogueManager.start_dialogue(lines)
+
+	print("[DoorController] Day 4 door dialogue started.")
+
+
+func _start_default_door_dialogue() -> void:
+	var lines: Array[String] = (
+		DialogueManager.get_interaction_lines(
+			"door",
+			GameManager.current_day
+		)
+	)
+
+	if lines.is_empty():
+		return
+
+	DialogueManager.start_dialogue(lines)
+
+
+func _on_dialogue_finished() -> void:
+	if not day4_dialogue_active:
+		return
+
+	day4_dialogue_active = false
+	day4_event_completed = true
+
+	DayProgress.complete_event_source("door_day4")
+
+	print("[DoorController] Day 4 door event completed.")
 
 
 func _on_door_animation_finished() -> void:
