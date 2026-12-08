@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://cnls1h4clkqij"
+path="res://.godot/imported/true ending.wav-1e7d2be64ebe5fd3ead29db01fd09ced.sample"
+
+[deps]
+
+source_file="res://assets/audio/bgm/true ending.wav"
+dest_files=["res://.godot/imported/true ending.wav-1e7d2be64ebe5fd3ead29db01fd09ced.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

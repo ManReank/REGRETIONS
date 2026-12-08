@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://dhbk5bh26aj8x"
+path="res://.godot/imported/manifesto npc middle.mp3-2e9c69279f438fb49897c42d21507604.mp3str"
+
+[deps]
+
+source_file="res://assets/audio/sfx/manifesto npc middle.mp3"
+dest_files=["res://.godot/imported/manifesto npc middle.mp3-2e9c69279f438fb49897c42d21507604.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4
