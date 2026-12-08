@@ -1,11 +1,13 @@
 [gd_scene format=3 uid="uid://bu5n0fod8fbr3"]
 
 [ext_resource type="Texture2D" uid="uid://10dooaoage8o" path="res://assets/endings/lorong dan eira.png" id="1_lgv42"]
-[ext_resource type="Script" path="res://scenes/endings/trueendpng.gd" id="2_true"]
+[ext_resource type="Script" uid="uid://c6ahcvldmpk4i" path="res://scenes/endings/trueendpng.gd" id="2_true"]
 
 [node name="Trueendpng" type="Node2D" unique_id=1037045223]
 script = ExtResource("2_true")
 
 [node name="LorongDanEira" type="Sprite2D" parent="." unique_id=812309039]
-position = Vector2(117, 69)
+texture_filter = 1
+position = Vector2(641, 361.75)
+scale = Vector2(5.325, 5.2445254)
 texture = ExtResource("1_lgv42")

@@ -20,6 +20,7 @@ grow_vertical = 2
 script = ExtResource("2_script")
 
 [node name="End03GoodEndingArtwork2" type="Sprite2D" parent="." unique_id=125443409]
+texture_filter = 1
 position = Vector2(635, 369)
 texture = ExtResource("1_3b51j")
 
