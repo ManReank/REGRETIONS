@@ -1,6 +1,8 @@
 
 extends StaticBody2D
 
+signal day5_door_opened
+
 var ending_started: bool = false
 var door_is_open: bool = false
 var transition_started: bool = false
@@ -9,6 +11,8 @@ var day4_event_ready: bool = false
 var day4_event_completed: bool = false
 var day4_dialogue_active: bool = false
 var knocking_started: bool = false
+
+var day5_opening: bool = false
 
 @onready var door_animation: Node2D = get_node(
 	"../../Interactables/DoorScene"
@@ -40,9 +44,7 @@ func _ready() -> void:
 
 	exit_interaction.monitorable = false
 
-	sleep_area.interacted.connect(
-		_on_door_interacted
-	)
+	sleep_area.interacted.connect(_on_door_interacted)
 
 	StoryObjectManager.story_object_completed.connect(
 		_on_story_object_completed
@@ -59,6 +61,53 @@ func _ready() -> void:
 	exit_interaction.interacted.connect(
 		_on_exit_door_interacted
 	)
+
+	GameManager.day_started.connect(_on_day_started)
+
+
+func _on_day_started(day: int) -> void:
+	if day != 6:
+		return
+
+	_reset_door()
+
+
+func _reset_door() -> void:
+	ending_started = false
+	door_is_open = false
+	transition_started = false
+	day5_opening = false
+
+	visible = true
+	physical_door_sprite.visible = true
+
+	physical_collision.set_deferred("disabled", false)
+
+	door_animation.reset_door()
+	door_animation.visible = false
+
+	opened_visual.visible = false
+	exit_interaction.monitorable = false
+
+	print("[DoorController] Door reset for Day 6.")
+
+
+func open_for_day5() -> void:
+	if day5_opening or door_is_open:
+		return
+
+	if GameManager.current_day != 5:
+		return
+
+	day5_opening = true
+	GameManager.player_controls_enabled = false
+
+	visible = false
+	door_animation.visible = true
+
+	print("[DoorController] Starting silent Day 5 door animation.")
+
+	door_animation.open_door_for_day5()
 
 
 func _on_story_object_completed(object_id: String) -> void:
@@ -149,7 +198,6 @@ func _on_door_interacted(object_id: String) -> void:
 			_start_day4_dialogue()
 			return
 
-	# Default berlaku di semua hari ketika event khusus tidak aktif.
 	_start_default_door_dialogue()
 
 
@@ -200,6 +248,21 @@ func _on_dialogue_finished() -> void:
 
 
 func _on_door_animation_finished() -> void:
+	if day5_opening:
+		day5_opening = false
+		door_is_open = true
+
+		door_animation.visible = false
+		opened_visual.visible = true
+
+		physical_collision.set_deferred("disabled", true)
+
+		# Jangan aktifkan exit interaction dan jangan buka kontrol.
+		day5_door_opened.emit()
+
+		print("[DoorController] Day 5 door opened.")
+		return
+
 	if not ending_started or door_is_open:
 		return
 

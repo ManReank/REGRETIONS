@@ -26,6 +26,7 @@
 [ext_resource type="PackedScene" uid="uid://5aaem7eo8l0u" path="res://scenes/npc/Child.tscn" id="29_ccupw"]
 [ext_resource type="PackedScene" uid="uid://qwk8pk7bf2jv" path="res://scenes/npc/Husband.tscn" id="30_jg4i3"]
 [ext_resource type="Texture2D" uid="uid://dva3wau4fh724" path="res://assets/environment/Coretan Merah 2.png" id="env_redscribbledecal2"]
+[ext_resource type="Script" path="res://scripts/systems/day5_event_controller.gd" id="31_day5_event"]
 
 [node name="WhiteRoom" type="Node2D" unique_id=844027306]
 y_sort_enabled = true
@@ -256,3 +257,6 @@ position = Vector2(640, 380)
 position = Vector2(-123, -51)
 build_mode = 1
 polygon = PackedVector2Array(-142, -74, 95, 66, -125, 220, -381, 67)
+
+[node name="Day5EventController" type="Node" parent="."]
+script = ExtResource("31_day5_event")

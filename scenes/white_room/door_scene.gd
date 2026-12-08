@@ -9,7 +9,7 @@ signal door_opened
 @export var open_scale_adjust: float = 1.13
 @export var open_offset: Vector2 = Vector2.ZERO
 
-@export_group("Animasi")
+@export_group("Animasi Day 7")
 @export var rattle_count: int = 8
 @export var rattle_strength: float = 3.0
 @export var tension_pause: float = 0.6
@@ -26,7 +26,9 @@ signal door_opened
 @onready var flash: ColorRect = $FlashLayer/Flash
 
 var opened: bool = false
+
 var closed_base_pos: Vector2 = Vector2.ZERO
+var closed_base_scale: Vector2 = Vector2.ONE
 var open_base_scale: Vector2 = Vector2.ONE
 
 
@@ -35,10 +37,10 @@ func _ready() -> void:
 	_fit_sprite(open_door, open_scale_adjust, open_offset)
 
 	closed_base_pos = closed_door.position
+	closed_base_scale = closed_door.scale
 	open_base_scale = open_door.scale
 
-	closed_door.visible = true
-	open_door.visible = false
+	reset_door()
 
 
 func _fit_sprite(
@@ -59,7 +61,9 @@ func _fit_sprite(
 	sprite.region_enabled = true
 	sprite.region_rect = used_rect
 
-	var sprite_scale := (door_height / used_rect.size.y) * scale_adjust
+	var sprite_scale := (
+		door_height / used_rect.size.y
+	) * scale_adjust
 
 	sprite.scale = Vector2(sprite_scale, sprite_scale)
 	sprite.position = Vector2(
@@ -68,6 +72,51 @@ func _fit_sprite(
 	) + extra_offset
 
 
+# Khusus Day 5: animasi tanpa backsound dan efek kamera.
+func open_door_for_day5() -> void:
+	if opened:
+		return
+
+	opened = true
+
+	closed_door.visible = true
+	open_door.visible = true
+
+	closed_door.modulate.a = 1.0
+	open_door.modulate.a = 0.0
+	open_door.scale = open_base_scale * 0.92
+
+	var tween := create_tween()
+	tween.set_parallel(true)
+
+	tween.tween_property(
+		closed_door,
+		"modulate:a",
+		0.0,
+		0.55
+	).set_trans(Tween.TRANS_SINE)
+
+	tween.tween_property(
+		open_door,
+		"modulate:a",
+		1.0,
+		0.55
+	).set_trans(Tween.TRANS_SINE)
+
+	tween.tween_property(
+		open_door,
+		"scale",
+		open_base_scale,
+		0.65
+	).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+
+	await tween.finished
+
+	closed_door.visible = false
+	door_opened.emit()
+
+
+# Khusus Day 7: animasi ending lama tetap dipertahankan.
 func open_door_dramatic() -> void:
 	if opened:
 		return
@@ -131,7 +180,6 @@ func _begin_open_effects(
 	var tween := create_tween()
 	tween.set_parallel(true)
 
-	# Animasi visual pintu terbuka.
 	tween.tween_property(
 		open_door,
 		"scale",
@@ -139,7 +187,6 @@ func _begin_open_effects(
 		0.5
 	).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 
-	# Kembalikan zoom kamera.
 	if camera != null and camera_zoom:
 		tween.tween_property(
 			camera,
@@ -148,7 +195,6 @@ func _begin_open_effects(
 			0.6
 		).set_trans(Tween.TRANS_QUINT).set_ease(Tween.EASE_OUT)
 
-	# Efek kilatan layar.
 	if screen_flash:
 		flash.color.a = 0.95
 
@@ -159,10 +205,8 @@ func _begin_open_effects(
 			0.9
 		).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 
-	# Getaran kamera dijalankan setelah efek paralel selesai.
 	if camera != null and camera_shake:
 		var original_offset := camera.offset
-
 		tween.chain()
 
 		var steps := 12
@@ -189,37 +233,23 @@ func _begin_open_effects(
 			0.05
 		)
 
-	# Tunggu satu Tween utama sampai benar-benar selesai.
 	await tween.finished
 
 	door_opened.emit()
 
 
-func _shake_camera(camera: Camera2D) -> Tween:
-	var original_offset := camera.offset
-	var tween := create_tween()
-	var steps := 12
+# Mengembalikan semua state visual dan animasi ke kondisi tertutup.
+func reset_door() -> void:
+	opened = false
 
-	for i in range(steps):
-		var falloff := 1.0 - float(i) / float(steps)
+	closed_door.visible = true
+	open_door.visible = false
 
-		var offset := Vector2(
-			randf_range(-1.0, 1.0),
-			randf_range(-1.0, 1.0)
-		) * shake_strength * falloff
+	closed_door.position = closed_base_pos
+	closed_door.scale = closed_base_scale
+	open_door.scale = open_base_scale
 
-		tween.tween_property(
-			camera,
-			"offset",
-			original_offset + offset,
-			0.04
-		)
+	closed_door.modulate = Color.WHITE
+	open_door.modulate = Color.WHITE
 
-	tween.tween_property(
-		camera,
-		"offset",
-		original_offset,
-		0.05
-	)
-
-	return tween
+	flash.color.a = 0.0
