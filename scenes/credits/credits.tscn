@@ -6,6 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://04tbxa5bmyp6" path="res://assets/ui/logo uin.png" id="3_8ggla"]
 [ext_resource type="FontFile" uid="uid://b3wc7pu257gl5" path="res://assets/font/VT323/VT323-Regular.ttf" id="3_17l06"]
 [ext_resource type="Texture2D" uid="uid://b6a5087mswh4r" path="res://assets/ui/inforce.jpeg" id="3_huu5m"]
+[ext_resource type="Texture2D" uid="uid://cxccdidmgdgdc" path="res://assets/ui/SAURUS (5).png" id="3_t15ab"]
 
 [node name="Credits" type="Control" unique_id=394191388]
 layout_mode = 3
@@ -40,10 +41,10 @@ color = Color(0, 0, 0, 0.55)
 
 [node name="LeftColumn2" type="RichTextLabel" parent="Dim" unique_id=1664210263]
 layout_mode = 0
-offset_left = 77.0
-offset_top = 54.0
-offset_right = 542.0
-offset_bottom = 305.0
+offset_left = 89.0
+offset_top = 47.0
+offset_right = 554.0
+offset_bottom = 298.0
 size_flags_horizontal = 3
 size_flags_vertical = 4
 mouse_filter = 2
@@ -94,14 +95,17 @@ text = "[font_size=30][color=#bdbdbd]Story by[/color][/font_size]
 [font_size=30][color=#bdbdbd]2D Artist[/color][/font_size]
 [font_size=40][b]Fitri Nur Janati[/b][/font_size]
 
+[font_size=30][color=#bdbdbd]Game Developer[/color][/font_size]
+[font_size=40][b]Yovaris Ranu Ardian[/b][/font_size]
+[font_size=40][b]Faiz Fajar Tri Handoko[/b][/font_size]
+
+[font_size=30][color=#bdbdbd]Game Programmer[/color][/font_size]
+[font_size=40][b]Aflah Nur Hidayat[/b][/font_size]
+
 [font_size=30][color=#bdbdbd]Sound Designer[/color][/font_size]
 [font_size=40][b]M.Rausyan Fikri[/b][/font_size]
 [font_size=40][b]Maula Kafka Athoya[/b][/font_size]
-
-[font_size=30][color=#bdbdbd]Game Engineer[/color][/font_size]
-[font_size=40][b]Yovaris Ranu Ardian[/b][/font_size]
-[font_size=40][b]Aflah Nur Hidayat[/b][/font_size]
-[font_size=40][b]Faiz Fajar Tri Handoko[/b][/font_size]"
+"
 fit_content = true
 scroll_active = false
 
@@ -119,6 +123,7 @@ bbcode_enabled = true
 text = "[font_size=30][color=#bdbdbd]Special Thanks to[/color][/font_size]
 [font_size=40][b]Rozikna Hafiz \"MUSO\"[/b][/font_size]
 [font_size=40][b]Edy Subowo[/b][/font_size]
+[font_size=40][b]GIT & GitHub[/b][/font_size]
 [font_size=40][b]Ahmad Awwabin[/b][/font_size]
 [font_size=40][b]Muhammad Rifqi[/b][/font_size]
 [font_size=40][b]Zaky Ubaidillah[/b][/font_size]
@@ -129,9 +134,9 @@ text = "[font_size=30][color=#bdbdbd]Special Thanks to[/color][/font_size]
 
 
 
-
-
-[font_size=30][color=#bdbdbd]License : GPL-3.0[/color][/font_size]"
+[font_size=30][color=#bdbdbd]Manusia Kontrakan SAURUS Production[/color][/font_size]
+[font_size=30][color=#bdbdbd]License : GPL-3.0-or-later[/color][/font_size]
+[font_size=30][color=#bdbdbd]Contact : github.com/claimbydistro[/color][/font_size]"
 fit_content = true
 scroll_active = false
 
@@ -140,16 +145,26 @@ layout_mode = 1
 anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0
-offset_left = -420.0
-offset_top = 32.0
-offset_right = -32.0
-offset_bottom = 112.0
+offset_left = -398.0
+offset_top = 36.0
+offset_right = -10.0
+offset_bottom = 151.0
 grow_horizontal = 0
+scale = Vector2(0.9, 0.9)
 mouse_filter = 2
 theme_override_constants/separation = 24
 alignment = 2
 
 [node name="Logo4" type="TextureRect" parent="LogoRow" unique_id=17481892]
+texture_filter = 1
+custom_minimum_size = Vector2(150, 100)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("3_t15ab")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Logo5" type="TextureRect" parent="LogoRow" unique_id=1712034514]
 custom_minimum_size = Vector2(100, 100)
 layout_mode = 2
 mouse_filter = 2

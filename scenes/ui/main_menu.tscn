@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://1dxyxoehjfhb"]
 
 [ext_resource type="Script" uid="uid://bg1sooj7cf73n" path="res://scripts/ui/main_menu.gd" id="1_script"]
+[ext_resource type="Texture2D" uid="uid://dnvd0irp8vmol" path="res://assets/preview.webp" id="2_btxxm"]
 [ext_resource type="Texture2D" uid="uid://bnmqomnw5rgue" path="res://assets/ui/Title.png" id="2_title"]
 [ext_resource type="Texture2D" uid="uid://cxccdidmgdgdc" path="res://assets/ui/SAURUS (5).png" id="2_uhagc"]
 [ext_resource type="Texture2D" uid="uid://d26k2p2ame40j" path="res://assets/ui/ASSET GAME (28).png" id="3_buttons"]
@@ -36,7 +37,20 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_script")
 
+[node name="Background2" type="TextureRect" parent="." unique_id=694361339]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("2_btxxm")
+expand_mode = 1
+stretch_mode = 6
+
 [node name="Background" type="ColorRect" parent="." unique_id=2045651174]
+visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0

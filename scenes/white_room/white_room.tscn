@@ -185,8 +185,9 @@ scale = Vector2(2, 2)
 y_sort_enabled = true
 
 [node name="DoorScene" parent="WorldObjects/Interactables" unique_id=522847211 instance=ExtResource("8_ccupw")]
-position = Vector2(439, 300)
-scale = Vector2(0.2, 0.2)
+y_sort_enabled = true
+position = Vector2(438, 317)
+scale = Vector2(1, 1)
 
 [node name="Mirror" parent="WorldObjects/Interactables" unique_id=297100894 instance=ExtResource("2_e61mm")]
 position = Vector2(149, 319)
@@ -197,10 +198,12 @@ position = Vector2(530, 339)
 scale = Vector2(0.7, 0.7)
 
 [node name="Clothes" parent="WorldObjects/Interactables" unique_id=1823148452 instance=ExtResource("12_8xwrs")]
+y_sort_enabled = true
 position = Vector2(450, 458)
 scale = Vector2(0.6, 0.6)
 
 [node name="Knife" parent="WorldObjects/Interactables" unique_id=1148825633 instance=ExtResource("14_gcmxu")]
+y_sort_enabled = true
 position = Vector2(319, 337)
 
 [node name="Ring" parent="WorldObjects/Interactables" unique_id=952249209 instance=ExtResource("15_3m65h")]
@@ -211,6 +214,7 @@ position = Vector2(362, 175)
 scale = Vector2(2.7, 2.7)
 
 [node name="Stain" parent="WorldObjects/Interactables" unique_id=1085140492 instance=ExtResource("17_4byf4")]
+y_sort_enabled = true
 position = Vector2(309, 488)
 
 [node name="Characters" type="Node2D" parent="." unique_id=1229693719]
@@ -225,13 +229,16 @@ y_sort_enabled = true
 position = Vector2(165, 210)
 
 [node name="PastSelf" parent="Characters/NPCs" unique_id=1932401500 instance=ExtResource("28_jg4i3")]
+y_sort_enabled = true
 position = Vector2(74, 230)
 
 [node name="Child" parent="Characters/NPCs" unique_id=1328847111 instance=ExtResource("29_ccupw")]
+y_sort_enabled = true
 position = Vector2(198, 80)
 scale = Vector2(0.7, 0.7)
 
 [node name="Husband" parent="Characters/NPCs" unique_id=470055339 instance=ExtResource("30_jg4i3")]
+y_sort_enabled = true
 position = Vector2(226, 318)
 scale = Vector2(1.15, 1.15)
 
