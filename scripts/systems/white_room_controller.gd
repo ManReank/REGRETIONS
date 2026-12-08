@@ -6,8 +6,13 @@ var npc_nodes: Dictionary = {}
 
 var decorations_node: Node2D
 
+# Menyimpan Tween dan skala asli objek Scribble.
+var scribble_tween: Tween
+var scribble_base_scale: Vector2 = Vector2.ONE
+var scribble_scale_initialized: bool = false
 
-# Retakan dinding: bertambah secara bertahap sampai hari ke-5.
+
+# Retakan dinding bertambah sampai seluruhnya terlihat pada hari ke-5.
 const DAILY_CRACKS: Dictionary = {
 	1: [],
 	2: ["Sprite2D3"],
@@ -40,7 +45,7 @@ const DAILY_CRACKS: Dictionary = {
 }
 
 
-# Semua coretan merah muncul bersamaan mulai hari ke-6.
+# Coretan merah dekorasi pada dinding.
 const RED_SCRIBBLES: Array[String] = [
 	"Sprite2D",
 	"Sprite2D2",
@@ -109,6 +114,18 @@ func _setup_object_nodes() -> void:
 		)
 	}
 
+	# Simpan skala asli Scribble sebelum objek dinonaktifkan.
+	var scribble: Node = object_nodes.get("red_scribble")
+
+	if scribble is Node2D:
+		scribble_base_scale = scribble.scale
+		scribble_scale_initialized = true
+	else:
+		push_warning(
+			"WhiteRoomController: Interactable Scribble tidak ditemukan "
+			+ "atau root-nya bukan Node2D."
+		)
+
 
 func _setup_npc_nodes() -> void:
 	npc_nodes = {
@@ -158,9 +175,25 @@ func _set_node_active(
 	if target_node is CanvasItem:
 		(target_node as CanvasItem).visible = active
 
-	if target_node is Area2D:
+	_set_collision_nodes_active(target_node, active)
+
+
+func _set_collision_nodes_active(
+	target_node: Node,
+	active: bool
+) -> void:
+	if target_node is CollisionPolygon2D:
+		target_node.set_deferred("disabled", not active)
+
+	elif target_node is CollisionShape2D:
+		target_node.set_deferred("disabled", not active)
+
+	elif target_node is Area2D:
 		target_node.set_deferred("monitoring", active)
 		target_node.set_deferred("monitorable", active)
+
+	for child in target_node.get_children():
+		_set_collision_nodes_active(child, active)
 
 
 func _on_room_state_changed(
@@ -205,6 +238,11 @@ func _apply_room_state(state: Dictionary) -> void:
 
 	var day: int = int(state.get("day", 1))
 
+	# Animasi hanya untuk objek interactable hari ke-6.
+	_update_interactable_scribble(
+		day >= 6 and visible_objects.has("red_scribble")
+	)
+
 	_apply_decorations(day)
 
 	print(
@@ -247,8 +285,7 @@ func _apply_wall_progression(day: int) -> void:
 		[]
 	)
 
-	# Atur seluruh retakan agar kondisi hari sebelumnya
-	# tidak terbawa ketika scene dimuat ulang.
+	# Atur semua retakan berdasarkan hari aktif.
 	for crack_name in DAILY_CRACKS[5]:
 		var crack_node: Node = get_node_or_null(
 			"Ground/" + crack_name
@@ -262,7 +299,7 @@ func _apply_wall_progression(day: int) -> void:
 				+ crack_name
 			)
 
-	# Ketiga coretan merah muncul bersamaan pada hari ke-6.
+	# Coretan dekorasi tetap statis dan muncul mulai hari ke-6.
 	for scribble_name in RED_SCRIBBLES:
 		var scribble_node: Node = get_node_or_null(
 			"Ground/" + scribble_name
@@ -284,3 +321,93 @@ func _apply_wall_progression(day: int) -> void:
 		" | Red scribbles: ",
 		day >= 6
 	)
+
+
+func _update_interactable_scribble(active: bool) -> void:
+	var scribble_node: Node = object_nodes.get(
+		"red_scribble"
+	)
+
+	if not is_instance_valid(scribble_node):
+		return
+
+	if not scribble_node is Node2D:
+		push_warning(
+			"WhiteRoomController: Interactable Scribble harus berupa Node2D."
+		)
+		return
+
+	var scribble := scribble_node as Node2D
+
+	if active:
+		_start_interactable_scribble_pulse(scribble)
+	else:
+		_stop_interactable_scribble_pulse(scribble)
+
+
+func _start_interactable_scribble_pulse(
+	scribble: Node2D
+) -> void:
+	# Jangan membuat Tween baru jika animasi masih berjalan.
+	if scribble_tween != null and scribble_tween.is_running():
+		return
+
+	# Pastikan skala awal sudah tersedia.
+	if not scribble_scale_initialized:
+		scribble_base_scale = scribble.scale
+		scribble_scale_initialized = true
+
+	# Pastikan animasi dimulai dari skala asli.
+	scribble.scale = scribble_base_scale
+
+	var tween := create_tween()
+	tween.set_loops()
+
+	# Denyutan pertama.
+	tween.tween_property(
+		scribble,
+		"scale",
+		scribble_base_scale * 1.08,
+		0.12
+	).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+
+	tween.tween_property(
+		scribble,
+		"scale",
+		scribble_base_scale,
+		0.12
+	).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN)
+
+	# Denyutan kedua, sedikit lebih kuat.
+	tween.tween_property(
+		scribble,
+		"scale",
+		scribble_base_scale * 1.15,
+		0.15
+	).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+
+	tween.tween_property(
+		scribble,
+		"scale",
+		scribble_base_scale,
+		0.16
+	).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN)
+
+	# Jeda sebelum denyutan berikutnya.
+	tween.tween_interval(0.75)
+
+	scribble_tween = tween
+
+
+func _stop_interactable_scribble_pulse(
+	scribble: Node2D
+) -> void:
+	if scribble_tween != null:
+		if scribble_tween.is_running():
+			scribble_tween.kill()
+
+		scribble_tween = null
+
+	# Kembalikan skala hanya jika skala asli sudah tersimpan.
+	if scribble_scale_initialized:
+		scribble.scale = scribble_base_scale
