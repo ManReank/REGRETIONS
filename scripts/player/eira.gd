@@ -20,6 +20,12 @@ const FEET_OFFSETS: Dictionary = {
 # down, up, left, right, atau down_right, down_left, up_right, up_left.
 var facing: String = "down"
 
+# Suara langkah: diputar berulang selama Eira berjalan
+const WALK_SFX: AudioStream = preload("res://assets/audio/sfx/walk.wav")
+const WALK_SFX_VOLUME_DB: float = -8.0
+
+var _walk_player: AudioStreamPlayer
+
 var _cardinal_frames: SpriteFrames
 var _diagonal_feet_offset: Vector2 = Vector2.ZERO
 
@@ -28,6 +34,11 @@ var _diagonal_feet_offset: Vector2 = Vector2.ZERO
 
 
 func _ready() -> void:
+	_walk_player = AudioStreamPlayer.new()
+	_walk_player.stream = WALK_SFX
+	_walk_player.volume_db = WALK_SFX_VOLUME_DB
+	add_child(_walk_player)
+
 	interaction_area.area_entered.connect(_on_area_entered)
 	interaction_area.area_exited.connect(_on_area_exited)
 
@@ -105,7 +116,18 @@ func _update_facing(direction: Vector2) -> void:
 		facing = vertical
 
 
+func _update_walk_sound(is_moving: bool) -> void:
+	if is_moving:
+		# Dipanggil tiap frame, jadi otomatis diulang begitu klip selesai
+		if not _walk_player.playing:
+			_walk_player.play()
+	elif _walk_player.playing:
+		_walk_player.stop()
+
+
 func _update_animation(is_moving: bool) -> void:
+	_update_walk_sound(is_moving)
+
 	var prefix: String = "walk_" if is_moving else "idle_"
 	var animation_name: String = prefix + facing
 	var is_diagonal: bool = facing.contains("_")

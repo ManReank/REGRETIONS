@@ -15,6 +15,12 @@ const OUTLINE_COLOR: Color = Color.WHITE
 # Typewriter
 const CHARACTERS_PER_SECOND: float = 35.0
 
+# Suara ketik: diputar selama teks dialog sedang muncul
+const TYPE_SFX: AudioStream = preload("res://assets/audio/sfx/type.mp3")
+const TYPE_SFX_VOLUME_DB: float = -6.0
+
+var _type_player: AudioStreamPlayer
+
 var content_container: VBoxContainer
 var choice_container: VBoxContainer
 
@@ -32,6 +38,11 @@ var typing_timer: float = 0.0
 
 
 func _ready() -> void:
+	_type_player = AudioStreamPlayer.new()
+	_type_player.stream = TYPE_SFX
+	_type_player.volume_db = TYPE_SFX_VOLUME_DB
+	add_child(_type_player)
+
 	_setup_layout()
 	_setup_choice_ui()
 
@@ -150,16 +161,32 @@ func _on_dialogue_line_changed(text: String) -> void:
 	visible_characters = 0
 	typing_timer = 0.0
 	is_typing = true
+	_start_type_sound()
+
+
+func _start_type_sound() -> void:
+	if _type_player.playing:
+		return
+
+	# type.mp3 panjang (±20 detik), jadi mulai dari titik acak agar tidak monoton
+	var length: float = TYPE_SFX.get_length()
+	_type_player.play(randf_range(0.0, maxf(0.0, length - 4.0)))
+
+
+func _stop_type_sound() -> void:
+	_type_player.stop()
 
 
 func _finish_typing() -> void:
 	is_typing = false
+	_stop_type_sound()
 	visible_characters = dialogue_text.get_total_character_count()
 	dialogue_text.visible_characters = -1
 
 
 func _stop_typing() -> void:
 	is_typing = false
+	_stop_type_sound()
 	typing_timer = 0.0
 	visible_characters = 0
 
