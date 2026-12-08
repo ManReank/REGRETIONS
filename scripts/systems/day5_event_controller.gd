@@ -9,6 +9,12 @@ const GLITCH_VIDEO: VideoStream = preload(
 	"res://assets/ui/glitch.ogv"
 )
 
+const DAY5_EVENT_AUDIO: AudioStream = preload(
+	"res://assets/audio/sfx/event_day_5.ogg"
+)
+
+const EVENT_AUDIO_VOLUME_DB: float = -8.0
+
 @export_group("Husband Movement")
 @export var outside_offset: Vector2 = Vector2(0, -110)
 @export var doorway_offset: Vector2 = Vector2(0, 65)
@@ -46,6 +52,8 @@ const GLITCH_VIDEO: VideoStream = preload(
 var event_started: bool = false
 var confrontation_dialogue_active: bool = false
 var event_finished: bool = false
+
+var event_audio_player: AudioStreamPlayer
 
 var video_layer: CanvasLayer
 var video_player: VideoStreamPlayer
@@ -129,6 +137,7 @@ func _start_event() -> void:
 
 	print("[Day5Event] Starting Day 5 confrontation.")
 
+	_play_event_audio()
 	_disable_husband_interaction()
 
 	door_controller.open_for_day5()
@@ -145,6 +154,39 @@ func _start_event() -> void:
 
 	confrontation_dialogue_active = true
 	DialogueManager.start_dialogue(lines)
+
+
+func _play_event_audio() -> void:
+	if is_instance_valid(event_audio_player):
+		event_audio_player.stop()
+		event_audio_player.queue_free()
+
+	event_audio_player = AudioStreamPlayer.new()
+	event_audio_player.name = "Day5EventAudio"
+	event_audio_player.stream = DAY5_EVENT_AUDIO
+	event_audio_player.bus = "Master"
+	event_audio_player.volume_db = EVENT_AUDIO_VOLUME_DB
+	event_audio_player.process_mode = Node.PROCESS_MODE_ALWAYS
+
+	add_child(event_audio_player)
+
+	event_audio_player.finished.connect(
+		_on_event_audio_finished
+	)
+
+	event_audio_player.play()
+
+	print("[Day5Event] Playing event background audio.")
+
+
+func _on_event_audio_finished() -> void:
+	if not is_instance_valid(event_audio_player):
+		return
+
+	event_audio_player.queue_free()
+	event_audio_player = null
+
+	print("[Day5Event] Event audio finished.")
 
 
 func _disable_husband_interaction() -> void:
@@ -277,5 +319,10 @@ func _on_glitch_finished() -> void:
 
 	if is_instance_valid(video_layer):
 		video_layer.queue_free()
+
+	if is_instance_valid(event_audio_player):
+		event_audio_player.stop()
+		event_audio_player.queue_free()
+		event_audio_player = null
 
 	DayProgress.day_transition_from_black_requested.emit()

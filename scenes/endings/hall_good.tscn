@@ -10,7 +10,7 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_8bkan"]
 size = Vector2(347, 304)
 
-[node name="Hall" type="Node2D" unique_id=1506430908]
+[node name="Hall2" type="Node2D" unique_id=1506430908]
 script = ExtResource("6_script")
 
 [node name="Node2D" type="Node2D" parent="." unique_id=383928060]

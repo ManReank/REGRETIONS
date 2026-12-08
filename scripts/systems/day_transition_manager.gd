@@ -2,6 +2,18 @@
 extends ColorRect
 
 const FADE_DURATION: float = 1.0
+const AMBIENCE_FADE_DURATION: float = 1.0
+
+const DAY_AMBIENCE_VOLUMES: Dictionary = {
+	1: 0.0,
+	2: 0.0,
+	3: 0.0,
+	4: 0.0,
+	5: 0.0,
+	6: 0.0,
+	7: 0.0
+}
+
 const NARRATION_UI_SCENE: PackedScene = preload(
 	"res://scenes/ui/narration_ui.tscn"
 )
@@ -15,15 +27,29 @@ const DAY_NARRATIVES: Dictionary = {
 	7: []
 }
 
+const DAY_AMBIENCES: Dictionary = {
+	1: null,
+	2: null,
+	3: null,
+	4: null,
+	5: null,
+	6: preload("res://assets/audio/sfx/ambients day 6.mp3"),
+	7: preload("res://assets/audio/sfx/ambients day 7.mp3")
+}
+
 var transition_active: bool = false
 var waiting_for_narrative: bool = false
 
 var narration_ui: Control
+var ambience_player: AudioStreamPlayer
+var ambience_tween: Tween
 
 
 func _ready() -> void:
 	color = Color(0, 0, 0, 0)
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
+
+	_setup_ambience()
 
 	narration_ui = NARRATION_UI_SCENE.instantiate()
 	add_child(narration_ui)
@@ -39,6 +65,100 @@ func _ready() -> void:
 	DayProgress.day_transition_from_black_requested.connect(
 		_start_transition_from_black
 	)
+
+	_play_day_ambience(GameManager.current_day, false)
+
+
+func _setup_ambience() -> void:
+	ambience_player = AudioStreamPlayer.new()
+	ambience_player.name = "DayAmbience"
+	ambience_player.volume_db = -80.0
+	ambience_player.bus = "Master"
+	ambience_player.process_mode = Node.PROCESS_MODE_ALWAYS
+
+	add_child(ambience_player)
+
+
+func _play_day_ambience(
+	day: int,
+	use_fade: bool = true
+) -> void:
+	var stream: AudioStream = DAY_AMBIENCES.get(day)
+	var target_volume_db: float = float(
+		DAY_AMBIENCE_VOLUMES.get(day, -8.0)
+	)
+
+	_stop_ambience_tween()
+
+	if stream == null:
+		ambience_player.stop()
+		ambience_player.stream = null
+		ambience_player.volume_db = -80.0
+
+		print(
+			"[DayTransition] Tidak ada ambience untuk hari ",
+			day
+		)
+		return
+
+	ambience_player.stop()
+	ambience_player.stream = stream
+	ambience_player.volume_db = -80.0
+	ambience_player.play()
+
+	print(
+		"[DayTransition] Memutar ambience hari ",
+		day,
+		" | Volume: ",
+		target_volume_db,
+		" dB"
+	)
+
+	if use_fade:
+		_fade_ambience_to(target_volume_db)
+	else:
+		ambience_player.volume_db = target_volume_db
+
+
+func _fade_ambience_to(target_db: float) -> void:
+	_stop_ambience_tween()
+
+	ambience_tween = create_tween()
+	ambience_tween.tween_property(
+		ambience_player,
+		"volume_db",
+		target_db,
+		AMBIENCE_FADE_DURATION
+	)
+
+
+func _stop_ambience_tween() -> void:
+	if ambience_tween != null and ambience_tween.is_running():
+		ambience_tween.kill()
+
+	ambience_tween = null
+
+
+func _fade_out_ambience() -> void:
+	if not ambience_player.playing:
+		return
+
+	_stop_ambience_tween()
+
+	ambience_tween = create_tween()
+	ambience_tween.tween_property(
+		ambience_player,
+		"volume_db",
+		-80.0,
+		AMBIENCE_FADE_DURATION
+	)
+
+
+func _wait_for_ambience_fade() -> void:
+	if ambience_tween != null and ambience_tween.is_running():
+		await ambience_tween.finished
+
+	ambience_player.stop()
 
 
 func _start_transition() -> void:
@@ -56,7 +176,10 @@ func _start_transition() -> void:
 		GameManager.current_day
 	)
 
+	_fade_out_ambience()
+
 	await _fade_to(1.0)
+	await _wait_for_ambience_fade()
 
 	_show_day_narrative()
 
@@ -76,13 +199,12 @@ func _start_transition_from_black() -> void:
 		GameManager.current_day
 	)
 
-	# Pertahankan layar hitam tanpa fade-out tambahan.
 	color = Color.BLACK
 
-	# Jalankan lifecycle pergantian hari seperti biasa.
 	GameManager.end_day()
 
-	# Fade-in untuk memperlihatkan hari berikutnya.
+	_play_day_ambience(GameManager.current_day, true)
+
 	await _fade_to(0.0)
 
 	transition_active = false
@@ -122,6 +244,8 @@ func _on_narration_finished() -> void:
 
 func _advance_day() -> void:
 	GameManager.end_day()
+
+	_play_day_ambience(GameManager.current_day, true)
 
 	await _fade_to(0.0)
 
