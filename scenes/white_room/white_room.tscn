@@ -43,26 +43,26 @@ skew = -0.061086535
 texture = ExtResource("1_e61mm")
 
 [node name="Blackhole" type="Sprite2D" parent="Ground" unique_id=1384960260]
-position = Vector2(718, 165)
-scale = Vector2(5.1118793, 4.8040924)
+position = Vector2(1421.9783, 161.00002)
+scale = Vector2(12.518932, 15.065747)
 skew = -1.0576694
 texture = ExtResource("2_4rex6")
 
 [node name="Blackhole2" type="Sprite2D" parent="Ground" unique_id=1428151747]
-position = Vector2(-51.000023, 210)
-scale = Vector2(5.1246347, 4.8040924)
+position = Vector2(-207.21417, 141.49995)
+scale = Vector2(8.018199, 13.336371)
 skew = 1.0576695
 texture = ExtResource("2_4rex6")
 
 [node name="Blackhole3" type="Sprite2D" parent="Ground" unique_id=1477460768]
-position = Vector2(733, 601)
-scale = Vector2(4.3772388, 5.5994787)
+position = Vector2(1247.8358, 541.0001)
+scale = Vector2(8.813513, 15.535785)
 skew = 0.9773844
 texture = ExtResource("2_4rex6")
 
 [node name="Blackhole4" type="Sprite2D" parent="Ground" unique_id=74623781]
-position = Vector2(-16.000011, 580)
-scale = Vector2(4.8342476, 6.193713)
+position = Vector2(-159.51068, 829.85095)
+scale = Vector2(10.837011, 11.398941)
 skew = -1.0471976
 texture = ExtResource("2_4rex6")
 
@@ -185,8 +185,9 @@ scale = Vector2(2, 2)
 y_sort_enabled = true
 
 [node name="DoorScene" parent="WorldObjects/Interactables" unique_id=522847211 instance=ExtResource("8_ccupw")]
+visible = false
 y_sort_enabled = true
-position = Vector2(438, 317)
+position = Vector2(438, 310)
 scale = Vector2(1, 1)
 
 [node name="Mirror" parent="WorldObjects/Interactables" unique_id=297100894 instance=ExtResource("2_e61mm")]
