@@ -268,7 +268,8 @@ func _create_choice_row(choice_text: String) -> void:
 	var row := PanelContainer.new()
 	row.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	row.custom_minimum_size = Vector2(0, 26)
-	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	row.mouse_filter = Control.MOUSE_FILTER_STOP
+	row.gui_input.connect(_on_choice_row_input.bind(choice_rows.size()))
 
 	var row_content := HBoxContainer.new()
 	row_content.add_theme_constant_override("separation", 8)
@@ -354,6 +355,19 @@ func _confirm_selection() -> void:
 	DialogueManager.select_choice(
 		choice_ids[selected_choice_index]
 	)
+
+
+func _on_choice_row_input(event: InputEvent, index: int) -> void:
+	if not (event is InputEventMouseButton):
+		return
+
+	var mouse_event: InputEventMouseButton = event
+
+	if mouse_event.pressed and mouse_event.button_index == MOUSE_BUTTON_LEFT:
+		selected_choice_index = index
+		_update_selection_visual()
+		_confirm_selection()
+		accept_event()
 
 
 func _clear_choice_rows() -> void:

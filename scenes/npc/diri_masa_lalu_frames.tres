@@ -1,10 +1,21 @@
 [gd_resource type="SpriteFrames" format=3 uid="uid://cg24sac2mfxtw"]
 
-[ext_resource type="Texture2D" uid="uid://d0do08ytju0sv" path="res://assets/characters/CHR-01_Diri Masa Lalu.png" id="1_tex"]
 [ext_resource type="Texture2D" uid="uid://ifggsumglf5b" path="res://assets/characters/idle_frames/diri_masa_lalu_idle_down.png" id="idle_tex_down"]
 [ext_resource type="Texture2D" uid="uid://w7bx1ngdy035" path="res://assets/characters/idle_frames/diri_masa_lalu_idle_left.png" id="idle_tex_left"]
 [ext_resource type="Texture2D" uid="uid://b6dt1wf47vxs3" path="res://assets/characters/idle_frames/diri_masa_lalu_idle_right.png" id="idle_tex_right"]
 [ext_resource type="Texture2D" uid="uid://cywoa25o73trv" path="res://assets/characters/idle_frames/diri_masa_lalu_idle_up.png" id="idle_tex_up"]
+[ext_resource type="Texture2D" uid="uid://g274cpl0dfb8" path="res://assets/optimized/atlas/CHR_01_Diri_Masa_Lalu/138_2369_374_873.png" id="opt_CHR_01_Diri_Masa_Lalu_138_2369_374_873"]
+[ext_resource type="Texture2D" uid="uid://b212phu428sxr" path="res://assets/optimized/atlas/CHR_01_Diri_Masa_Lalu/160_278_286_873.png" id="opt_CHR_01_Diri_Masa_Lalu_160_278_286_873"]
+[ext_resource type="Texture2D" uid="uid://do0kp4wxeibko" path="res://assets/optimized/atlas/CHR_01_Diri_Masa_Lalu/164_1284_290_873.png" id="opt_CHR_01_Diri_Masa_Lalu_164_1284_290_873"]
+[ext_resource type="Texture2D" uid="uid://b88o4go3x8vtt" path="res://assets/optimized/atlas/CHR_01_Diri_Masa_Lalu/177_3391_248_873.png" id="opt_CHR_01_Diri_Masa_Lalu_177_3391_248_873"]
+[ext_resource type="Texture2D" uid="uid://buu726ffaauqh" path="res://assets/optimized/atlas/CHR_01_Diri_Masa_Lalu/542_3391_294_873.png" id="opt_CHR_01_Diri_Masa_Lalu_542_3391_294_873"]
+[ext_resource type="Texture2D" uid="uid://cy42evoy1b4iy" path="res://assets/optimized/atlas/CHR_01_Diri_Masa_Lalu/564_278_300_873.png" id="opt_CHR_01_Diri_Masa_Lalu_564_278_300_873"]
+[ext_resource type="Texture2D" uid="uid://dt803l7avv62x" path="res://assets/optimized/atlas/CHR_01_Diri_Masa_Lalu/571_2369_292_873.png" id="opt_CHR_01_Diri_Masa_Lalu_571_2369_292_873"]
+[ext_resource type="Texture2D" uid="uid://b8g814c2x4hwa" path="res://assets/optimized/atlas/CHR_01_Diri_Masa_Lalu/587_1284_300_873.png" id="opt_CHR_01_Diri_Masa_Lalu_587_1284_300_873"]
+[ext_resource type="Texture2D" uid="uid://cd5uclfe2djmn" path="res://assets/optimized/atlas/CHR_01_Diri_Masa_Lalu/872_3391_374_873.png" id="opt_CHR_01_Diri_Masa_Lalu_872_3391_374_873"]
+[ext_resource type="Texture2D" uid="uid://c1nwdmknkw1tv" path="res://assets/optimized/atlas/CHR_01_Diri_Masa_Lalu/941_278_296_873.png" id="opt_CHR_01_Diri_Masa_Lalu_941_278_296_873"]
+[ext_resource type="Texture2D" uid="uid://cc88kxrj4lkbv" path="res://assets/optimized/atlas/CHR_01_Diri_Masa_Lalu/985_2369_254_873.png" id="opt_CHR_01_Diri_Masa_Lalu_985_2369_254_873"]
+[ext_resource type="Texture2D" uid="uid://bclfdvdqdaanl" path="res://assets/optimized/atlas/CHR_01_Diri_Masa_Lalu/1000_1284_298_873.png" id="opt_CHR_01_Diri_Masa_Lalu_1000_1284_298_873"]
 
 [sub_resource type="AtlasTexture" id="Idle_down_0"]
 atlas = ExtResource("idle_tex_down")
@@ -135,52 +146,52 @@ atlas = ExtResource("idle_tex_up")
 region = Rect2(1792, 0, 256, 256)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_r0c1"]
-atlas = ExtResource("1_tex")
-region = Rect2(564, 278, 300, 873)
+atlas = ExtResource("opt_CHR_01_Diri_Masa_Lalu_564_278_300_873")
+region = Rect2(0, 0, 300, 873)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_r0c0"]
-atlas = ExtResource("1_tex")
-region = Rect2(160, 278, 286, 873)
+atlas = ExtResource("opt_CHR_01_Diri_Masa_Lalu_160_278_286_873")
+region = Rect2(0, 0, 286, 873)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_r0c2"]
-atlas = ExtResource("1_tex")
-region = Rect2(941, 278, 296, 873)
+atlas = ExtResource("opt_CHR_01_Diri_Masa_Lalu_941_278_296_873")
+region = Rect2(0, 0, 296, 873)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_r2c0"]
-atlas = ExtResource("1_tex")
-region = Rect2(138, 2369, 374, 873)
+atlas = ExtResource("opt_CHR_01_Diri_Masa_Lalu_138_2369_374_873")
+region = Rect2(0, 0, 374, 873)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_r2c2"]
-atlas = ExtResource("1_tex")
-region = Rect2(985, 2369, 254, 873)
+atlas = ExtResource("opt_CHR_01_Diri_Masa_Lalu_985_2369_254_873")
+region = Rect2(0, 0, 254, 873)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_r2c1"]
-atlas = ExtResource("1_tex")
-region = Rect2(571, 2369, 292, 873)
+atlas = ExtResource("opt_CHR_01_Diri_Masa_Lalu_571_2369_292_873")
+region = Rect2(0, 0, 292, 873)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_r3c1"]
-atlas = ExtResource("1_tex")
-region = Rect2(542, 3391, 294, 873)
+atlas = ExtResource("opt_CHR_01_Diri_Masa_Lalu_542_3391_294_873")
+region = Rect2(0, 0, 294, 873)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_r3c0"]
-atlas = ExtResource("1_tex")
-region = Rect2(177, 3391, 248, 873)
+atlas = ExtResource("opt_CHR_01_Diri_Masa_Lalu_177_3391_248_873")
+region = Rect2(0, 0, 248, 873)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_r3c2"]
-atlas = ExtResource("1_tex")
-region = Rect2(872, 3391, 374, 873)
+atlas = ExtResource("opt_CHR_01_Diri_Masa_Lalu_872_3391_374_873")
+region = Rect2(0, 0, 374, 873)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_r1c1"]
-atlas = ExtResource("1_tex")
-region = Rect2(587, 1284, 300, 873)
+atlas = ExtResource("opt_CHR_01_Diri_Masa_Lalu_587_1284_300_873")
+region = Rect2(0, 0, 300, 873)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_r1c0"]
-atlas = ExtResource("1_tex")
-region = Rect2(164, 1284, 290, 873)
+atlas = ExtResource("opt_CHR_01_Diri_Masa_Lalu_164_1284_290_873")
+region = Rect2(0, 0, 290, 873)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_r1c2"]
-atlas = ExtResource("1_tex")
-region = Rect2(1000, 1284, 298, 873)
+atlas = ExtResource("opt_CHR_01_Diri_Masa_Lalu_1000_1284_298_873")
+region = Rect2(0, 0, 298, 873)
 
 [resource]
 animations = [{

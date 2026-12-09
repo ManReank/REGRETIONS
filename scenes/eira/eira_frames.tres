@@ -1,23 +1,32 @@
 [gd_resource type="SpriteFrames" format=3 uid="uid://dboyc5jfecip1"]
 
-[ext_resource type="Texture2D" uid="uid://kay8332dji0p" path="res://assets/characters/CHR-01_Eira.png" id="1_0iwhm"]
-[ext_resource type="Texture2D" uid="uid://bcs826k7doxln" path="res://assets/characters/Sprite_EIRA - Diagonal.png" id="1_ak1uf"]
 [ext_resource type="Texture2D" uid="uid://bk32wr3dsjgci" path="res://assets/characters/idle_frames/eira_idle_down.png" id="idle_tex_down"]
 [ext_resource type="Texture2D" uid="uid://bk4pq2s0jnrce" path="res://assets/characters/idle_frames/eira_idle_left.png" id="idle_tex_left"]
 [ext_resource type="Texture2D" uid="uid://bra8s3ecwrwdm" path="res://assets/characters/idle_frames/eira_idle_right.png" id="idle_tex_right"]
 [ext_resource type="Texture2D" uid="uid://cowso1wa3e5je" path="res://assets/characters/idle_frames/eira_idle_up.png" id="idle_tex_up"]
+[ext_resource type="Texture2D" uid="uid://dywukd63633ga" path="res://assets/optimized/atlas/CHR_01_Eira/0_2800_600_1400.png" id="opt_CHR_01_Eira_0_2800_600_1400"]
+[ext_resource type="Texture2D" uid="uid://cy2xb8ffnun2d" path="res://assets/optimized/atlas/CHR_01_Eira/600_0_600_1400.png" id="opt_CHR_01_Eira_600_0_600_1400"]
+[ext_resource type="Texture2D" uid="uid://c0q7juywggr01" path="res://assets/optimized/atlas/CHR_01_Eira/600_1400_600_1400.png" id="opt_CHR_01_Eira_600_1400_600_1400"]
+[ext_resource type="Texture2D" uid="uid://bb5m1qig5wa7s" path="res://assets/optimized/atlas/CHR_01_Eira/600_2800_600_1400.png" id="opt_CHR_01_Eira_600_2800_600_1400"]
+[ext_resource type="Texture2D" uid="uid://4fukolhc6d8d" path="res://assets/optimized/atlas/CHR_01_Eira/600_4200_600_1400.png" id="opt_CHR_01_Eira_600_4200_600_1400"]
+[ext_resource type="Texture2D" uid="uid://bhoys4jmg78gy" path="res://assets/optimized/atlas/CHR_01_Eira/1200_0_600_1400.png" id="opt_CHR_01_Eira_1200_0_600_1400"]
+[ext_resource type="Texture2D" uid="uid://dw7pf84wgsqfm" path="res://assets/optimized/atlas/CHR_01_Eira/1200_1400_600_1400.png" id="opt_CHR_01_Eira_1200_1400_600_1400"]
+[ext_resource type="Texture2D" uid="uid://bwsmb04f6r7wf" path="res://assets/optimized/atlas/CHR_01_Eira/1200_4200_600_1400.png" id="opt_CHR_01_Eira_1200_4200_600_1400"]
+[ext_resource type="Texture2D" uid="uid://n4c61pcalsb4" path="res://assets/optimized/atlas/Sprite_EIRA_Diagonal/0_0_1280_1280.png" id="opt_Sprite_EIRA_Diagonal_0_0_1280_1280"]
+[ext_resource type="Texture2D" uid="uid://6pa4yab3ve1p" path="res://assets/optimized/atlas/Sprite_EIRA_Diagonal/1280_0_1280_1280.png" id="opt_Sprite_EIRA_Diagonal_1280_0_1280_1280"]
+[ext_resource type="Texture2D" uid="uid://clnyn2nfj4af6" path="res://assets/optimized/atlas/Sprite_EIRA_Diagonal/2560_0_1280_1280.png" id="opt_Sprite_EIRA_Diagonal_2560_0_1280_1280"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_u6qsy"]
-atlas = ExtResource("1_ak1uf")
+atlas = ExtResource("opt_Sprite_EIRA_Diagonal_0_0_1280_1280")
 region = Rect2(0, 0, 1280, 1280)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ic1ow"]
-atlas = ExtResource("1_ak1uf")
-region = Rect2(1280, 0, 1280, 1280)
+atlas = ExtResource("opt_Sprite_EIRA_Diagonal_1280_0_1280_1280")
+region = Rect2(0, 0, 1280, 1280)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_pjjvb"]
-atlas = ExtResource("1_ak1uf")
-region = Rect2(2560, 0, 1280, 1280)
+atlas = ExtResource("opt_Sprite_EIRA_Diagonal_2560_0_1280_1280")
+region = Rect2(0, 0, 1280, 1280)
 
 [sub_resource type="AtlasTexture" id="Idle_down_0"]
 atlas = ExtResource("idle_tex_down")
@@ -148,44 +157,44 @@ atlas = ExtResource("idle_tex_up")
 region = Rect2(896, 0, 128, 128)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_06vmq"]
-atlas = ExtResource("1_0iwhm")
-region = Rect2(600, 0, 600, 1400)
+atlas = ExtResource("opt_CHR_01_Eira_600_0_600_1400")
+region = Rect2(0, 0, 600, 1400)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_sffqa"]
-atlas = ExtResource("1_0iwhm")
-region = Rect2(1200, 0, 600, 1400)
+atlas = ExtResource("opt_CHR_01_Eira_1200_0_600_1400")
+region = Rect2(0, 0, 600, 1400)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_htgc8"]
-atlas = ExtResource("1_0iwhm")
-region = Rect2(600, 0, 600, 1400)
+atlas = ExtResource("opt_CHR_01_Eira_600_0_600_1400")
+region = Rect2(0, 0, 600, 1400)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_tt1ic"]
-atlas = ExtResource("1_0iwhm")
-region = Rect2(600, 2800, 600, 1400)
+atlas = ExtResource("opt_CHR_01_Eira_600_2800_600_1400")
+region = Rect2(0, 0, 600, 1400)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_dwvgd"]
-atlas = ExtResource("1_0iwhm")
-region = Rect2(0, 2800, 600, 1400)
+atlas = ExtResource("opt_CHR_01_Eira_0_2800_600_1400")
+region = Rect2(0, 0, 600, 1400)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ifp71"]
-atlas = ExtResource("1_0iwhm")
-region = Rect2(600, 4200, 600, 1400)
+atlas = ExtResource("opt_CHR_01_Eira_600_4200_600_1400")
+region = Rect2(0, 0, 600, 1400)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_3xu8k"]
-atlas = ExtResource("1_0iwhm")
-region = Rect2(1200, 4200, 600, 1400)
+atlas = ExtResource("opt_CHR_01_Eira_1200_4200_600_1400")
+region = Rect2(0, 0, 600, 1400)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_g5xmp"]
-atlas = ExtResource("1_0iwhm")
-region = Rect2(600, 1400, 600, 1400)
+atlas = ExtResource("opt_CHR_01_Eira_600_1400_600_1400")
+region = Rect2(0, 0, 600, 1400)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_w8quo"]
-atlas = ExtResource("1_0iwhm")
-region = Rect2(1200, 1400, 600, 1400)
+atlas = ExtResource("opt_CHR_01_Eira_1200_1400_600_1400")
+region = Rect2(0, 0, 600, 1400)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_k2oqh"]
-atlas = ExtResource("1_0iwhm")
-region = Rect2(600, 1400, 600, 1400)
+atlas = ExtResource("opt_CHR_01_Eira_600_1400_600_1400")
+region = Rect2(0, 0, 600, 1400)
 
 [resource]
 animations = [{

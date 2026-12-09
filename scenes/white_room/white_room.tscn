@@ -1,14 +1,14 @@
 [gd_scene format=3 uid="uid://c2h052rdaktnm"]
 
-[ext_resource type="Texture2D" uid="uid://osn85wn3pat" path="res://assets/environment/Preview Floor Tileset 24 x 36.png" id="1_e61mm"]
+[ext_resource type="Texture2D" uid="uid://bdjhvg5yo6ksk" path="res://assets/optimized/Preview_Floor_Tileset_24_x_36.png" id="1_e61mm"]
 [ext_resource type="Script" uid="uid://bak8465gt81ps" path="res://scripts/systems/white_room_controller.gd" id="1_ercdp"]
 [ext_resource type="PackedScene" uid="uid://d12x6e6tsbduv" path="res://scenes/eira/eira.tscn" id="1_od50t"]
 [ext_resource type="Texture2D" uid="uid://dyeqt6k22gjj1" path="res://assets/blackhole.png" id="2_4rex6"]
 [ext_resource type="PackedScene" uid="uid://d1w75cslpj552" path="res://scenes/furniture/Door.tscn" id="2_88utd"]
 [ext_resource type="PackedScene" uid="uid://v623g2onj1fk" path="res://scenes/interactables/mirror.tscn" id="2_e61mm"]
-[ext_resource type="Texture2D" uid="uid://ne6n4okllu8d" path="res://assets/environment/derived/Pagar Kanan.png" id="2_kduqm"]
+[ext_resource type="Texture2D" uid="uid://b61qbp42bhjja" path="res://assets/optimized/Pagar_Kanan.png" id="2_kduqm"]
 [ext_resource type="PackedScene" uid="uid://ha1egntwolxc" path="res://scenes/furniture/bed.tscn" id="2_smdds"]
-[ext_resource type="Texture2D" uid="uid://ogdwi8wp6q04" path="res://assets/environment/derived/Pagar Kiri.png" id="3_tfgyh"]
+[ext_resource type="Texture2D" uid="uid://cmho3muneo6bk" path="res://assets/optimized/Pagar_Kiri.png" id="3_tfgyh"]
 [ext_resource type="PackedScene" uid="uid://dgkebhf7fpnve" path="res://scenes/interactables/flower_wreath.tscn" id="4_smdds"]
 [ext_resource type="Texture2D" uid="uid://dpdt4pkwmiiy" path="res://assets/environment/ENV-06 Metal Bars 96x96 (1).png" id="4_tfgyh"]
 [ext_resource type="PackedScene" uid="uid://ubdhwj6jmdkr" path="res://scenes/furniture/Sink.tscn" id="7_ercdp"]
@@ -40,7 +40,7 @@ script = ExtResource("1_ercdp")
 [node name="Floor" type="Sprite2D" parent="Ground" unique_id=998048861]
 texture_filter = 1
 position = Vector2(493.00003, 185.00002)
-scale = Vector2(0.2, 0.20000002)
+scale = Vector2(0.6, 0.6)
 skew = -0.061086535
 texture = ExtResource("1_e61mm")
 
@@ -70,12 +70,12 @@ texture = ExtResource("2_4rex6")
 
 [node name="Wall (Right)" type="Sprite2D" parent="Ground" unique_id=1658446565]
 position = Vector2(515, 222)
-scale = Vector2(0.06, 0.06)
+scale = Vector2(0.24, 0.24)
 texture = ExtResource("2_kduqm")
 
 [node name="Wall (left)" type="Sprite2D" parent="Ground" unique_id=45387861]
 position = Vector2(246, 229)
-scale = Vector2(0.06, 0.06)
+scale = Vector2(0.24, 0.24)
 texture = ExtResource("3_tfgyh")
 
 [node name="Sprite2D7" type="Sprite2D" parent="Ground" unique_id=1164295947]
@@ -213,6 +213,7 @@ y_sort_enabled = true
 texture_filter = 1
 
 [node name="DoorScene" parent="WorldObjects/Interactables" unique_id=522847211 instance=ExtResource("8_ccupw")]
+visible = false
 position = Vector2(433, 313)
 scale = Vector2(1, 1)
 

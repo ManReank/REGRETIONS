@@ -1,10 +1,21 @@
 [gd_resource type="SpriteFrames" format=3 uid="uid://dwnun8qg6nrqr"]
 
-[ext_resource type="Texture2D" uid="uid://bkmrqql17suv8" path="res://assets/characters/CHR-01_Anak.png" id="1_tex"]
 [ext_resource type="Texture2D" uid="uid://c4hrekr4scuoa" path="res://assets/characters/idle_frames/anak_idle_down.png" id="idle_tex_down"]
 [ext_resource type="Texture2D" uid="uid://clmtxjv1nfmc7" path="res://assets/characters/idle_frames/anak_idle_left.png" id="idle_tex_left"]
 [ext_resource type="Texture2D" uid="uid://b0m5kq3p1xw6h" path="res://assets/characters/idle_frames/anak_idle_right.png" id="idle_tex_right"]
 [ext_resource type="Texture2D" uid="uid://3or6y22uodqv" path="res://assets/characters/idle_frames/anak_idle_up.png" id="idle_tex_up"]
+[ext_resource type="Texture2D" uid="uid://0jfw135c4meo" path="res://assets/optimized/atlas/CHR_01_Anak/160_400_252_598.png" id="opt_CHR_01_Anak_160_400_252_598"]
+[ext_resource type="Texture2D" uid="uid://bawcfa52ksl67" path="res://assets/optimized/atlas/CHR_01_Anak/183_2330_288_598.png" id="opt_CHR_01_Anak_183_2330_288_598"]
+[ext_resource type="Texture2D" uid="uid://dnc7g62mm4wim" path="res://assets/optimized/atlas/CHR_01_Anak/194_3308_302_598.png" id="opt_CHR_01_Anak_194_3308_302_598"]
+[ext_resource type="Texture2D" uid="uid://cf3imm2fk8sp6" path="res://assets/optimized/atlas/CHR_01_Anak/196_1365_262_598.png" id="opt_CHR_01_Anak_196_1365_262_598"]
+[ext_resource type="Texture2D" uid="uid://bvkg8kd2up6uf" path="res://assets/optimized/atlas/CHR_01_Anak/576_2330_292_598.png" id="opt_CHR_01_Anak_576_2330_292_598"]
+[ext_resource type="Texture2D" uid="uid://c3m1nxiihcnwu" path="res://assets/optimized/atlas/CHR_01_Anak/585_400_252_598.png" id="opt_CHR_01_Anak_585_400_252_598"]
+[ext_resource type="Texture2D" uid="uid://cthmw2ou3xs2i" path="res://assets/optimized/atlas/CHR_01_Anak/597_3308_290_598.png" id="opt_CHR_01_Anak_597_3308_290_598"]
+[ext_resource type="Texture2D" uid="uid://b5wcji0oyjd3w" path="res://assets/optimized/atlas/CHR_01_Anak/601_1365_270_598.png" id="opt_CHR_01_Anak_601_1365_270_598"]
+[ext_resource type="Texture2D" uid="uid://c7i4w1arnjvom" path="res://assets/optimized/atlas/CHR_01_Anak/952_2330_302_598.png" id="opt_CHR_01_Anak_952_2330_302_598"]
+[ext_resource type="Texture2D" uid="uid://cv67etsdgp727" path="res://assets/optimized/atlas/CHR_01_Anak/978_3308_288_598.png" id="opt_CHR_01_Anak_978_3308_288_598"]
+[ext_resource type="Texture2D" uid="uid://b4gf731afq74e" path="res://assets/optimized/atlas/CHR_01_Anak/1002_1365_272_598.png" id="opt_CHR_01_Anak_1002_1365_272_598"]
+[ext_resource type="Texture2D" uid="uid://dy46fqinxc8se" path="res://assets/optimized/atlas/CHR_01_Anak/1010_400_258_598.png" id="opt_CHR_01_Anak_1010_400_258_598"]
 
 [sub_resource type="AtlasTexture" id="Idle_down_0"]
 atlas = ExtResource("idle_tex_down")
@@ -143,52 +154,52 @@ atlas = ExtResource("idle_tex_up")
 region = Rect2(1792, 0, 256, 256)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_r0c1"]
-atlas = ExtResource("1_tex")
-region = Rect2(585, 400, 252, 598)
+atlas = ExtResource("opt_CHR_01_Anak_585_400_252_598")
+region = Rect2(0, 0, 252, 598)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_r0c0"]
-atlas = ExtResource("1_tex")
-region = Rect2(160, 400, 252, 598)
+atlas = ExtResource("opt_CHR_01_Anak_160_400_252_598")
+region = Rect2(0, 0, 252, 598)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_r0c2"]
-atlas = ExtResource("1_tex")
-region = Rect2(1010, 400, 258, 598)
+atlas = ExtResource("opt_CHR_01_Anak_1010_400_258_598")
+region = Rect2(0, 0, 258, 598)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_r3c0"]
-atlas = ExtResource("1_tex")
-region = Rect2(194, 3308, 302, 598)
+atlas = ExtResource("opt_CHR_01_Anak_194_3308_302_598")
+region = Rect2(0, 0, 302, 598)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_r3c2"]
-atlas = ExtResource("1_tex")
-region = Rect2(978, 3308, 288, 598)
+atlas = ExtResource("opt_CHR_01_Anak_978_3308_288_598")
+region = Rect2(0, 0, 288, 598)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_r3c1"]
-atlas = ExtResource("1_tex")
-region = Rect2(597, 3308, 290, 598)
+atlas = ExtResource("opt_CHR_01_Anak_597_3308_290_598")
+region = Rect2(0, 0, 290, 598)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_r2c1"]
-atlas = ExtResource("1_tex")
-region = Rect2(576, 2330, 292, 598)
+atlas = ExtResource("opt_CHR_01_Anak_576_2330_292_598")
+region = Rect2(0, 0, 292, 598)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_r2c0"]
-atlas = ExtResource("1_tex")
-region = Rect2(183, 2330, 288, 598)
+atlas = ExtResource("opt_CHR_01_Anak_183_2330_288_598")
+region = Rect2(0, 0, 288, 598)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_r2c2"]
-atlas = ExtResource("1_tex")
-region = Rect2(952, 2330, 302, 598)
+atlas = ExtResource("opt_CHR_01_Anak_952_2330_302_598")
+region = Rect2(0, 0, 302, 598)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_r1c1"]
-atlas = ExtResource("1_tex")
-region = Rect2(601, 1365, 270, 598)
+atlas = ExtResource("opt_CHR_01_Anak_601_1365_270_598")
+region = Rect2(0, 0, 270, 598)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_r1c0"]
-atlas = ExtResource("1_tex")
-region = Rect2(196, 1365, 262, 598)
+atlas = ExtResource("opt_CHR_01_Anak_196_1365_262_598")
+region = Rect2(0, 0, 262, 598)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_r1c2"]
-atlas = ExtResource("1_tex")
-region = Rect2(1002, 1365, 272, 598)
+atlas = ExtResource("opt_CHR_01_Anak_1002_1365_272_598")
+region = Rect2(0, 0, 272, 598)
 
 [resource]
 animations = [{

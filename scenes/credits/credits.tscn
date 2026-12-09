@@ -91,15 +91,15 @@ theme_override_fonts/italics_font = ExtResource("3_17l06")
 theme_override_fonts/mono_font = ExtResource("3_17l06")
 bbcode_enabled = true
 text = "[font_size=30][color=#bdbdbd]Story by[/color][/font_size]
-[font_size=40][b]Aflah Nur Hidayat[/b][/font_size]
+[font_size=40][b]Aflah Nuur Hidayatulloh[/b][/font_size]
 
 [font_size=30][color=#bdbdbd]2D Artist[/color][/font_size]
-[font_size=40][b]Fitri Nur Janati[/b][/font_size]
+[font_size=40][b]Fitri Nurjanati[/b][/font_size]
 
 [font_size=30][color=#bdbdbd]Game Developer[/color][/font_size]
 [font_size=40][b]Yovaris Ranu Ardian[/b][/font_size]
 [font_size=40][b]Faiz Fajar Tri Handoko[/b][/font_size]
-[font_size=40][b]Aflah Nur Hidayat[/b][/font_size]
+[font_size=40][b]Aflah Nuur Hidayatulloh[/b][/font_size]
 
 [font_size=30][color=#bdbdbd]Sound Designer[/color][/font_size]
 [font_size=40][b]M.Rausyan Fikri[/b][/font_size]

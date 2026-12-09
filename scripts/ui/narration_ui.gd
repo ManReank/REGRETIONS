@@ -17,6 +17,7 @@ var auto_complete: bool = false
 
 
 func _ready() -> void:
+	add_to_group("narration_ui")
 	hide()
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 

@@ -1,10 +1,18 @@
 [gd_resource type="SpriteFrames" format=3 uid="uid://yo3ekjmkqaig"]
 
-[ext_resource type="Texture2D" uid="uid://cwta14o0mah27" path="res://assets/characters/CHR-01_Suami Eira.png" id="1_tex"]
 [ext_resource type="Texture2D" uid="uid://cy2g3bn5a6yja" path="res://assets/characters/idle_frames/suami_idle_down.png" id="idle_tex_down"]
 [ext_resource type="Texture2D" uid="uid://c53xt2bfhd4ck" path="res://assets/characters/idle_frames/suami_idle_left.png" id="idle_tex_left"]
 [ext_resource type="Texture2D" uid="uid://bln5v4kvrsy8v" path="res://assets/characters/idle_frames/suami_idle_right.png" id="idle_tex_right"]
 [ext_resource type="Texture2D" uid="uid://c6mshxodleix0" path="res://assets/characters/idle_frames/suami_idle_up.png" id="idle_tex_up"]
+[ext_resource type="Texture2D" uid="uid://d1o6bc0ptru70" path="res://assets/optimized/atlas/CHR_01_Suami_Eira/92_171_318_838.png" id="opt_CHR_01_Suami_Eira_92_171_318_838"]
+[ext_resource type="Texture2D" uid="uid://csqv7x6e6sry0" path="res://assets/optimized/atlas/CHR_01_Suami_Eira/114_2103_348_838.png" id="opt_CHR_01_Suami_Eira_114_2103_348_838"]
+[ext_resource type="Texture2D" uid="uid://dx8i1xedts1v3" path="res://assets/optimized/atlas/CHR_01_Suami_Eira/118_1172_308_838.png" id="opt_CHR_01_Suami_Eira_118_1172_308_838"]
+[ext_resource type="Texture2D" uid="uid://bib28bo1rvsme" path="res://assets/optimized/atlas/CHR_01_Suami_Eira/508_2103_422_838.png" id="opt_CHR_01_Suami_Eira_508_2103_422_838"]
+[ext_resource type="Texture2D" uid="uid://cpbspqtn2wapl" path="res://assets/optimized/atlas/CHR_01_Suami_Eira/509_171_316_838.png" id="opt_CHR_01_Suami_Eira_509_171_316_838"]
+[ext_resource type="Texture2D" uid="uid://b4l68ifiya5y5" path="res://assets/optimized/atlas/CHR_01_Suami_Eira/525_1172_310_838.png" id="opt_CHR_01_Suami_Eira_525_1172_310_838"]
+[ext_resource type="Texture2D" uid="uid://r58lunuhc57p" path="res://assets/optimized/atlas/CHR_01_Suami_Eira/906_171_316_838.png" id="opt_CHR_01_Suami_Eira_906_171_316_838"]
+[ext_resource type="Texture2D" uid="uid://dqd075uwemvg0" path="res://assets/optimized/atlas/CHR_01_Suami_Eira/924_1172_312_838.png" id="opt_CHR_01_Suami_Eira_924_1172_312_838"]
+[ext_resource type="Texture2D" uid="uid://cs2a2u8llcqi6" path="res://assets/optimized/atlas/CHR_01_Suami_Eira/991_2103_188_838.png" id="opt_CHR_01_Suami_Eira_991_2103_188_838"]
 
 [sub_resource type="AtlasTexture" id="Idle_down_0"]
 atlas = ExtResource("idle_tex_down")
@@ -143,40 +151,40 @@ atlas = ExtResource("idle_tex_up")
 region = Rect2(826, 0, 118, 118)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_r0c1"]
-atlas = ExtResource("1_tex")
-region = Rect2(509, 171, 316, 838)
+atlas = ExtResource("opt_CHR_01_Suami_Eira_509_171_316_838")
+region = Rect2(0, 0, 316, 838)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_r0c0"]
-atlas = ExtResource("1_tex")
-region = Rect2(92, 171, 318, 838)
+atlas = ExtResource("opt_CHR_01_Suami_Eira_92_171_318_838")
+region = Rect2(0, 0, 318, 838)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_r0c2"]
-atlas = ExtResource("1_tex")
-region = Rect2(906, 171, 316, 838)
+atlas = ExtResource("opt_CHR_01_Suami_Eira_906_171_316_838")
+region = Rect2(0, 0, 316, 838)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_r2c0"]
-atlas = ExtResource("1_tex")
-region = Rect2(114, 2103, 348, 838)
+atlas = ExtResource("opt_CHR_01_Suami_Eira_114_2103_348_838")
+region = Rect2(0, 0, 348, 838)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_r2c2"]
-atlas = ExtResource("1_tex")
-region = Rect2(991, 2103, 188, 838)
+atlas = ExtResource("opt_CHR_01_Suami_Eira_991_2103_188_838")
+region = Rect2(0, 0, 188, 838)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_r2c1"]
-atlas = ExtResource("1_tex")
-region = Rect2(508, 2103, 422, 838)
+atlas = ExtResource("opt_CHR_01_Suami_Eira_508_2103_422_838")
+region = Rect2(0, 0, 422, 838)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_r1c1"]
-atlas = ExtResource("1_tex")
-region = Rect2(525, 1172, 310, 838)
+atlas = ExtResource("opt_CHR_01_Suami_Eira_525_1172_310_838")
+region = Rect2(0, 0, 310, 838)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_r1c0"]
-atlas = ExtResource("1_tex")
-region = Rect2(118, 1172, 308, 838)
+atlas = ExtResource("opt_CHR_01_Suami_Eira_118_1172_308_838")
+region = Rect2(0, 0, 308, 838)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_r1c2"]
-atlas = ExtResource("1_tex")
-region = Rect2(924, 1172, 312, 838)
+atlas = ExtResource("opt_CHR_01_Suami_Eira_924_1172_312_838")
+region = Rect2(0, 0, 312, 838)
 
 [resource]
 animations = [{

@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://7tvwyh550p0h"]
 
 [ext_resource type="Texture2D" uid="uid://dyeqt6k22gjj1" path="res://assets/blackhole.png" id="1_gvy75"]
-[ext_resource type="Texture2D" uid="uid://b10cnxjtak7ny" path="res://assets/environment/derived/LORONG GABUNGAN)-pixel-snapper-export.png" id="2_ujiag"]
+[ext_resource type="Texture2D" path="res://assets/optimized/LORONG_GABUNGAN_pixel_snapper_export.png" id="2_ujiag"]
 [ext_resource type="PackedScene" uid="uid://d12x6e6tsbduv" path="res://scenes/eira/eira.tscn" id="3_rr4o2"]
 [ext_resource type="PackedScene" path="res://scenes/lighting/ceiling_light.tscn" id="4_k1ktw"]
 [ext_resource type="Script" uid="uid://dp70hlj4kb1h3" path="res://scenes/endings/hall_bad.gd" id="5_bad"]
@@ -26,31 +26,31 @@ texture = ExtResource("1_gvy75")
 
 [node name="Sprite2D5" type="Sprite2D" parent="Lorong" unique_id=345752600]
 position = Vector2(1681, -143)
-scale = Vector2(0.15, 0.15)
+scale = Vector2(0.3, 0.3)
 texture = ExtResource("2_ujiag")
 flip_h = true
 
 [node name="Sprite2D4" type="Sprite2D" parent="Lorong" unique_id=549327299]
 position = Vector2(1328, 34)
-scale = Vector2(0.15, 0.15)
+scale = Vector2(0.3, 0.3)
 texture = ExtResource("2_ujiag")
 flip_h = true
 
 [node name="Sprite2D3" type="Sprite2D" parent="Lorong" unique_id=1417189618]
 position = Vector2(973.00006, 210)
-scale = Vector2(0.15, 0.15)
+scale = Vector2(0.3, 0.3)
 texture = ExtResource("2_ujiag")
 flip_h = true
 
 [node name="Sprite2D2" type="Sprite2D" parent="Lorong" unique_id=1901395381]
 position = Vector2(620, 386)
-scale = Vector2(0.15, 0.15)
+scale = Vector2(0.3, 0.3)
 texture = ExtResource("2_ujiag")
 flip_h = true
 
 [node name="Sprite2D" type="Sprite2D" parent="Lorong" unique_id=708674955]
 position = Vector2(266.0001, 562.99994)
-scale = Vector2(0.15, 0.15)
+scale = Vector2(0.3, 0.3)
 texture = ExtResource("2_ujiag")
 flip_h = true
 
