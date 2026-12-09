@@ -30,4 +30,3 @@ func _test_audio() -> void:
 	print("[TEST] Position: ", player.get_playback_position())
 
 	quit()
-

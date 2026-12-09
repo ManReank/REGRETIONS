@@ -8,11 +8,11 @@ const TYPE_SFX_PATH: String = "res://assets/audio/sfx/type.mp3"
 const TYPE_SFX_VOLUME_DB: float = -8.0
 
 const DAY_AMBIENCE_VOLUMES: Dictionary = {
-	1: 0.0,
-	2: 0.0,
-	3: 0.0,
-	4: 0.0,
-	5: 0.0,
+	1: -18,
+	2: -18,
+	3: -18,
+	4: -13,
+	5: -8,
 	6: 1.0,
 	7: 0.0
 }

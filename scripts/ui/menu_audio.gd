@@ -6,8 +6,8 @@ const CLICK_SFX_PATH: String = "res://assets/audio/sfx/click.mp3"
 
 const MIN_VOLUME_DB: float = -40.0
 
-@export var music_volume_db: float = 0.0
-@export var click_volume_db: float = 0.0
+@export var music_volume_db: float = -15
+@export var click_volume_db: float = -10
 
 var _music: AudioStreamPlayer
 var _click: AudioStreamPlayer

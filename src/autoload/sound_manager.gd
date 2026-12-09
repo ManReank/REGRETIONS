@@ -8,11 +8,11 @@ const GOOD_ENDING_MUSIC_PATH: String = "res://assets/audio/bgm/goodend.mp3"
 const MIN_VOLUME_DB: float = -40.0
 
 @export_group("Hall BGM")
-@export var hall_music_volume_db: float = -20.0
+@export var hall_music_volume_db: float = -25.0
 
 @export_group("Ending BGM")
-@export var true_ending_volume_db: float = 0.0
-@export var good_ending_volume_db: float = -4.0
+@export var true_ending_volume_db: float = -15
+@export var good_ending_volume_db: float = -5
 
 var _hall_music: AudioStreamPlayer
 var _ending_music: AudioStreamPlayer
@@ -87,7 +87,7 @@ func stop_hall_music() -> void:
 
 func play_ending_music(
 	music_path: String,
-	volume_db: float = -4.0
+	volume_db: float = -10.0
 ) -> void:
 	if _ending_music == null:
 		push_error("[SoundManager] Ending player tidak tersedia.")

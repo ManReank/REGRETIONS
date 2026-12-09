@@ -18,6 +18,7 @@
 [ext_resource type="Texture2D" uid="uid://bvk3kochgdfd2" path="res://assets/environment/ENV-07Wall Crack_128x128.png" id="9_ccupw"]
 [ext_resource type="PackedScene" path="res://scenes/lighting/ceiling_light.tscn" id="9_ceiling_light"]
 [ext_resource type="Script" uid="uid://cwnjg7mp21ehm" path="res://scripts/systems/day_lighting.gd" id="9_day_lighting"]
+[ext_resource type="PackedScene" uid="uid://3y2lwlwat1gr" path="res://scenes/lighting/room_vignette.tscn" id="10_vignette"]
 [ext_resource type="PackedScene" uid="uid://cljn56j22moko" path="res://scenes/furniture/door_open.tscn" id="12_3m65h"]
 [ext_resource type="PackedScene" uid="uid://cdlue7cadcteu" path="res://scenes/interactables/baby_clothes.tscn" id="12_8xwrs"]
 [ext_resource type="PackedScene" uid="uid://cf6u5erghwud2" path="res://scenes/interactables/knife.tscn" id="14_gcmxu"]
@@ -156,6 +157,27 @@ scale = Vector2(0.9579376, 0.7249151)
 skew = -0.55676
 texture = ExtResource("8_1c0ru")
 
+[node name="RoomDepth" type="Node2D" parent="Ground" unique_id=116417490]
+
+[node name="AO_WallLeft" type="Polygon2D" parent="Ground/RoomDepth" unique_id=301765111]
+position = Vector2(-6, -175)
+polygon = PackedVector2Array(130, 399, 379, 250, 379, 282, 129, 432)
+vertex_colors = PackedColorArray(0, 0, 0, 0.6, 0, 0, 0, 0.6, 0, 0, 0, 0, 0, 0, 0, 0)
+
+[node name="AO_WallRight" type="Polygon2D" parent="Ground/RoomDepth" unique_id=1848407384]
+position = Vector2(7, -175)
+polygon = PackedVector2Array(366, 249, 617, 401, 615, 433, 366, 280)
+vertex_colors = PackedColorArray(0, 0, 0, 0.6, 0, 0, 0, 0.6, 0, 0, 0, 0, 0, 0, 0, 0)
+
+[node name="AO_FrontRight" type="Polygon2D" parent="Ground/RoomDepth" unique_id=655609890]
+position = Vector2(-112, -71)
+polygon = PackedVector2Array(732, 464, 503, 620, 501, 588, 713, 449)
+vertex_colors = PackedColorArray(0, 0, 0, 0.25, 0, 0, 0, 0.25, 0, 0, 0, 0, 0, 0, 0, 0)
+
+[node name="AO_FrontLeft" type="Polygon2D" parent="Ground/RoomDepth" unique_id=1570185196]
+polygon = PackedVector2Array(392, 549, 132, 396, 151, 382, 390, 529)
+vertex_colors = PackedColorArray(0, 0, 0, 0.25, 0, 0, 0, 0.25, 0, 0, 0, 0, 0, 0, 0, 0)
+
 [node name="WorldObjects" type="Node2D" parent="." unique_id=425917522]
 y_sort_enabled = true
 texture_filter = 1
@@ -192,6 +214,7 @@ texture_filter = 1
 
 [node name="DoorScene" parent="WorldObjects/Interactables" unique_id=522847211 instance=ExtResource("8_ccupw")]
 visible = false
+z_index = 1
 y_sort_enabled = true
 position = Vector2(433, 313)
 scale = Vector2(1, 1)
@@ -229,8 +252,7 @@ position = Vector2(499, 396)
 scale = Vector2(0.6, 0.6)
 
 [node name="NPCs" type="Node2D" parent="Characters" unique_id=1470480740]
-modulate = Color(1, 1, 1, 0.5372549)
-z_index = 1
+modulate = Color(1, 1, 1, 0.69411767)
 texture_filter = 1
 position = Vector2(165, 210)
 
@@ -256,11 +278,15 @@ script = ExtResource("9_day_lighting")
 
 [node name="CeilingLight" parent="Lighting" unique_id=783912041 instance=ExtResource("9_ceiling_light")]
 position = Vector2(374, 356)
+shadow_enabled = true
 texture_scale = 2.81
 
 [node name="CeilingLight2" parent="Lighting" unique_id=193225456 instance=ExtResource("9_ceiling_light")]
 position = Vector2(374, 356)
+shadow_enabled = true
 texture_scale = 2.81
+
+[node name="RoomVignette" parent="." unique_id=2057136411 instance=ExtResource("10_vignette")]
 
 [node name="Foreground" type="Node2D" parent="." unique_id=1076815780]
 z_index = 2
