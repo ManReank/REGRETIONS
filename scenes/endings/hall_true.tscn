@@ -108,4 +108,3 @@ texture_scale = 7.0
 visible = false
 stream = ExtResource("7_tui7q")
 volume_db = -4.191
-autoplay = false

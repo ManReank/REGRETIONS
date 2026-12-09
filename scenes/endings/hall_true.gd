@@ -3,7 +3,9 @@ extends Node2D
 
 const TRUE_ENDING_AUDIO := "res://assets/audio/sfx/true_ending.wav"
 const TRUE_ENDING_SCENE := "res://scenes/endings/trueendpng.tscn"
+
 const FADE_DURATION: float = 1.0
+const AUDIO_FADE_DURATION: float = 1.0
 
 var ending_started := false
 var fade_rect: ColorRect
@@ -58,10 +60,7 @@ func _fade_in() -> void:
 
 
 func _on_interaction_triggered(object_id: String) -> void:
-	if ending_started:
-		return
-
-	if object_id != "kursi":
+	if ending_started or object_id != "kursi":
 		return
 
 	if not ResourceLoader.exists(TRUE_ENDING_AUDIO):
@@ -77,17 +76,29 @@ func _on_interaction_triggered(object_id: String) -> void:
 	print("[TrueEnding] Chair interaction started.")
 
 	var tween := create_tween()
-	tween.tween_property(fade_rect, "color:a", 1.0, 2.0)
+	tween.tween_property(
+		fade_rect,
+		"color:a",
+		1.0,
+		2.0
+	)
+
 	await tween.finished
+
+	await SoundManager.fade_out_hall_music(
+		AUDIO_FADE_DURATION
+	)
+
+	print("[TrueEnding] Hall music faded out.")
 
 	audio_player.stream = load(TRUE_ENDING_AUDIO)
 	audio_player.play()
 
-	print("[TrueEnding] Audio playback started.")
+	print("[TrueEnding] Ending SFX started.")
 
 	await audio_player.finished
 
-	print("[TrueEnding] Audio finished. Loading final scene.")
+	print("[TrueEnding] Ending SFX finished. Loading final scene.")
 
 	var error := get_tree().change_scene_to_file(
 		TRUE_ENDING_SCENE
