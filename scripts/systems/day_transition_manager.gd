@@ -22,11 +22,11 @@ const NARRATION_UI_SCENE: PackedScene = preload(
 )
 
 const DAY_NARRATIVES: Dictionary = {
-	2: ["Ketika luka tak pernah terbuka."],
-	3: [" SHILIT"],
-	4: ["WITO"],
-	5: ["Begitu mudah untuk menyakiti, maka begitu mudah untuk mengkhianati"],
-	6: ["event"],
+	2: ["Yang telah tiada takan bisa kembali."],
+	3: ["Begitu mudah untuk menyakiti, maka begitu mudah untuk mengkhianati"],
+	4: ["Jika luka tak pernah terbuka."],
+	5: ["WHYTO"],
+	6: ["Pada akhirnya, yang tersisa hanyalah dirimu sendiri."],
 	7: ["NGUWIL"]
 }
 

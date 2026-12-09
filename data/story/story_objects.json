@@ -2,97 +2,79 @@
   "flower_wreath": {
 	"day": 1,
 	"first_interaction": [
-	  "Sebuah karangan bunga tergeletak di hadapan Eira.",
-	  "Sebagian kelopaknya telah mengering, tetapi beberapa masih menyimpan warna.",
-	  "Eira: Aku pernah menerima bunga seperti ini.",
-      "Eira: Waktu itu... semuanya terasa begitu indah."
+	  "Bunga ini masih indah meski sudah mengering.",
+	  "Rasanya aku pernah menerima bunga seperti ini sebelumnya.",
+      "Waktu itu... semuanya terasa begitu indah."
 	],
 	"choices": {
 	  "denial": "Itu hanya kenangan lama. Tidak ada yang perlu kuingat.",
 	  "self_blame": "Seandainya aku bisa mempertahankan semuanya seperti dulu.",
-	  "acceptance": "Masa itu memang pernah indah. Tapi bukan berarti semuanya tetap sama."
+	  "acceptance": "Masa itu memang pernah indah. Tapi kini tak sama."
 	},
 	"responses": {
 	  "denial": [
-		"Eira: Aku tidak perlu mengingatnya lagi.",
-        "Eira: Biarkan semuanya tetap seperti yang kuingat."
+		"Aku tidak perlu mengingatnya lagi, Biarlah tetap menjadi kenangan."
 	  ],
 	  "self_blame": [
-		"Eira: Mungkin aku yang gagal mempertahankan semuanya.",
-        "Eira: Seharusnya aku bisa melakukan sesuatu."
+		"Aku memang yang gagal mempertahankan segalanya, mestinya aku bisa melakukan sesuatu."
 	  ],
 	  "acceptance": [
-		"Eira: Aku tidak harus menyangkal bahwa pernah ada kebahagiaan.",
-        "Eira: Tapi kenangan itu bukan keseluruhan cerita."
+		"Pernah ada kebahagiaan, tapi kenangan itu bukan keseluruhan cerita."
 	  ]
 	}
   },
   "baby_clothes": {
 	"day": 2,
 	"first_interaction": [
-	  "Sepotong baju bayi terlipat di atas tempat tidur.",
-	  "Ukurannya begitu kecil.",
-	  "Eira: Ini... untuk siapa?",
-	  "Eira: Aku ingat pernah menyiapkan sesuatu seperti ini.",
-      "Eira: Tapi sekarang semuanya terasa begitu jauh."
+	  "Untuk siapa baju ini ?, Ukuranya sangat kecil",
+	  "Aku pernah menyiapkan sesuatu seperti ini.",
+      "Tapi sekarang semuanya terasa begitu jauh."
 	],
 	"choices": {
 	  "denial": "Aku tidak tahu benda ini milik siapa. Aku tidak ingin mengingatnya.",
 	  "self_blame": "Aku seharusnya bisa menjaga anakku.",
-	  "acceptance": "Aku pernah mengandung seorang anak. Aku kehilangan dia."
+	  "acceptance": "Aku pernah kehilangan anak yang ku kandung."
 	},
 	"responses": {
 	  "denial": [
-		"Eira: Bukan. Ini tidak ada hubungannya denganku.",
-        "Eira: Aku tidak ingin memikirkannya."
+		"Bukan! Ini tidak ada hubungannya denganku aku tidak perlu memikirkannya."
 	  ],
 	  "self_blame": [
-		"Eira: Aku bahkan tidak bisa melindunginya.",
-        "Eira: Bagaimana mungkin aku bisa memaafkan diriku sendiri?"
+		"Aku bahkan tidak bisa melindunginya, bagaimana aku bisa memaafkan diriku sendiri?"
 	  ],
 	  "acceptance": [
-		"Eira: Aku merindukan sesuatu yang bahkan tidak sempat kukenal.",
-        "Eira: Kehilangan ini nyata. Aku tidak perlu berpura-pura sebaliknya."
+		"Aku merindukan sesuatu yang bahkan tidak sempat kukenal, kehilangan ini sungguh nyata."
 	  ]
 	}
   },
   "knife": {
 	"day": 3,
 	"first_interaction": [
-	  "Sebuah pisau tergeletak di lantai.",
-	  "Eira berhenti melangkah.",
-	  "Eira: Tidak... benda ini.",
-	  "Eira: Aku ingat malam itu.",
-      "Eira: Semuanya terjadi begitu cepat."
+	  "Tidak... benda ini.",
+	  "Aku ingat malam itu, semuanya terjadi begitu cepat."
 	],
 	"choices": {
 	  "denial": "Aku tidak ingin mengingat apa yang terjadi malam itu.",
 	  "self_blame": "Aku yang memegang pisau itu. Semua ini salahku.",
-	  "acceptance": "Aku memang menikamnya. Tapi aku harus mengingat apa yang terjadi sebelum itu."
+	  "acceptance": "Aku memang menikamnya, Tapi banyak yang terjadi sebelumnya."
 	},
 	"responses": {
 	  "denial": [
-		"Eira: Aku tidak melihat apa-apa.",
-        "Eira: Kalau aku berhenti mengingatnya, mungkin semuanya akan hilang."
+		"Kalau aku berhenti mengingatnya, mungkin semuanya akan hilang."
 	  ],
 	  "self_blame": [
-		"Eira: Tanganku yang melakukannya.",
-        "Eira: Aku tidak pantas mendapatkan ketenangan setelah itu."
+		"Tanganku yang melakukannya, aku tidak pantas mendapatkan ketenangan setelah itu."
 	  ],
 	  "acceptance": [
-		"Eira: Aku tidak bisa menyangkal apa yang kulakukan.",
-        "Eira: Tapi aku juga tidak boleh melupakan alasan aku berusaha menghentikannya."
+		"Aku tidak bisa menyangkal perbuatanku, tapi aku punya alasan kuat untk melakukanya"
 	  ]
 	}
   },
   "blood_stain": {
 	"day": 4,
 	"first_interaction": [
-	  "Noda gelap terlihat pada lantai.",
-	  "Eira menatapnya cukup lama.",
-	  "Eira: Dulu aku selalu berusaha membersihkan semuanya.",
-	  "Eira: Aku pikir kalau tidak ada bekasnya, berarti tidak pernah terjadi.",
-      "Eira: Tapi aku masih ingat suara itu. Dan rasa takut itu."
+	  "Mengapa ada di sini ? , harusnya aku sudah membersihkan semuanya.",
+	  "Tapi aku masih ingat suara itu. Juga rasa takut itu."
 	],
 	"choices": {
 	  "denial": "Mungkin aku hanya salah mengingat. Tidak mungkin semuanya seburuk itu.",
@@ -101,27 +83,21 @@
 	},
 	"responses": {
 	  "denial": [
-		"Eira: Tidak. Mungkin ingatanku saja yang membesar-besarkannya.",
-        "Eira: Dia tidak selalu seperti itu."
+		"Tidak. Mungkin ingatanku saja yang membesar-besarkannya, dia tidak selalu seperti itu."
 	  ],
 	  "self_blame": [
-		"Eira: Seandainya aku bisa melakukan sesuatu yang berbeda.",
-        "Eira: Mungkin semuanya tidak akan berakhir seperti ini."
+		"Seandainya aku bisa melakukan sesuatu yang berbeda, mungkin tak berakhir seperti ini."
 	  ],
 	  "acceptance": [
-		"Eira: Aku tidak mengada-ada.",
-        "Eira: Aku pernah disakiti. Rasa takut itu bukan kesalahanku."
+		"Aku pernah disakiti. Rasa takut itu bukan kesalahanku."
 	  ]
 	}
   },
   "wedding_ring": {
 	"day": 5,
 	"first_interaction": [
-	  "Sebuah cincin pernikahan tergeletak di lantai.",
-	  "Eira mengambilnya, lalu menggenggamnya erat.",
-	  "Eira: Aku pernah berjanji untuk tetap bersamanya.",
-	  "Eira: Aku masih ingat hari ketika cincin ini dipasangkan.",
-      "Eira: Kapan semuanya berubah menjadi seperti ini?"
+	  "Aku pernah berjanji untuk tetap bersamanya, Aku masih ingat hari ketika cincin ini kuterima.",
+      "Sejak kapan semuanya berubah menjadi seperti ini?"
 	],
 	"choices": {
 	  "denial": "Aku ingin percaya bahwa janji itu masih berarti segalanya.",
@@ -130,45 +106,37 @@
 	},
 	"responses": {
 	  "denial": [
-		"Eira: Dia pernah mencintaiku.",
-        "Eira: Aku ingin mengingatnya seperti itu saja."
+		"Dia memang mencintaiku, dan akan tetap begitu."
 	  ],
 	  "self_blame": [
-		"Eira: Aku tidak bisa menyelamatkan pernikahan ini.",
-        "Eira: Pada akhirnya, akulah yang menghancurkan semuanya."
+		"Aku tidak bisa menyelamatkan pernikahan ini, akulah yang menghancurkan semuanya."
 	  ],
 	  "acceptance": [
-		"Eira: Aku pernah mencintainya.",
-        "Eira: Tapi cinta tidak membuat kekerasan menjadi sesuatu yang pantas kuterima."
+		"Aku pernah mencintainya.",
+        "Tapi itu tidak membuatku pantas menerima kekerasan yang ia perbuat."
 	  ]
 	}
   },
   "red_scribble": {
 	"day": 6,
 	"first_interaction": [
-	  "Coretan merah memenuhi sebagian dinding.",
-	  "Garis-garisnya saling bertumpuk, seperti dibuat dengan tangan yang gemetar.",
-	  "Eira: Berhenti...",
-	  "Eira: Aku sudah mencoba melupakan semuanya.",
-      "Eira: Tapi kalian terus muncul."
+	  "Berhenti... Aku sudah mencoba melupakan semuanya.",
+      "Tapi menggapa kalian terus muncul !?"
 	],
 	"choices": {
 	  "denial": "Ini semua hanya ada di kepalaku. Aku tidak perlu mempercayainya.",
 	  "self_blame": "Mereka benar. Semua ini terjadi karena aku.",
-	  "acceptance": "Aku tidak bisa mengubah masa lalu. Tapi aku bisa berhenti menyalahkan diriku atas kekerasan yang kuterima."
+	  "acceptance": "Aku bisa berhenti menyalahkan diriku atas kekerasan yang kuterima."
 	},
 	"responses": {
 	  "denial": [
-		"Eira: Aku tidak akan mendengarkan suara itu.",
-        "Eira: Semuanya akan hilang kalau aku berhenti melihatnya."
+		"Aku tidak akan mendengarkan suara itu, semuanya akan hilang saat aku berhenti melihatnya."
 	  ],
 	  "self_blame": [
-		"Eira: Mungkin memang aku pantas menerima semua ini.",
-        "Eira: Tidak ada yang bisa membantah apa yang sudah kulakukan."
+		"Aku pantas menerima semua ini, tak ada yang bisa membantah apa yang sudah kulakukan."
 	  ],
 	  "acceptance": [
-		"Eira: Aku tahu apa yang terjadi.",
-        "Eira: Aku tidak akan menyangkal tindakanku, tetapi aku juga tidak akan menerima tuduhan bahwa semua kekerasan itu salahku."
+        "Aku tidak akan menyangkal tindakanku, tetapi tidak semua merupakan kesalahanku"
 	  ]
 	}
   },
@@ -176,29 +144,25 @@
   "day": 1,
   "interpretation_day": 7,
   "default_interaction": [
-	"Kran nya mati, tidak mengalirkan air "
+	"Kran nya mati, tidak mengalirkan air. "
   ],
   "first_interaction": [
-	"Eira berdiri di hadapan sebuah cermin.",
-	"Pantulannya terlihat begitu asing.",
-	"Eira: Jadi... ini diriku sekarang?",
-	"Eira: Aku sudah mengingat semuanya.",
-	"Eira: Hal-hal yang ingin kulupakan. Hal-hal yang terus menyalahkanku.",
-    "Eira: Aku tidak bisa mengubah apa yang telah terjadi."
+	"Mengapa aku jadi seperti ini",
+	"Aku sudah mengingat semuanya.",
+	"Hal-hal yang ingin kulupakan. Hal-hal yang terus menyalahkanku.",
+    "Aku tidak bisa mengubah apa yang telah terjadi."
   ],
   "choices": {
-	"denial": "Aku tidak ingin menerima semua ini. Aku ingin kembali ke awal.",
-	"self_blame": "Aku harus menanggung semuanya. Aku tidak pantas melanjutkan hidup.",
-	"acceptance": "Aku akan mengakui apa yang terjadi, tanpa menyangkal kekerasan dan tanpa menghukum diriku selamanya."
+	"denial": "Aku tidak ingin menerima semua ini, aku ingin segalanya kembali",
+	"self_blame": "Aku harus menanggung semuanya, aku tidak pantas melanjutkan hidup.",
+	"acceptance": "Aku akan mengakui apa yang terjadi, tanpa menghukum diriku selamanya."
   },
   "responses": {
 	"denial": [
-	  "Eira: Tidak ada yang berubah.",
-      "Eira: Aku masih ingin semuanya kembali seperti dulu."
+	  "Tidak ada yang berubah, aku ingin semuanya kembali seperti dulu."
 	],
 	"self_blame": [
-	  "Eira: Aku tidak bisa melepaskan kesalahan ini.",
-      "Eira: Mungkin memang tidak ada jalan keluar untukku."
+	  "Aku tidak bisa melepaskan kesalahan ini, Mungkin memang tidak ada jalan keluar untukku."
 	],
 	"acceptance": [
 	  "Eira: Aku pernah mencintai. Aku pernah disakiti. Aku juga pernah melakukan sesuatu yang tidak bisa kuubah.",
@@ -209,87 +173,70 @@
   "husband": {
 	"day": 3,
 	"first_interaction": [
-	  "Sosok suaminya berdiri beberapa langkah di hadapan Eira.",
-	  "Eira mengenali wajah itu, tetapi sulit memahami mengapa ia masih ada di sana.",
-	  "Suami: Kau masih mengingat malam itu?",
-	  "Eira: Aku ingat pisau itu.",
-      "Eira: Aku ingat kau ada di sana."
+	  "Kau masih mengingat malam itu, pisau itu ?",
+	  "Mengapa kau melakukanya ?, padahal aku sangat mencintaimu."
 	],
 	"choices": {
 	  "denial": "Aku tidak ingin mengingat apa pun tentang malam itu.",
 	  "self_blame": "Aku yang mengangkat pisau. Aku penyebab semuanya.",
-	  "acceptance": "Aku memang menikammu. Tapi malam itu tidak dimulai dari tindakanku."
+	  "acceptance": "Aku memang melakukanya, tapi malam itu tidak dimulai dari tindakanku."
 	},
 	"responses": {
 	  "denial": [
-		"Eira: Tidak. Aku tidak mau mengingat wajahnya.",
-        "Eira: Aku ingin semuanya berhenti."
+		"Padahal kau melakukanya dengan mantap dan tanpa keraguan"
 	  ],
 	  "self_blame": [
-		"Eira: Aku terus kembali pada saat tanganku bergerak.",
-        "Eira: Seolah-olah semua yang terjadi sebelumnya tidak pernah ada."
+		"Ya....memang kau penyebab segalanya"
 	  ],
 	  "acceptance": [
-		"Eira: Aku bertanggung jawab atas tindakanku.",
-        "Eira: Tapi itu tidak menghapus kekerasan yang pernah kualami."
+		"Kau harus bertanggung jawab atas perbuatanmu !"
 	  ]
 	}
   },
-"child": {
+  "child": {
 	"day": 2,
 	"first_interaction": [
-	  "Sosok suaminya berdiri beberapa langkah di hadapan Eira.",
-	  "Eira mengenali wajah itu, tetapi sulit memahami mengapa ia masih ada di sana.",
-	  "Suami: Kau masih mengingat malam itu?",
-	  "Eira: Aku ingat pisau itu.",
-      "Eira: Aku ingat kau ada di sana."
+	  "Apakah kamu ibu ? , kenapa kamu diam saja ?",
+      "Apa Ibu masih ingat rumah kita?"
 	],
 	"choices": {
-	  "denial": "Aku tidak ingin mengingat apa pun tentang malam itu.",
-	  "self_blame": "Aku yang mengangkat pisau. Aku penyebab semuanya.",
-	  "acceptance": "Aku memang menikammu. Tapi malam itu tidak dimulai dari tindakanku."
+	  "denial": "Aku tidak ingin mengingat rumah itu. Aku ingin melupakan semuanya.",
+	  "self_blame": "Aku gagal melindungimu. Semua ini terjadi karena kesalahanku.",
+	  "acceptance": "Aku menyesali apa yang terjadi, tetapi ada hal-hal yang pernah menyakitiku."
 	},
 	"responses": {
 	  "denial": [
-		"Eira: Tidak. Aku tidak mau mengingat wajahnya.",
-        "Eira: Aku ingin semuanya berhenti."
+        "Tapi aku masih mengingatnya, Aku masih ingat suara-suara dari malam itu."
 	  ],
 	  "self_blame": [
-		"Eira: Aku terus kembali pada saat tanganku bergerak.",
-        "Eira: Seolah-olah semua yang terjadi sebelumnya tidak pernah ada."
+        "Ibu selalu terlihat sedih setiap kali melihatku, apa Ibu benar-benar berpikir semuanya adalah salah Ibu?"
 	  ],
 	  "acceptance": [
-		"Eira: Aku bertanggung jawab atas tindakanku.",
-        "Eira: Tapi itu tidak menghapus kekerasan yang pernah kualami."
+        "Aku tidak mengerti semua yang terjadi, tapi aku ingat Ibu juga pernah menangis dan merasa takut."
 	  ]
 	}
   },
-"past_self": {
+  "past_self": {
 	"day": 1,
 	"first_interaction": [
-	  "Sosok suaminya berdiri beberapa langkah di hadapan Eira.",
-	  "Eira mengenali wajah itu, tetapi sulit memahami mengapa ia masih ada di sana.",
-	  "Suami: Kau masih mengingat malam itu?",
-	  "Eira: Aku ingat pisau itu.",
-      "Eira: Aku ingat kau ada di sana."
+	  "Hai, apa kamu ingat denganku ?",
+	  "Dia sungguh mencintaiku, segalanya begitu indah, kita sangat bahagia",
 	],
 	"choices": {
-	  "denial": "Aku tidak ingin mengingat apa pun tentang malam itu.",
-	  "self_blame": "Aku yang mengangkat pisau. Aku penyebab semuanya.",
-	  "acceptance": "Aku memang menikammu. Tapi malam itu tidak dimulai dari tindakanku."
+	  "denial": "Aku tidak ingin membicarakan masa lalu. Aku bukan lagi orang yang sama.",
+	  "self_blame": "Aku tahu apa yang kulakukan. Aku tidak pantas memaafkan diriku sendiri.",
+	  "acceptance": "Aku tidak bisa mengubah apa yang telah kulakukan."
 	},
 	"responses": {
 	  "denial": [
-		"Eira: Tidak. Aku tidak mau mengingat wajahnya.",
-        "Eira: Aku ingin semuanya berhenti."
+        "Kau bisa berpura-pura lupa tapi aku tetap ada di dalam setiap ingatan yang berusaha kau kubur."
 	  ],
 	  "self_blame": [
-		"Eira: Aku terus kembali pada saat tanganku bergerak.",
-        "Eira: Seolah-olah semua yang terjadi sebelumnya tidak pernah ada."
+		"Jadi kau memilih untuk menghukum dirimu sendiri?",
+        "sungguh menyedihkan."
 	  ],
 	  "acceptance": [
-		"Eira: Aku bertanggung jawab atas tindakanku.",
-        "Eira: Tapi itu tidak menghapus kekerasan yang pernah kualami."
+        "Akhirnya kau mulai mengingat semuanya."
 	  ]
 	}
   }

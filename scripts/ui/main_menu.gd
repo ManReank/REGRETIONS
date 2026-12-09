@@ -12,7 +12,7 @@ const FADE_DURATION: float = 0.35
 const TYPE_SFX_PATH: String = "res://assets/audio/sfx/type.mp3"
 const TYPE_SFX_VOLUME_DB: float = -8.0
 
-const WARNING_TEXT: String = "REGRETIONS tidak menyediakan fitur Continue. Setiap permainan dimulai dari awal.\n\nUntuk pengalaman bermain yang optimal, disarankan menggunakan headset."
+const WARNING_TEXT: String = "REGRETIONS tidak menyediakan fitur Continue. \n\nSetiap permainan dimulai dari awal.\n\nUntuk pengalaman bermain yang lebih immersif disarankan menggunakan headset."
 
 const COLOR_NORMAL: Color = Color(0.95, 0.96, 0.98, 1.0)
 const COLOR_HOVER: Color = Color(1.08, 1.04, 1.04, 1.0)

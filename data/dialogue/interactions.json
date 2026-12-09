@@ -22,7 +22,12 @@
         "Pintu terkunci."
 	],
 	"4": [
-        "[TEKS SEMENTARA] Dialog khusus pintu hari ke-4."
+		"Haloo",
+		"...",
+		"Apakah ada orang diluar ?",
+		"...",
+		"Siapapun di sana, tolong keluaarkan aku dari sini !!!",
+		"..."
 	]
 },
 	"child": {
