@@ -15,11 +15,22 @@ const OUTLINE_COLOR: Color = Color.WHITE
 # Typewriter
 const CHARACTERS_PER_SECOND: float = 35.0
 
-# Suara ketik: diputar selama teks dialog sedang muncul
-const TYPE_SFX: AudioStream = preload("res://assets/audio/sfx/type.mp3")
-const TYPE_SFX_VOLUME_DB: float = -6.0
+# Audio karakter berdasarkan object.
+const VOICE_STREAMS: Dictionary = {
+	"middle": preload("res://assets/audio/sfx/manifesto middle.mp3"),
+	"child": preload("res://assets/audio/sfx/manifesto npc.mp3"),
+	"husband": preload("res://assets/audio/sfx/manifesto low.mp3")
+}
 
-var _type_player: AudioStreamPlayer
+# Volume masing-masing karakter dalam dB.
+const VOICE_VOLUMES: Dictionary = {
+	"middle": -10.0,
+	"child": -12.0,
+	"husband": -4.0
+}
+
+var _voice_player: AudioStreamPlayer
+var _current_voice_stream: AudioStream
 
 var content_container: VBoxContainer
 var choice_container: VBoxContainer
@@ -38,10 +49,15 @@ var typing_timer: float = 0.0
 
 
 func _ready() -> void:
-	_type_player = AudioStreamPlayer.new()
-	_type_player.stream = TYPE_SFX
-	_type_player.volume_db = TYPE_SFX_VOLUME_DB
-	add_child(_type_player)
+	_voice_player = AudioStreamPlayer.new()
+	_voice_player.name = "CharacterVoicePlayer"
+	_voice_player.bus = "Master"
+
+	add_child(_voice_player)
+
+	_voice_player.finished.connect(
+		_on_voice_finished
+	)
 
 	_setup_layout()
 	_setup_choice_ui()
@@ -51,12 +67,15 @@ func _ready() -> void:
 	DialogueManager.dialogue_started.connect(
 		_on_dialogue_started
 	)
+
 	DialogueManager.dialogue_line_changed.connect(
 		_on_dialogue_line_changed
 	)
+
 	DialogueManager.dialogue_finished.connect(
 		_on_dialogue_finished
 	)
+
 	DialogueManager.choices_started.connect(
 		_on_choices_started
 	)
@@ -161,32 +180,60 @@ func _on_dialogue_line_changed(text: String) -> void:
 	visible_characters = 0
 	typing_timer = 0.0
 	is_typing = true
-	_start_type_sound()
+
+	_start_voice(DialogueManager.current_audio_profile)
+
+	if dialogue_text.get_total_character_count() == 0:
+		_finish_typing()
 
 
-func _start_type_sound() -> void:
-	if _type_player.playing:
+func _start_voice(audio_profile: String) -> void:
+	_stop_voice()
+
+	var selected_stream: AudioStream = VOICE_STREAMS.get(
+		audio_profile,
+		VOICE_STREAMS["middle"]
+	)
+
+	_current_voice_stream = selected_stream
+	_voice_player.stream = selected_stream
+	_voice_player.volume_db = VOICE_VOLUMES.get(audio_profile, -6.0)
+	_voice_player.play()
+
+
+func _on_voice_finished() -> void:
+	if not is_typing:
 		return
 
-	# type.mp3 panjang (±20 detik), jadi mulai dari titik acak agar tidak monoton
-	var length: float = TYPE_SFX.get_length()
-	_type_player.play(randf_range(0.0, maxf(0.0, length - 4.0)))
+	if _current_voice_stream == null:
+		return
+
+	if _voice_player.stream != _current_voice_stream:
+		return
+
+	_voice_player.play()
 
 
-func _stop_type_sound() -> void:
-	_type_player.stop()
+func _stop_voice() -> void:
+	if _voice_player == null:
+		return
+
+	_voice_player.stop()
+	_current_voice_stream = null
 
 
 func _finish_typing() -> void:
 	is_typing = false
-	_stop_type_sound()
+	_stop_voice()
+
 	visible_characters = dialogue_text.get_total_character_count()
 	dialogue_text.visible_characters = -1
 
 
 func _stop_typing() -> void:
 	is_typing = false
-	_stop_type_sound()
+	_stop_voice()
+
 	typing_timer = 0.0
 	visible_characters = 0
 

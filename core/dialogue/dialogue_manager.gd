@@ -19,6 +19,10 @@ var choice_options: Dictionary = {}
 
 var interaction_data: Dictionary = {}
 
+# Profil audio untuk baris dialog yang sedang berjalan.
+var current_audio_profile: String = "middle"
+var dialogue_audio_profiles: Array[String] = []
+
 
 func _ready() -> void:
 	_load_interaction_data()
@@ -62,7 +66,11 @@ func get_interaction_lines(
 	return result
 
 
-func start_dialogue(lines: Array[String]) -> void:
+# Dialog biasa menggunakan satu profil audio untuk semua baris.
+func start_dialogue(
+	lines: Array[String],
+	audio_profile: String = "middle"
+) -> void:
 	if lines.is_empty():
 		return
 
@@ -70,13 +78,70 @@ func start_dialogue(lines: Array[String]) -> void:
 		finish_dialogue()
 
 	dialogue_lines = lines.duplicate()
+	dialogue_audio_profiles.clear()
+
+	for i in range(lines.size()):
+		dialogue_audio_profiles.append(audio_profile)
+
 	current_line_index = 0
 	is_dialogue_active = true
 	is_choice_active = false
 	choice_options.clear()
 
+	_emit_current_line_start()
+
+
+# Dialog dengan profil audio berbeda pada setiap baris.
+# Digunakan untuk event konfrontasi hari kelima.
+func start_dialogue_with_audio_profiles(
+	lines: Array[String],
+	audio_profiles: Array[String]
+) -> void:
+	if lines.is_empty():
+		return
+
+	if is_dialogue_active:
+		finish_dialogue()
+
+	dialogue_lines = lines.duplicate()
+	dialogue_audio_profiles.clear()
+
+	for i in range(lines.size()):
+		if i < audio_profiles.size():
+			dialogue_audio_profiles.append(audio_profiles[i])
+		else:
+			dialogue_audio_profiles.append("middle")
+
+	current_line_index = 0
+	is_dialogue_active = true
+	is_choice_active = false
+	choice_options.clear()
+
+	_emit_current_line_start()
+
+
+func _emit_current_line_start() -> void:
+	if dialogue_lines.is_empty():
+		return
+
+	current_audio_profile = dialogue_audio_profiles[0]
+
 	dialogue_started.emit()
 	dialogue_line_changed.emit(dialogue_lines[0])
+
+
+func _emit_current_line() -> void:
+	if current_line_index >= dialogue_lines.size():
+		return
+
+	if current_line_index < dialogue_audio_profiles.size():
+		current_audio_profile = dialogue_audio_profiles[current_line_index]
+	else:
+		current_audio_profile = "middle"
+
+	dialogue_line_changed.emit(
+		dialogue_lines[current_line_index]
+	)
 
 
 func next_line() -> void:
@@ -89,9 +154,7 @@ func next_line() -> void:
 		finish_dialogue()
 		return
 
-	dialogue_line_changed.emit(
-		dialogue_lines[current_line_index]
-	)
+	_emit_current_line()
 
 
 func start_choices(prompt: String, choices: Dictionary) -> void:
@@ -103,7 +166,11 @@ func start_choices(prompt: String, choices: Dictionary) -> void:
 		finish_dialogue()
 
 	dialogue_lines.clear()
+	dialogue_audio_profiles.clear()
+
 	current_line_index = 0
+	current_audio_profile = "middle"
+
 	is_dialogue_active = true
 	is_choice_active = true
 	choice_options = choices.duplicate(true)
@@ -125,9 +192,13 @@ func select_choice(choice_id: String) -> void:
 	# Tutup state pilihan sebelum meneruskan hasil pilihan.
 	is_choice_active = false
 	is_dialogue_active = false
+
 	choice_options.clear()
 	dialogue_lines.clear()
+	dialogue_audio_profiles.clear()
+
 	current_line_index = 0
+	current_audio_profile = "middle"
 
 	dialogue_finished.emit()
 	choice_selected.emit(choice_id)
@@ -141,7 +212,10 @@ func finish_dialogue() -> void:
 	is_choice_active = false
 
 	dialogue_lines.clear()
+	dialogue_audio_profiles.clear()
 	choice_options.clear()
+
 	current_line_index = 0
+	current_audio_profile = "middle"
 
 	dialogue_finished.emit()

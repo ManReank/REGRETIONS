@@ -122,6 +122,21 @@ func _load_confrontation_lines() -> Array[String]:
 	return result
 
 
+# Audio bergantian: Past Self, Husband, Past Self, Husband.
+func _build_day5_audio_profiles(
+	line_count: int
+) -> Array[String]:
+	var profiles: Array[String] = []
+
+	for i in range(line_count):
+		if i % 2 == 0:
+			profiles.append("middle")
+		else:
+			profiles.append("husband")
+
+	return profiles
+
+
 func _start_event() -> void:
 	var lines := _load_confrontation_lines()
 
@@ -153,7 +168,15 @@ func _start_event() -> void:
 		return
 
 	confrontation_dialogue_active = true
-	DialogueManager.start_dialogue(lines)
+
+	var audio_profiles := _build_day5_audio_profiles(
+		lines.size()
+	)
+
+	DialogueManager.start_dialogue_with_audio_profiles(
+		lines,
+		audio_profiles
+	)
 
 
 func _play_event_audio() -> void:
@@ -297,9 +320,11 @@ func _play_glitch_video() -> void:
 	video_player.name = "GlitchVideo"
 	video_player.stream = GLITCH_VIDEO
 	video_player.expand = true
+
 	video_player.set_anchors_and_offsets_preset(
 		Control.PRESET_FULL_RECT
 	)
+
 	video_player.finished.connect(_on_glitch_finished)
 
 	video_layer.add_child(video_player)

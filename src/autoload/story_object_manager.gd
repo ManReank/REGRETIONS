@@ -45,6 +45,22 @@ func _load_story_objects() -> void:
 		push_error("Format Story Objects tidak valid.")
 
 
+# Menentukan audio berdasarkan object yang diinteraksikan.
+func _get_audio_profile(object_id: String) -> String:
+	match object_id:
+		"child":
+			return "child"
+
+		"husband":
+			return "husband"
+
+		"past_self":
+			return "middle"
+
+		_:
+			return "middle"
+
+
 func _on_interaction_triggered(object_id: String) -> void:
 	if DialogueManager.is_dialogue_active:
 		return
@@ -80,7 +96,10 @@ func _on_interaction_triggered(object_id: String) -> void:
 				)
 				return
 
-			DialogueManager.start_dialogue(default_lines)
+			DialogueManager.start_dialogue(
+				default_lines,
+				_get_audio_profile(object_id)
+			)
 
 		return
 
@@ -112,7 +131,11 @@ func _start_narrative(entry: Dictionary) -> void:
 		return
 
 	awaiting_narrative = true
-	DialogueManager.start_dialogue(lines)
+
+	DialogueManager.start_dialogue(
+		lines,
+		_get_audio_profile(pending_object_id)
+	)
 
 
 func _on_dialogue_finished() -> void:
@@ -215,7 +238,10 @@ func _show_response(
 		awaiting_response = false
 		return
 
-	DialogueManager.start_dialogue(lines)
+	DialogueManager.start_dialogue(
+		lines,
+		_get_audio_profile(object_id)
+	)
 
 
 func _to_string_array(value: Variant) -> Array[String]:
