@@ -3,6 +3,7 @@ extends Node2D
 
 const TRUE_ENDING_AUDIO := "res://assets/audio/sfx/true_ending.wav"
 const TRUE_ENDING_SCENE := "res://scenes/endings/trueendpng.tscn"
+const FADE_DURATION: float = 1.0
 
 var ending_started := false
 var fade_rect: ColorRect
@@ -10,13 +11,19 @@ var audio_player: AudioStreamPlayer
 
 
 func _ready() -> void:
-	GameManager.player_controls_enabled = true
+	GameManager.player_controls_enabled = false
 
 	InteractionManager.interaction_triggered.connect(
 		_on_interaction_triggered
 	)
 
 	_create_ending_overlay()
+
+	SoundManager.play_hall_music()
+
+	await _fade_in()
+
+	GameManager.player_controls_enabled = true
 
 
 func _create_ending_overlay() -> void:
@@ -26,7 +33,7 @@ func _create_ending_overlay() -> void:
 
 	fade_rect = ColorRect.new()
 	fade_rect.color = Color.BLACK
-	fade_rect.color.a = 0.0
+	fade_rect.color.a = 1.0
 	fade_rect.set_anchors_and_offsets_preset(
 		Control.PRESET_FULL_RECT
 	)
@@ -35,6 +42,19 @@ func _create_ending_overlay() -> void:
 
 	audio_player = AudioStreamPlayer.new()
 	add_child(audio_player)
+
+
+func _fade_in() -> void:
+	var tween := create_tween()
+
+	tween.tween_property(
+		fade_rect,
+		"color:a",
+		0.0,
+		FADE_DURATION
+	)
+
+	await tween.finished
 
 
 func _on_interaction_triggered(object_id: String) -> void:
@@ -78,5 +98,7 @@ func _on_interaction_triggered(object_id: String) -> void:
 			"[TrueEnding] Failed to load: %s"
 			% TRUE_ENDING_SCENE
 		)
-		GameManager.player_controls_enabled = true
 
+		GameManager.player_controls_enabled = true
+		fade_rect.color.a = 0.0
+		ending_started = false

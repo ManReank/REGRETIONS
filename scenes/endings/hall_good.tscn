@@ -8,7 +8,7 @@
 [ext_resource type="Script" uid="uid://cxxrvonsdaq6" path="res://scenes/endings/hall_good.gd" id="6_script"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_8bkan"]
-size = Vector2(347, 304)
+size = Vector2(226.48282, 182.71399)
 
 [node name="Hall2" type="Node2D" unique_id=1506430908]
 script = ExtResource("6_script")
@@ -58,8 +58,9 @@ flip_h = true
 collision_layer = 0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Lorong/EndingTrigger" unique_id=1659802154]
-position = Vector2(1867.0001, -163)
-skew = -1.0297443
+position = Vector2(1802.5508, -140.46283)
+rotation = -2.2514746
+skew = -1.0297444
 shape = SubResource("RectangleShape2D_8bkan")
 
 [node name="char" type="Node2D" parent="." unique_id=363299978]
@@ -106,11 +107,11 @@ energy = 1.0
 texture_scale = 2.0
 
 [node name="Light5" parent="Lighting" unique_id=1329779965 instance=ExtResource("5_7rwts")]
-position = Vector2(2168, -346)
+position = Vector2(2139, -319)
 energy = 80.0
 texture_scale = 7.0
 
 [node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=871471331]
+visible = false
 stream = ExtResource("6_5ocmd")
 volume_db = -4.191
-autoplay = true

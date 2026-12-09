@@ -24,6 +24,7 @@ DayProgress="*uid://gju1gjr55egy"
 InterpretationManager="*uid://cfhgde017ua50"
 StoryObjectManager="*res://src/autoload/story_object_manager.gd"
 MenuAudio="*uid://4r12sm4uhli2"
+SoundManager="*res://src/autoload/sound_manager.gd"
 
 [display]
 

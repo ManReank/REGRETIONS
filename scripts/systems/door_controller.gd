@@ -3,6 +3,8 @@ extends StaticBody2D
 
 signal day5_door_opened
 
+const HALL_TRANSITION_DURATION: float = 1.0
+
 var ending_started: bool = false
 var door_is_open: bool = false
 var transition_started: bool = false
@@ -13,6 +15,8 @@ var day4_dialogue_active: bool = false
 var knocking_started: bool = false
 
 var day5_opening: bool = false
+
+var transition_overlay: ColorRect
 
 @onready var door_animation: Node2D = get_node(
 	"../../Interactables/DoorScene"
@@ -63,6 +67,23 @@ func _ready() -> void:
 	)
 
 	GameManager.day_started.connect(_on_day_started)
+
+	_create_transition_overlay()
+
+
+func _create_transition_overlay() -> void:
+	var canvas := CanvasLayer.new()
+	canvas.layer = 100
+	get_tree().current_scene.call_deferred("add_child", canvas)
+
+	transition_overlay = ColorRect.new()
+	transition_overlay.color = Color.BLACK
+	transition_overlay.color.a = 0.0
+	transition_overlay.set_anchors_and_offsets_preset(
+		Control.PRESET_FULL_RECT
+	)
+	transition_overlay.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	canvas.add_child(transition_overlay)
 
 
 func _on_day_started(day: int) -> void:
@@ -257,7 +278,6 @@ func _on_door_animation_finished() -> void:
 
 		physical_collision.set_deferred("disabled", true)
 
-		# Jangan aktifkan exit interaction dan jangan buka kontrol.
 		day5_door_opened.emit()
 
 		print("[DoorController] Day 5 door opened.")
@@ -299,7 +319,20 @@ func _start_hall_transition() -> void:
 	transition_started = true
 	GameManager.player_controls_enabled = false
 
-	print("[DoorController] Entering hallway transition.")
+	print("[DoorController] Fading out before entering hallway.")
+
+	var tween := create_tween()
+	tween.tween_property(
+		transition_overlay,
+		"color:a",
+		1.0,
+		HALL_TRANSITION_DURATION
+	)
+
+	await tween.finished
+
+	if not is_inside_tree():
+		return
 
 	var error := get_tree().change_scene_to_file(
 		"res://scenes/endings/hallpng.tscn"
@@ -308,6 +341,7 @@ func _start_hall_transition() -> void:
 	if error != OK:
 		transition_started = false
 		GameManager.player_controls_enabled = true
+		transition_overlay.color.a = 0.0
 
 		push_error(
 			"Gagal membuka hallpng.tscn. Error: " + str(error)
