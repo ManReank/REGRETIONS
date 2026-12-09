@@ -16,7 +16,6 @@ texture = ExtResource("1_n2x76")
 
 [node name="OpenDoor" type="Sprite2D" parent="." unique_id=1409072864]
 texture_filter = 1
-position = Vector2(-227, 238)
 scale = Vector2(29.21159, 29.218102)
 texture = ExtResource("2_kvyo8")
 flip_h = true

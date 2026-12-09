@@ -192,7 +192,6 @@ skew = 0.02617991
 
 [node name="Bed" parent="WorldObjects/Furniture" unique_id=996731395 instance=ExtResource("2_smdds")]
 z_index = 1
-y_sort_enabled = true
 position = Vector2(554, 409)
 scale = Vector2(0.6, 0.6)
 
@@ -205,6 +204,7 @@ position = Vector2(528, 338)
 scale = Vector2(0.5, 0.5)
 
 [node name="Door Open" parent="WorldObjects/Furniture" unique_id=1079751018 instance=ExtResource("12_3m65h")]
+z_index = 2
 position = Vector2(431, 261)
 scale = Vector2(2, 2)
 
@@ -213,9 +213,6 @@ y_sort_enabled = true
 texture_filter = 1
 
 [node name="DoorScene" parent="WorldObjects/Interactables" unique_id=522847211 instance=ExtResource("8_ccupw")]
-visible = false
-z_index = 1
-y_sort_enabled = true
 position = Vector2(433, 313)
 scale = Vector2(1, 1)
 
@@ -246,21 +243,24 @@ position = Vector2(309, 488)
 
 [node name="Characters" type="Node2D" parent="." unique_id=1229693719]
 z_index = 1
+y_sort_enabled = true
 
 [node name="Eira" parent="Characters" unique_id=819956635 instance=ExtResource("1_od50t")]
-position = Vector2(499, 396)
+position = Vector2(498, 397)
 scale = Vector2(0.6, 0.6)
 
 [node name="NPCs" type="Node2D" parent="Characters" unique_id=1470480740]
-modulate = Color(1, 1, 1, 0.69411767)
+z_index = 1
 texture_filter = 1
 position = Vector2(165, 210)
 
 [node name="PastSelf" parent="Characters/NPCs" unique_id=1932401500 instance=ExtResource("28_jg4i3")]
+modulate = Color(1, 1, 1, 0.7647059)
 texture_filter = 1
 position = Vector2(74, 230)
 
 [node name="Child" parent="Characters/NPCs" unique_id=1328847111 instance=ExtResource("29_ccupw")]
+z_index = -1
 texture_filter = 1
 position = Vector2(198, 80)
 scale = Vector2(0.7, 0.7)
@@ -268,7 +268,7 @@ scale = Vector2(0.7, 0.7)
 [node name="Husband" parent="Characters/NPCs" unique_id=470055339 instance=ExtResource("30_jg4i3")]
 texture_filter = 1
 position = Vector2(226, 318)
-scale = Vector2(1.15, 1.15)
+scale = Vector2(1.12, 1.12)
 
 [node name="Lighting" type="Node2D" parent="." unique_id=23520138]
 

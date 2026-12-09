@@ -13,7 +13,7 @@ const DAY5_EVENT_AUDIO: AudioStream = preload(
 	"res://assets/audio/sfx/event_day_5.ogg"
 )
 
-const EVENT_AUDIO_VOLUME_DB: float = -8.0
+const EVENT_AUDIO_VOLUME_DB: float = -13.0
 
 @export_group("Husband Movement")
 @export var outside_offset: Vector2 = Vector2(0, -110)
