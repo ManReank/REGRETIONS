@@ -9,6 +9,9 @@ const NARRATION_UI_SCENE: PackedScene = preload(
 
 const FADE_DURATION: float = 0.35
 
+const TYPE_SFX_PATH: String = "res://assets/audio/sfx/type.mp3"
+const TYPE_SFX_VOLUME_DB: float = -8.0
+
 const WARNING_TEXT: String = "REGRETIONS tidak menyediakan fitur Continue. Setiap permainan dimulai dari awal.\n\nUntuk pengalaman bermain yang optimal, disarankan menggunakan headset."
 
 const COLOR_NORMAL: Color = Color(0.95, 0.96, 0.98, 1.0)
@@ -31,6 +34,7 @@ var _fade_tween: Tween = null
 
 var narration_ui: Control
 var warning_buttons: HBoxContainer
+var _type_player: AudioStreamPlayer
 
 
 func _ready() -> void:
@@ -42,6 +46,7 @@ func _ready() -> void:
 	fade_overlay.color = Color(0.0, 0.0, 0.0, 1.0)
 
 	_setup_warning_screen()
+	_setup_type_sfx()
 
 	play_button.pressed.connect(_on_play_pressed)
 	credit_button.pressed.connect(_on_credit_pressed)
@@ -92,6 +97,34 @@ func _setup_warning_screen() -> void:
 	warning_buttons.add_child(warning_start_button)
 
 	warning_buttons.hide()
+
+
+func _setup_type_sfx() -> void:
+	if not ResourceLoader.exists(TYPE_SFX_PATH):
+		push_warning("Type SFX tidak ditemukan: %s" % TYPE_SFX_PATH)
+		return
+
+	_type_player = AudioStreamPlayer.new()
+	_type_player.name = "TypeSfx"
+	_type_player.stream = load(TYPE_SFX_PATH)
+	_type_player.volume_db = TYPE_SFX_VOLUME_DB
+	add_child(_type_player)
+
+
+func _process(_delta: float) -> void:
+	if _type_player == null or narration_ui == null:
+		return
+
+	var typing: bool = (
+		warning_overlay.visible
+		and bool(narration_ui.get("is_active"))
+		and bool(narration_ui.get("is_typing"))
+	)
+
+	if typing and not _type_player.playing:
+		_type_player.play()
+	elif not typing and _type_player.playing:
+		_type_player.stop()
 
 
 func _notification(what: int) -> void:
@@ -236,7 +269,7 @@ func _on_warning_start_pressed() -> void:
 
 	await _fade_tween.finished
 
-	var error: Error = get_tree().change_scene_to_file(GAME_SCENE_PATH)
+	var error: Error = await _load_game_scene()
 
 	if error != OK:
 		push_error(
@@ -249,6 +282,29 @@ func _on_warning_start_pressed() -> void:
 		_set_menu_buttons_disabled(false)
 		warning_start_button.disabled = false
 		fade_overlay.color.a = 0.0
+
+
+func _load_game_scene() -> Error:
+	# Muat main.tscn di thread terpisah supaya menu tidak freeze.
+	var err: Error = ResourceLoader.load_threaded_request(GAME_SCENE_PATH)
+	if err != OK:
+		return err
+
+	var status: ResourceLoader.ThreadLoadStatus
+	while true:
+		status = ResourceLoader.load_threaded_get_status(GAME_SCENE_PATH)
+		if status != ResourceLoader.THREAD_LOAD_IN_PROGRESS:
+			break
+		await get_tree().process_frame
+
+	if status != ResourceLoader.THREAD_LOAD_LOADED:
+		return ERR_CANT_OPEN
+
+	var packed: PackedScene = ResourceLoader.load_threaded_get(GAME_SCENE_PATH) as PackedScene
+	if packed == null:
+		return ERR_CANT_OPEN
+
+	return get_tree().change_scene_to_packed(packed)
 
 
 func _on_credit_pressed() -> void:

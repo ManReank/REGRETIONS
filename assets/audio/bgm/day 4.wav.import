@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://btjvjn7ld6h4h"
+path="res://.godot/imported/day 4.wav-d1b0df9eeb4c79107a585a117da3220b.sample"
+
+[deps]
+
+source_file="res://assets/audio/bgm/day 4.wav"
+dest_files=["res://.godot/imported/day 4.wav-d1b0df9eeb4c79107a585a117da3220b.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2
