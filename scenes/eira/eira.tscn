@@ -9,7 +9,7 @@
 radius = 12.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_d11ye"]
-radius = 35.0
+radius = 28.01785
 
 [node name="Eira" type="CharacterBody2D" unique_id=819956635]
 script = ExtResource("1_negk1")
