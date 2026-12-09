@@ -23,19 +23,19 @@ const NARRATION_UI_SCENE: PackedScene = preload(
 
 const DAY_NARRATIVES: Dictionary = {
 	2: ["Ketika luka tak pernah terbuka."],
-	3: [],
-	4: [],
-	5: [],
-	6: [],
-	7: []
+	3: [" SHILIT"],
+	4: ["WITO"],
+	5: ["WHYTO"],
+	6: ["Begitu mudah untuk menyakiti, maka begitu mudah untuk mengkhianati"],
+	7: ["NGUWIL"]
 }
 
 const DAY_AMBIENCES: Dictionary = {
-	1: null,
-	2: null,
-	3: null,
-	4: null,
-	5: null,
+	1: preload("res://assets/audio/bgm/day 1.wav"),
+	2: preload("res://assets/audio/bgm/day 2.wav"),
+	3: preload("res://assets/audio/bgm/day 3.wav"),
+	4: preload("res://assets/audio/bgm/day 4.wav"),
+	5: preload("res://assets/audio/bgm/day 5.wav"),
 	6: preload("res://assets/audio/sfx/ambients day 6.mp3"),
 	7: preload("res://assets/audio/sfx/ambients day 7.mp3")
 }
