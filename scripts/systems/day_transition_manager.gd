@@ -1,8 +1,11 @@
-
 extends ColorRect
 
 const FADE_DURATION: float = 1.0
 const AMBIENCE_FADE_DURATION: float = 1.0
+
+# Suara ketikan: diputar selama narasi sedang diketik, berhenti saat teks selesai.
+const TYPE_SFX_PATH: String = "res://assets/audio/sfx/type.mp3"
+const TYPE_SFX_VOLUME_DB: float = -8.0
 
 const DAY_AMBIENCE_VOLUMES: Dictionary = {
 	1: 0.0,
@@ -43,6 +46,7 @@ var waiting_for_narrative: bool = false
 var narration_ui: Control
 var ambience_player: AudioStreamPlayer
 var ambience_tween: Tween
+var type_player: AudioStreamPlayer
 
 
 func _ready() -> void:
@@ -50,6 +54,7 @@ func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 
 	_setup_ambience()
+	_setup_type_sfx()
 
 	narration_ui = NARRATION_UI_SCENE.instantiate()
 	add_child(narration_ui)
@@ -67,6 +72,44 @@ func _ready() -> void:
 	)
 
 	_play_day_ambience(GameManager.current_day, false)
+
+
+func _process(_delta: float) -> void:
+	_update_type_sfx()
+
+
+func _setup_type_sfx() -> void:
+	if not ResourceLoader.exists(TYPE_SFX_PATH):
+		push_warning(
+			"[DayTransition] File suara ketikan tidak ditemukan: %s"
+			% TYPE_SFX_PATH
+		)
+		return
+
+	type_player = AudioStreamPlayer.new()
+	type_player.name = "TypeSfx"
+	type_player.stream = load(TYPE_SFX_PATH)
+	type_player.volume_db = TYPE_SFX_VOLUME_DB
+	type_player.bus = "Master"
+	type_player.process_mode = Node.PROCESS_MODE_ALWAYS
+
+	add_child(type_player)
+
+
+func _update_type_sfx() -> void:
+	if type_player == null or narration_ui == null:
+		return
+
+	# Hanya membaca status dari NarrationUI, tanpa mengubah skripnya.
+	var is_typing: bool = (
+		bool(narration_ui.get("is_active"))
+		and bool(narration_ui.get("is_typing"))
+	)
+
+	if is_typing and not type_player.playing:
+		type_player.play()
+	elif not is_typing and type_player.playing:
+		type_player.stop()
 
 
 func _setup_ambience() -> void:

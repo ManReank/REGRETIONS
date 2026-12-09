@@ -35,8 +35,10 @@ y_sort_enabled = true
 script = ExtResource("1_ercdp")
 
 [node name="Ground" type="Node2D" parent="." unique_id=1210889622]
+texture_filter = 1
 
 [node name="Floor" type="Sprite2D" parent="Ground" unique_id=998048861]
+texture_filter = 1
 position = Vector2(493.00003, 185.00002)
 scale = Vector2(0.2, 0.20000002)
 skew = -0.061086535
@@ -156,6 +158,7 @@ texture = ExtResource("8_1c0ru")
 
 [node name="WorldObjects" type="Node2D" parent="." unique_id=425917522]
 y_sort_enabled = true
+texture_filter = 1
 
 [node name="Furniture" type="Node2D" parent="WorldObjects" unique_id=2097136642]
 y_sort_enabled = true
@@ -166,6 +169,8 @@ scale = Vector2(0.5, 0.5)
 skew = 0.02617991
 
 [node name="Bed" parent="WorldObjects/Furniture" unique_id=996731395 instance=ExtResource("2_smdds")]
+z_index = 1
+y_sort_enabled = true
 position = Vector2(554, 409)
 scale = Vector2(0.6, 0.6)
 
@@ -183,6 +188,7 @@ scale = Vector2(2, 2)
 
 [node name="Interactables" type="Node2D" parent="WorldObjects" unique_id=373447528]
 y_sort_enabled = true
+texture_filter = 1
 
 [node name="DoorScene" parent="WorldObjects/Interactables" unique_id=522847211 instance=ExtResource("8_ccupw")]
 visible = false
@@ -199,12 +205,10 @@ position = Vector2(530, 339)
 scale = Vector2(0.7, 0.7)
 
 [node name="Clothes" parent="WorldObjects/Interactables" unique_id=1823148452 instance=ExtResource("12_8xwrs")]
-y_sort_enabled = true
 position = Vector2(450, 458)
 scale = Vector2(0.6, 0.6)
 
 [node name="Knife" parent="WorldObjects/Interactables" unique_id=1148825633 instance=ExtResource("14_gcmxu")]
-y_sort_enabled = true
 position = Vector2(319, 337)
 
 [node name="Ring" parent="WorldObjects/Interactables" unique_id=952249209 instance=ExtResource("15_3m65h")]
@@ -215,36 +219,37 @@ position = Vector2(362, 175)
 scale = Vector2(2.7, 2.7)
 
 [node name="Stain" parent="WorldObjects/Interactables" unique_id=1085140492 instance=ExtResource("17_4byf4")]
-y_sort_enabled = true
 position = Vector2(309, 488)
 
 [node name="Characters" type="Node2D" parent="." unique_id=1229693719]
-y_sort_enabled = true
+z_index = 1
 
 [node name="Eira" parent="Characters" unique_id=819956635 instance=ExtResource("1_od50t")]
 position = Vector2(499, 396)
 scale = Vector2(0.6, 0.6)
 
 [node name="NPCs" type="Node2D" parent="Characters" unique_id=1470480740]
-y_sort_enabled = true
+modulate = Color(1, 1, 1, 0.5372549)
+z_index = 1
+texture_filter = 1
 position = Vector2(165, 210)
 
 [node name="PastSelf" parent="Characters/NPCs" unique_id=1932401500 instance=ExtResource("28_jg4i3")]
-visible = false
-y_sort_enabled = true
+texture_filter = 1
 position = Vector2(74, 230)
 
 [node name="Child" parent="Characters/NPCs" unique_id=1328847111 instance=ExtResource("29_ccupw")]
-y_sort_enabled = true
+texture_filter = 1
 position = Vector2(198, 80)
 scale = Vector2(0.7, 0.7)
 
 [node name="Husband" parent="Characters/NPCs" unique_id=470055339 instance=ExtResource("30_jg4i3")]
-y_sort_enabled = true
+texture_filter = 1
 position = Vector2(226, 318)
 scale = Vector2(1.15, 1.15)
 
 [node name="Lighting" type="Node2D" parent="." unique_id=23520138]
+texture_filter = 1
 
 [node name="AmbientDark" type="CanvasModulate" parent="Lighting" unique_id=1861701978]
 color = Color(0.33, 0.37, 0.45, 1)
@@ -259,6 +264,7 @@ position = Vector2(374, 356)
 texture_scale = 2.81
 
 [node name="Foreground" type="Node2D" parent="." unique_id=1076815780]
+z_index = 2
 position = Vector2(233, 343)
 
 [node name="RoomBounds" type="StaticBody2D" parent="." unique_id=1212725919]

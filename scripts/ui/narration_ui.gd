@@ -1,4 +1,3 @@
-
 extends Control
 
 signal narration_finished

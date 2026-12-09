@@ -22,10 +22,12 @@ scale = Vector2(0.406, 0.172)
 shape = SubResource("CircleShape2D_body")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1000023527]
+texture_filter = 1
 scale = Vector2(0.3, 0.251)
 sprite_frames = ExtResource("2_d11ye")
-animation = &"idle_down"
-frame_progress = 0.5804118
+animation = &"idle_left"
+autoplay = "idle_left"
+frame_progress = 0.48472393
 
 [node name="InteractionArea" type="Area2D" parent="." unique_id=1088023267]
 collision_layer = 0
