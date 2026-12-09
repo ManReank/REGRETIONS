@@ -185,6 +185,7 @@ scale = Vector2(2, 2)
 y_sort_enabled = true
 
 [node name="DoorScene" parent="WorldObjects/Interactables" unique_id=522847211 instance=ExtResource("8_ccupw")]
+visible = false
 y_sort_enabled = true
 position = Vector2(433, 313)
 scale = Vector2(1, 1)
@@ -229,6 +230,7 @@ y_sort_enabled = true
 position = Vector2(165, 210)
 
 [node name="PastSelf" parent="Characters/NPCs" unique_id=1932401500 instance=ExtResource("28_jg4i3")]
+visible = false
 y_sort_enabled = true
 position = Vector2(74, 230)
 

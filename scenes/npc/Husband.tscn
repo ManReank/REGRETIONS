@@ -3,6 +3,7 @@
 [ext_resource type="SpriteFrames" uid="uid://yo3ekjmkqaig" path="res://scenes/npc/suami_frames.tres" id="1_frames"]
 [ext_resource type="Script" uid="uid://d0inivwfyhyov" path="res://core/interaction/interactable.gd" id="2_interactable"]
 [ext_resource type="PackedScene" uid="uid://csnn2m13i2c6b" path="res://scenes/lighting/blob_shadow.tscn" id="9_blob_shadow"]
+[ext_resource type="Script" path="res://scripts/systems/character_sprite_fit.gd" id="3_fit"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_interact"]
 size = Vector2(28, 17)
@@ -14,11 +15,30 @@ position = Vector2(0, -3)
 scale = Vector2(0.359, 0.148)
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1850830629]
+script = ExtResource("3_fit")
 scale = Vector2(0.12, 0.12)
 sprite_frames = ExtResource("1_frames")
 animation = &"idle_up"
 autoplay = "idle_up"
 offset = Vector2(0, -419)
+idle_fit = {
+"idle_down": {
+"offset": Vector2(0.13, -55.14),
+"scale_mult": 7.8835
+},
+"idle_up": {
+"offset": Vector2(0.0, -57.66),
+"scale_mult": 7.5189
+},
+"idle_left": {
+"offset": Vector2(-0.16, -117.0),
+"scale_mult": 3.5652
+},
+"idle_right": {
+"offset": Vector2(-3.16, -117.0),
+"scale_mult": 3.5652
+}
+}
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="." unique_id=1712941973]
 polygon = PackedVector2Array(-14, -5, 0, -11, 14, -5, 0, 1)

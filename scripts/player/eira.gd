@@ -17,11 +17,21 @@ const FEET_OFFSETS: Dictionary = {
 	"right": Vector2(0, -437),
 }
 
+# Kalibrasi animasi idle baru (assets/characters/idle_frames) supaya ukuran dan
+# posisi kakinya sama dengan sprite lama. Dihitung scripts/tools/build_idle_frames.py
+# (hasil mentah: scripts/tools/idle_fit.json). scale_mult dikali sprite_scale.
+const IDLE_FIT: Dictionary = {
+	"down": {"scale_mult": 9.598, "offset": Vector2(0.74, -58.29)},
+	"up": {"scale_mult": 9.0531, "offset": Vector2(-3.38, -55.56)},
+	"left": {"scale_mult": 8.7841, "offset": Vector2(2.74, -59.91)},
+	"right": {"scale_mult": 8.7841, "offset": Vector2(-0.01, -58.66)},
+}
+
 # down, up, left, right, atau down_right, down_left, up_right, up_left.
 var facing: String = "down"
 
 # Suara langkah: diputar berulang selama Eira berjalan
-const WALK_SFX: AudioStream = preload("res://assets/audio/sfx/walk.wav")
+const WALK_SFX: AudioStream = preload("res://assets/audio/sfx/walk_new.wav")
 const WALK_SFX_VOLUME_DB: float = -8.0
 
 var _walk_player: AudioStreamPlayer
@@ -139,6 +149,11 @@ func _update_animation(is_moving: bool) -> void:
 	if is_diagonal:
 		sprite.offset = _diagonal_feet_offset
 		sprite.scale = Vector2.ONE * sprite_scale * diagonal_scale_factor
+	elif not is_moving:
+		# Idle 4 arah memakai aset baru: ukurannya beda dengan sheet jalan.
+		var idle_fit: Dictionary = IDLE_FIT[facing]
+		sprite.offset = idle_fit["offset"]
+		sprite.scale = Vector2.ONE * sprite_scale * float(idle_fit["scale_mult"])
 	else:
 		sprite.offset = FEET_OFFSETS[facing]
 		sprite.scale = Vector2.ONE * sprite_scale

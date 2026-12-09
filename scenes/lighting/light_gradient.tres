@@ -1,8 +1,8 @@
 [gd_resource type="GradientTexture2D" format=3 uid="uid://cvug26hqdc104"]
 
 [sub_resource type="Gradient" id="Gradient_light"]
-offsets = PackedFloat32Array(0, 0.009771987, 0.32247558, 0.39739415)
-colors = PackedColorArray(1, 1, 1, 1, 0.25, 0.25, 0.25, 1, 0.13674614, 0.13674614, 0.13674614, 1, 0, 0, 0, 1)
+offsets = PackedFloat32Array(0, 0.0025740026, 0.3127413, 0.31917632, 0.39739415)
+colors = PackedColorArray(1, 1, 1, 1, 0.25, 0.25, 0.25, 1, 0.13996881, 0.13996881, 0.13996881, 1, 0.13674614, 0.13674614, 0.13674614, 1, 0, 0, 0, 1)
 
 [resource]
 gradient = SubResource("Gradient_light")

@@ -1,0 +1,122 @@
+{
+  "eira": {
+    "down": {
+      "scale_mult": 9.598,
+      "offset": [
+        0.74,
+        -58.29
+      ]
+    },
+    "up": {
+      "scale_mult": 9.0531,
+      "offset": [
+        -3.38,
+        -55.56
+      ]
+    },
+    "left": {
+      "scale_mult": 8.7841,
+      "offset": [
+        2.74,
+        -59.91
+      ]
+    },
+    "right": {
+      "scale_mult": 8.7841,
+      "offset": [
+        -0.01,
+        -58.66
+      ]
+    }
+  },
+  "suami": {
+    "down": {
+      "scale_mult": 7.8835,
+      "offset": [
+        0.13,
+        -55.14
+      ]
+    },
+    "up": {
+      "scale_mult": 7.5189,
+      "offset": [
+        0.0,
+        -57.66
+      ]
+    },
+    "left": {
+      "scale_mult": 3.5652,
+      "offset": [
+        -0.16,
+        -117.0
+      ]
+    },
+    "right": {
+      "scale_mult": 3.5652,
+      "offset": [
+        -3.16,
+        -117.0
+      ]
+    }
+  },
+  "diri_masa_lalu": {
+    "down": {
+      "scale_mult": 3.4596,
+      "offset": [
+        -0.43,
+        -137.03
+      ]
+    },
+    "up": {
+      "scale_mult": 3.6899,
+      "offset": [
+        4.32,
+        -115.52
+      ]
+    },
+    "left": {
+      "scale_mult": 3.6531,
+      "offset": [
+        0.14,
+        -128.55
+      ]
+    },
+    "right": {
+      "scale_mult": 3.5897,
+      "offset": [
+        -0.11,
+        -131.62
+      ]
+    }
+  },
+  "anak": {
+    "down": {
+      "scale_mult": 2.6032,
+      "offset": [
+        0.19,
+        -127.03
+      ]
+    },
+    "up": {
+      "scale_mult": 2.701,
+      "offset": [
+        0.19,
+        -127.66
+      ]
+    },
+    "left": {
+      "scale_mult": 2.693,
+      "offset": [
+        -0.31,
+        -109.23
+      ]
+    },
+    "right": {
+      "scale_mult": 2.6884,
+      "offset": [
+        -0.31,
+        -109.6
+      ]
+    }
+  }
+}
