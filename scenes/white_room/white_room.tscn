@@ -228,7 +228,6 @@ rotation = 1.0314896
 scale = Vector2(0.7, 0.7)
 
 [node name="Clothes" parent="WorldObjects/Interactables" unique_id=1823148452 instance=ExtResource("12_8xwrs")]
-z_index = 2
 position = Vector2(482, 465)
 scale = Vector2(0.6, 0.6)
 

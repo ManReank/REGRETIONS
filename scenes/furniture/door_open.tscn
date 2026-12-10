@@ -2,11 +2,13 @@
 
 [ext_resource type="Texture2D" uid="uid://drmucbtf7db73" path="res://assets/environment/ENV__03_Metal_Door_03_png_96x96.png" id="1_open_door"]
 [ext_resource type="Script" uid="uid://d0inivwfyhyov" path="res://core/interaction/interactable.gd" id="2_interactable"]
+[ext_resource type="Script" path="res://scripts/systems/door_open_depth.gd" id="3_depth"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_exit"]
 size = Vector2(19, 50)
 
 [node name="Door Open" type="Node2D" unique_id=116703087]
+script = ExtResource("3_depth")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=2014144641]
 texture_filter = 1
