@@ -245,6 +245,32 @@ func _on_warning_narration_finished() -> void:
 	warning_buttons.show()
 	warning_start_button.grab_focus()
 
+	if _is_touch_device():
+		var start_label: Label = warning_start_button.get_node_or_null("Label")
+		if start_label != null:
+			start_label.text = "KETUK UNTUK MULAI"
+
+
+func _is_touch_device() -> bool:
+	return OS.has_feature("mobile") or (
+		OS.is_debug_build() and OS.get_cmdline_user_args().has("--touch")
+	)
+
+
+# Di perangkat sentuh: ketukan di mana saja pada layar peringatan = mulai.
+# Memakai InputEventScreenTouch langsung, jadi tetap jalan walau konversi
+# sentuhan -> klik mouse tidak bekerja pada tombol.
+func _input(event: InputEvent) -> void:
+	if not _is_touch_device():
+		return
+
+	if not (warning_overlay.visible and warning_buttons.visible):
+		return
+
+	if event is InputEventScreenTouch and event.pressed:
+		get_viewport().set_input_as_handled()
+		_on_warning_start_pressed()
+
 
 func _on_warning_start_pressed() -> void:
 	if _is_transitioning:

@@ -23,10 +23,9 @@ var _tap_scene: bool = false
 func _ready() -> void:
 	# Uji coba di PC: jalankan dengan argumen "--touch"
 	#   godot --path . -- --touch
-	var desktop_test: bool = OS.is_debug_build() \
-		and OS.get_cmdline_user_args().has("--touch")
+	var desktop_test: bool = not OS.has_feature("mobile") and Platform.is_touch()
 
-	if not (OS.has_feature("mobile") or desktop_test):
+	if not Platform.is_touch():
 		set_process(false)
 		set_process_input(false)
 		return

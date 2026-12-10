@@ -23,6 +23,10 @@ func _on_nearby_object_changed(object: Area2D) -> void:
 		interaction_hint.hide()
 		return
 
+	if Platform.is_touch():
+		interaction_hint.hide()
+		return
+
 	interaction_hint.text = " E "
 	interaction_hint.show()
 
