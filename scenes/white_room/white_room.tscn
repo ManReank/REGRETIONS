@@ -237,7 +237,7 @@ rotation = 1.4049901
 scale = Vector2(0.9, 0.9)
 
 [node name="Ring" parent="WorldObjects/Interactables" unique_id=952249209 instance=ExtResource("15_3m65h")]
-position = Vector2(485, 361)
+position = Vector2(421, 392)
 
 [node name="Scribble" parent="WorldObjects/Interactables" unique_id=502787626 instance=ExtResource("16_rs0kr")]
 position = Vector2(362, 175)
@@ -267,12 +267,14 @@ texture_filter = 1
 position = Vector2(70, 233)
 
 [node name="Child" parent="Characters/NPCs" unique_id=1328847111 instance=ExtResource("29_ccupw")]
+modulate = Color(1, 1, 1, 0.78431374)
 z_index = -1
 texture_filter = 1
 position = Vector2(124.999985, 116.00001)
 scale = Vector2(0.7, 0.7)
 
 [node name="Husband" parent="Characters/NPCs" unique_id=470055339 instance=ExtResource("30_jg4i3")]
+modulate = Color(1, 1, 1, 0.6745098)
 texture_filter = 1
 position = Vector2(229, 321)
 scale = Vector2(1.12, 1.12)

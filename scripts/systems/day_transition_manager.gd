@@ -26,8 +26,8 @@ const DAY_NARRATIVES: Dictionary = {
 	3: ["Begitu mudah untuk menyakiti, maka begitu mudah untuk mengkhianati"],
 	4: ["Jika luka tak pernah terbuka."],
 	5: ["WHYTO"],
-	6: ["Pada akhirnya, yang tersisa hanyalah dirimu sendiri."],
-	7: ["NGUWIL"]
+	6: [],
+	7: ["Pada akhirnya, yang tersisa hanyalah dirimu sendiri."]
 }
 
 const DAY_AMBIENCES: Dictionary = {

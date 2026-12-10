@@ -6,7 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://ymsycycvg4yr" path="res://assets/endings/Lorong.png" id="3_wb0q5"]
 [ext_resource type="Texture2D" uid="uid://bs2otnvyq3oco" path="res://assets/ui/pngngng.png" id="4_q85j6"]
 [ext_resource type="FontFile" uid="uid://b3wc7pu257gl5" path="res://assets/font/VT323/VT323-Regular.ttf" id="4_uhagc"]
-[ext_resource type="Texture2D" path="res://assets/optimized/atlas/UI/0_0_7000_2134_div2.png" id="opt_UI_0_0_7000_2134_div2"]
+[ext_resource type="Texture2D" uid="uid://c0wy7o4dfvbed" path="res://assets/optimized/atlas/UI/0_0_7000_2134_div2.png" id="opt_UI_0_0_7000_2134_div2"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_title"]
 atlas = ExtResource("2_title")
