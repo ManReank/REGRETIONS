@@ -291,3 +291,22 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 color = Color(0, 0, 0, 0)
+
+[node name="LeftColumn2" type="RichTextLabel" parent="." unique_id=1077079514]
+layout_mode = 0
+offset_left = 938.0
+offset_top = 674.0
+offset_right = 1403.0
+offset_bottom = 925.0
+size_flags_horizontal = 3
+size_flags_vertical = 4
+mouse_filter = 2
+theme_override_fonts/normal_font = ExtResource("4_uhagc")
+theme_override_fonts/bold_font = ExtResource("4_uhagc")
+theme_override_fonts/bold_italics_font = ExtResource("4_uhagc")
+theme_override_fonts/italics_font = ExtResource("4_uhagc")
+theme_override_fonts/mono_font = ExtResource("4_uhagc")
+bbcode_enabled = true
+text = "[font_size=30][color=#bdbdbd]Copyright (C) 2026 ManReank[/color][/font_size]"
+fit_content = true
+scroll_active = false

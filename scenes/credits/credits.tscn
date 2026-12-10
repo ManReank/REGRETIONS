@@ -64,7 +64,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 offset_left = -1.0
 offset_top = 27.0
-offset_right = -1.0
+offset_right = 79.0
 offset_bottom = 27.0
 grow_horizontal = 2
 grow_vertical = 2
@@ -129,11 +129,11 @@ text = "[font_size=30][color=#bdbdbd]Special Thanks to[/color][/font_size]
 
 
 
-
-
 [font_size=30][color=#bdbdbd]Manusia Kontrakan SAURUS Production[/color][/font_size]
-[font_size=30][color=#bdbdbd]License : GPL-3.0-or-later[/color][/font_size]
-[font_size=30][color=#bdbdbd]Contact : github.com/claimbydistro[/color][/font_size]"
+[font_size=30][color=#bdbdbd]Contact : github.com/claimbydistro[/color][/font_size]
+[font_size=30][color=#bdbdbd]SPDX-License-Identifier: GPL-3.0-or-later[/color][/font_size]
+[font_size=30][color=#bdbdbd]Copyright (C) 2026 ManReank[/color][/font_size]
+"
 fit_content = true
 scroll_active = false
 
