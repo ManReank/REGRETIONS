@@ -2,6 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://10dooaoage8o" path="res://assets/endings/lorong dan eira.png" id="1_lgv42"]
 [ext_resource type="Script" uid="uid://c6ahcvldmpk4i" path="res://scenes/endings/trueendpng.gd" id="2_true"]
+[ext_resource type="Script" path="res://scripts/ui/fit_sprite.gd" id="fit_sprite_1"]
 
 [node name="Trueendpng" type="Node2D" unique_id=1037045223]
 script = ExtResource("2_true")
@@ -11,3 +12,4 @@ texture_filter = 1
 position = Vector2(641, 361.75)
 scale = Vector2(5.5, 5.5)
 texture = ExtResource("1_lgv42")
+script = ExtResource("fit_sprite_1")

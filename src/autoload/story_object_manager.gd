@@ -252,3 +252,9 @@ func _to_string_array(value: Variant) -> Array[String]:
 			result.append(str(item))
 
 	return result
+
+
+func reset() -> void:
+	pending_object_id = ""
+	awaiting_narrative = false
+	awaiting_response = false

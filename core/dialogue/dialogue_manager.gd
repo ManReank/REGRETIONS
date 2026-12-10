@@ -219,3 +219,16 @@ func finish_dialogue() -> void:
 	current_audio_profile = "middle"
 
 	dialogue_finished.emit()
+
+
+# Dipakai saat sesi baru / keluar ke menu. Sengaja tanpa emit sinyal.
+func reset() -> void:
+	dialogue_lines.clear()
+	dialogue_audio_profiles.clear()
+	choice_options.clear()
+
+	current_line_index = 0
+	current_audio_profile = "middle"
+
+	is_dialogue_active = false
+	is_choice_active = false

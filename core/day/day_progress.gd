@@ -141,3 +141,7 @@ func _try_sleep() -> void:
 		return
 
 	day_transition_requested.emit()
+
+
+func reset() -> void:
+	completed_event_sources.clear()

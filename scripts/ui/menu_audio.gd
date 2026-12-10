@@ -1,7 +1,7 @@
 
 extends Node
 
-const MENU_MUSIC: AudioStream = preload("res://assets/audio/bgm/menu bgm.mp3")
+const MENU_MUSIC: AudioStream = preload("res://assets/audio/bgm/menu bgm.ogg")
 const CLICK_SFX_PATH: String = "res://assets/audio/sfx/click.mp3"
 
 const MIN_VOLUME_DB: float = -25.0

@@ -3,7 +3,7 @@ extends Node
 
 const HALL_MUSIC_PATH: String = "res://assets/audio/bgm/lorong.wav"
 const TRUE_ENDING_MUSIC_PATH: String = "res://assets/audio/bgm/true ending.wav"
-const GOOD_ENDING_MUSIC_PATH: String = "res://assets/audio/bgm/goodend.mp3"
+const GOOD_ENDING_MUSIC_PATH: String = "res://assets/audio/bgm/goodend.ogg"
 
 const MIN_VOLUME_DB: float = -40.0
 
@@ -128,6 +128,9 @@ func play_ending_music(
 	elif stream is AudioStreamMP3:
 		var mp3 := stream as AudioStreamMP3
 		mp3.loop = true
+
+	elif stream is AudioStreamOggVorbis:
+		(stream as AudioStreamOggVorbis).loop = true
 
 	else:
 		push_error(

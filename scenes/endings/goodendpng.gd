@@ -2,7 +2,7 @@
 extends Control
 
 const CREDITS_SCENE := "res://scenes/credits/credits.tscn"
-const GOOD_ENDING_BGM := "res://assets/audio/bgm/goodend.mp3"
+const GOOD_ENDING_BGM := "res://assets/audio/bgm/goodend.ogg"
 
 const FADE_DURATION: float = 1.5
 

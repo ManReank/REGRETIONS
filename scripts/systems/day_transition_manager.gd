@@ -36,8 +36,8 @@ const DAY_AMBIENCES: Dictionary = {
 	3: preload("res://assets/audio/bgm/day 3.wav"),
 	4: preload("res://assets/audio/bgm/day 4.wav"),
 	5: preload("res://assets/audio/bgm/day 5.wav"),
-	6: preload("res://assets/audio/sfx/ambients day 6.mp3"),
-	7: preload("res://assets/audio/sfx/ambients day 7.mp3")
+	6: preload("res://assets/audio/sfx/ambients day 6.ogg"),
+	7: preload("res://assets/audio/sfx/ambients day 7.ogg")
 }
 
 var transition_active: bool = false

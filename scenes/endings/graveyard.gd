@@ -2,7 +2,7 @@
 extends Node2D
 
 const GOOD_ENDING_SCENE := "res://scenes/endings/goodendpng.tscn"
-const GRAVEYARD_SFX := "res://assets/audio/sfx/true_end.mp3"
+const GRAVEYARD_SFX := "res://assets/audio/sfx/true_end.ogg"
 
 var ending_started := false
 var fade_rect: ColorRect

@@ -19,9 +19,11 @@ func start_new_game() -> void:
 	ending_result = ""
 	player_controls_enabled = true
 
-	# Reset interpretasi dan kandidat interaksi dari sesi sebelumnya.
-	InterpretationManager.reset_interpretations()
-	InteractionManager.reset()
+	reset_runtime_state()
+
+	# Musik lorong/ending dari sesi sebelumnya tidak boleh terbawa ke gameplay.
+	SoundManager.stop_hall_music()
+	SoundManager.stop_ending_music()
 
 	print("[GameManager] Starting new game. Day: ", current_day)
 
@@ -72,3 +74,15 @@ func resolve_ending() -> String:
 	)
 
 	return ending_result
+
+
+# Membersihkan state semua autoload dari sesi sebelumnya.
+# Dipanggil oleh start_new_game() dan saat keluar ke menu utama.
+func reset_runtime_state() -> void:
+	player_controls_enabled = true
+
+	InterpretationManager.reset_interpretations()
+	InteractionManager.reset()
+	DialogueManager.reset()
+	StoryObjectManager.reset()
+	DayProgress.reset()

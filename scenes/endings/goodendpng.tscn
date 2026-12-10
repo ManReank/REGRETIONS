@@ -5,6 +5,7 @@
 [ext_resource type="Script" uid="uid://uo8i8bni8db8" path="res://scripts/ui/dialogue_ui.gd" id="3_dialogue"]
 [ext_resource type="FontFile" uid="uid://b3wc7pu257gl5" path="res://assets/font/VT323/VT323-Regular.ttf" id="5_font"]
 [ext_resource type="StyleBox" uid="uid://cevqu2qxx7rhd" path="res://assets/ui/dialogue_box.tres" id="6_style"]
+[ext_resource type="Script" path="res://scripts/ui/fit_sprite.gd" id="fit_sprite_1"]
 
 [sub_resource type="Theme" id="Theme_good_ending"]
 default_font = ExtResource("5_font")
@@ -23,6 +24,7 @@ script = ExtResource("2_script")
 texture_filter = 1
 position = Vector2(635, 369)
 texture = ExtResource("1_3b51j")
+script = ExtResource("fit_sprite_1")
 
 [node name="UI" type="CanvasLayer" parent="." unique_id=461931316]
 

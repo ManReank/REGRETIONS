@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://yo513s3y0616"
+path="res://.godot/imported/menu bgm.ogg-441755ef1f97aa25a3f414ea465e3f4d.oggvorbisstr"
+
+[deps]
+
+source_file="res://assets/audio/bgm/menu bgm.ogg"
+dest_files=["res://.godot/imported/menu bgm.ogg-441755ef1f97aa25a3f414ea465e3f4d.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4
