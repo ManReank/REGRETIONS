@@ -27,8 +27,12 @@ Jika kamu ingin berkontribusi:
 
 Mohon pertahankan pemberitahuan hak cipta asli dan patuhi ketentuan lisensi proyek ini.
 
-## 📜 Lisensi
+## 📜 License !
 
-**Lisensi:** Akan ditentukan.
+REGRETIONS is free software: you can redistribute it and/or modify it under the
+terms of the GNU General Public License as published by the Free Software
+Foundation, either version 3 of the License, or any later version.
 
-Lihat [LICENSE](LICENSE) untuk informasi lisensi setelah lisensi proyek ini ditetapkan.
+**License:** GPL-3.0-or-later
+
+See [LICENSE](LICENSE) for more information.
