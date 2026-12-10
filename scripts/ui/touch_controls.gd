@@ -9,12 +9,12 @@ extends Control
 #  Satuan: piksel pada layar logis 1280x720.
 # ============================================================
 # Tombol interaksi: jarak titik TENGAH tombol dari tepi KANAN dan BAWAH layar.
-const BUTTON_RIGHT_OFFSET: float = 120.0
+const BUTTON_RIGHT_OFFSET: float = 200.0
 const BUTTON_BOTTOM_OFFSET: float = 210.0   # makin besar = makin ke atas
 const BUTTON_RADIUS: float = 56.0           # ukuran tombol
 
 # Joystick (posisi diam): jarak titik TENGAH dari tepi KIRI dan BAWAH layar.
-const STICK_LEFT_OFFSET: float = 150.0
+const STICK_LEFT_OFFSET: float = 200.0
 const STICK_BOTTOM_OFFSET: float = 140.0
 const STICK_RADIUS: float = 90.0
 const KNOB_RADIUS: float = 38.0

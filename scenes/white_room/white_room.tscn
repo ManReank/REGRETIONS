@@ -244,7 +244,7 @@ position = Vector2(362, 175)
 scale = Vector2(2.7, 2.7)
 
 [node name="Stain" parent="WorldObjects/Interactables" unique_id=1085140492 instance=ExtResource("17_4byf4")]
-position = Vector2(196.99998, 427.99997)
+position = Vector2(210.99998, 438.00003)
 rotation = -0.37524578
 skew = 0.44505897
 
@@ -264,7 +264,7 @@ position = Vector2(165, 210)
 [node name="PastSelf" parent="Characters/NPCs" unique_id=1932401500 instance=ExtResource("28_jg4i3")]
 modulate = Color(1, 1, 1, 0.7647059)
 texture_filter = 1
-position = Vector2(70, 233)
+position = Vector2(76, 238)
 
 [node name="Child" parent="Characters/NPCs" unique_id=1328847111 instance=ExtResource("29_ccupw")]
 modulate = Color(1, 1, 1, 0.78431374)
@@ -274,7 +274,7 @@ position = Vector2(124.999985, 116.00001)
 scale = Vector2(0.7, 0.7)
 
 [node name="Husband" parent="Characters/NPCs" unique_id=470055339 instance=ExtResource("30_jg4i3")]
-modulate = Color(1, 1, 1, 0.6745098)
+modulate = Color(1, 1, 1, 0.7529412)
 texture_filter = 1
 position = Vector2(229, 321)
 scale = Vector2(1.12, 1.12)

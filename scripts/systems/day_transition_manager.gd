@@ -8,13 +8,13 @@ const TYPE_SFX_PATH: String = "res://assets/audio/sfx/type.mp3"
 const TYPE_SFX_VOLUME_DB: float = -8.0
 
 const DAY_AMBIENCE_VOLUMES: Dictionary = {
-	1: -17.5,
-	2: -17.5,
-	3: -17.5,
-	4: -15,
-	5: -15,
-	6: 5,
-	7: 5
+	1: -10.5,
+	2: -10.5,
+	3: -10.5,
+	4: -8,
+	5: -8,
+	6: 0,
+	7: 0
 }
 
 const NARRATION_UI_SCENE: PackedScene = preload(
@@ -25,7 +25,7 @@ const DAY_NARRATIVES: Dictionary = {
 	2: ["Yang telah tiada takan bisa kembali."],
 	3: ["Begitu mudah untuk menyakiti, maka begitu mudah untuk mengkhianati"],
 	4: ["Jika luka tak pernah terbuka."],
-	5: ["WHYTO"],
+	5: ["Apa artinya hidup ini?"],
 	6: [],
 	7: ["Pada akhirnya, yang tersisa hanyalah dirimu sendiri."]
 }

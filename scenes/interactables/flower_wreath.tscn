@@ -21,7 +21,7 @@ texture = ExtResource("2_tex")
 offset = Vector2(78, -701)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1315648735]
-position = Vector2(21.350407, 19.934505)
+position = Vector2(18.000002, 24)
 rotation = 0.7718892
 scale = Vector2(0.9999999, 0.9999999)
 shape = SubResource("RectangleShape2D_flower")

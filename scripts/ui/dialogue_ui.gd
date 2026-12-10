@@ -24,9 +24,9 @@ const VOICE_STREAMS: Dictionary = {
 
 # Volume masing-masing karakter dalam dB.
 const VOICE_VOLUMES: Dictionary = {
-	"middle": -10.0,
-	"child": -12.0,
-	"husband": -4.0
+	"middle": -8.0,
+	"child": -10.0,
+	"husband": -2.0
 }
 
 var _voice_player: AudioStreamPlayer
@@ -197,7 +197,7 @@ func _start_voice(audio_profile: String) -> void:
 
 	_current_voice_stream = selected_stream
 	_voice_player.stream = selected_stream
-	_voice_player.volume_db = VOICE_VOLUMES.get(audio_profile, -6.0)
+	_voice_player.volume_db = VOICE_VOLUMES.get(audio_profile, -4.0)
 	_voice_player.play()
 
 

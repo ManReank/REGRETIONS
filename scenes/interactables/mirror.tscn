@@ -25,5 +25,6 @@ texture = ExtResource("2_hj66i")
 offset = Vector2(-45, -811)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1161558661]
-position = Vector2(91, 105)
+position = Vector2(91, 108)
+rotation = -0.52185345
 shape = SubResource("RectangleShape2D_235oj")
