@@ -268,8 +268,10 @@ func _create_choice_row(choice_text: String) -> void:
 	var row := PanelContainer.new()
 	row.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	row.custom_minimum_size = Vector2(0, 26)
-	row.mouse_filter = Control.MOUSE_FILTER_STOP
-	row.gui_input.connect(_on_choice_row_input.bind(choice_rows.size()))
+	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	if not OS.has_feature("mobile"):
+		row.mouse_filter = Control.MOUSE_FILTER_STOP
+		row.gui_input.connect(_on_choice_row_input.bind(choice_rows.size()))
 
 	var row_content := HBoxContainer.new()
 	row_content.add_theme_constant_override("separation", 8)

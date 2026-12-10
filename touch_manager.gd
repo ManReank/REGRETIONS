@@ -21,14 +21,23 @@ var _tap_scene: bool = false
 
 
 func _ready() -> void:
-	var emulate: bool = bool(ProjectSettings.get_setting(
-		"input_devices/pointing/emulate_touch_from_mouse", false
-	))
+	# Uji coba di PC: jalankan dengan argumen "--touch"
+	#   godot --path . -- --touch
+	var desktop_test: bool = OS.is_debug_build() \
+		and OS.get_cmdline_user_args().has("--touch")
 
-	if not (OS.has_feature("mobile") or (OS.is_debug_build() and emulate)):
+	if not (OS.has_feature("mobile") or desktop_test):
 		set_process(false)
 		set_process_input(false)
 		return
+
+	if desktop_test:
+		Input.emulate_touch_from_mouse = true
+	else:
+		# Di HP: pastikan sentuhan diterjemahkan jadi klik mouse (untuk menu/tombol UI)
+		# dan mouse tidak diterjemahkan balik jadi sentuhan.
+		Input.emulate_mouse_from_touch = true
+		Input.emulate_touch_from_mouse = false
 
 	layer = 1
 	_controls = TOUCH_CONTROLS.new()

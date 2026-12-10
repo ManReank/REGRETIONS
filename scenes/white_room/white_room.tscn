@@ -222,25 +222,32 @@ position = Vector2(149, 319)
 scale = Vector2(0.4, 0.4)
 
 [node name="Flower" parent="WorldObjects/Interactables" unique_id=1253956523 instance=ExtResource("4_smdds")]
-position = Vector2(530, 339)
+z_index = 1
+position = Vector2(518, 328)
+rotation = 1.0314896
 scale = Vector2(0.7, 0.7)
 
 [node name="Clothes" parent="WorldObjects/Interactables" unique_id=1823148452 instance=ExtResource("12_8xwrs")]
-position = Vector2(450, 458)
+z_index = 2
+position = Vector2(482, 465)
 scale = Vector2(0.6, 0.6)
 
 [node name="Knife" parent="WorldObjects/Interactables" unique_id=1148825633 instance=ExtResource("14_gcmxu")]
-position = Vector2(319, 337)
+position = Vector2(235.99998, 337.99997)
+rotation = 1.4049901
+scale = Vector2(0.9, 0.9)
 
 [node name="Ring" parent="WorldObjects/Interactables" unique_id=952249209 instance=ExtResource("15_3m65h")]
-position = Vector2(394, 409)
+position = Vector2(485, 361)
 
 [node name="Scribble" parent="WorldObjects/Interactables" unique_id=502787626 instance=ExtResource("16_rs0kr")]
 position = Vector2(362, 175)
 scale = Vector2(2.7, 2.7)
 
 [node name="Stain" parent="WorldObjects/Interactables" unique_id=1085140492 instance=ExtResource("17_4byf4")]
-position = Vector2(309, 488)
+position = Vector2(196.99998, 427.99997)
+rotation = -0.37524578
+skew = 0.44505897
 
 [node name="Characters" type="Node2D" parent="." unique_id=1229693719]
 z_index = 1
@@ -258,17 +265,17 @@ position = Vector2(165, 210)
 [node name="PastSelf" parent="Characters/NPCs" unique_id=1932401500 instance=ExtResource("28_jg4i3")]
 modulate = Color(1, 1, 1, 0.7647059)
 texture_filter = 1
-position = Vector2(74, 230)
+position = Vector2(70, 233)
 
 [node name="Child" parent="Characters/NPCs" unique_id=1328847111 instance=ExtResource("29_ccupw")]
 z_index = -1
 texture_filter = 1
-position = Vector2(198, 80)
+position = Vector2(124.999985, 116.00001)
 scale = Vector2(0.7, 0.7)
 
 [node name="Husband" parent="Characters/NPCs" unique_id=470055339 instance=ExtResource("30_jg4i3")]
 texture_filter = 1
-position = Vector2(226, 318)
+position = Vector2(229, 321)
 scale = Vector2(1.12, 1.12)
 
 [node name="Lighting" type="Node2D" parent="." unique_id=23520138]

@@ -29,6 +29,7 @@ TouchManager="*res://scripts/ui/touch_manager.gd"
 
 [display]
 
+window/handheld/orientation=6
 window/size/viewport_width=1280
 window/size/viewport_height=720
 window/stretch/mode="canvas_items"
@@ -68,7 +69,8 @@ move_right={
 
 [input_devices]
 
-pointing/emulate_touch_from_mouse=true
+pointing/emulate_mouse_from_touch=true
+pointing/emulate_touch_from_mouse=false
 
 [physics]
 
@@ -76,5 +78,6 @@ pointing/emulate_touch_from_mouse=true
 
 [rendering]
 
+renderer/rendering_method.mobile="gl_compatibility"
 rendering_device/driver.windows="d3d12"
 textures/vram_compression/import_etc2_astc=true

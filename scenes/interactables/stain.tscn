@@ -1,7 +1,9 @@
 [gd_scene format=3 uid="uid://6wyarmaqx1qy"]
 
 [ext_resource type="Script" uid="uid://d0inivwfyhyov" path="res://core/interaction/interactable.gd" id="1_6nx7s"]
+[ext_resource type="Texture2D" uid="uid://b1srdd7gstqgh" path="res://assets/environment/Noda Darah 3.png" id="2_0a4p7"]
 [ext_resource type="Texture2D" uid="uid://cl5mrv83a06ob" path="res://assets/environment/Noda Darah 6.png" id="2_6nx7s"]
+[ext_resource type="Texture2D" uid="uid://do4g4gjyyjorv" path="res://assets/environment/Noda Darah 1.png" id="3_ahop4"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_flower"]
 size = Vector2(42, 38.34375)
@@ -10,11 +12,24 @@ size = Vector2(42, 38.34375)
 script = ExtResource("1_6nx7s")
 object_id = "blood_stain"
 
+[node name="Sprite2D2" type="Sprite2D" parent="." unique_id=1610945099]
+position = Vector2(11.999999, -1)
+scale = Vector2(0.031, 0.035)
+texture = ExtResource("2_0a4p7")
+offset = Vector2(78, -701)
+
+[node name="Sprite2D3" type="Sprite2D" parent="." unique_id=1907220055]
+position = Vector2(-7, -3)
+scale = Vector2(0.031, 0.035)
+texture = ExtResource("3_ahop4")
+offset = Vector2(78, -701)
+
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=305043911]
 scale = Vector2(0.031, 0.035)
 texture = ExtResource("2_6nx7s")
 offset = Vector2(78, -701)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1315648735]
+visible = false
 position = Vector2(0, -22.828125)
 shape = SubResource("RectangleShape2D_flower")
