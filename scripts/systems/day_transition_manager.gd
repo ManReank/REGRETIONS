@@ -25,7 +25,7 @@ const DAY_NARRATIVES: Dictionary = {
 	2: ["Yang telah tiada takan bisa kembali."],
 	3: ["Begitu mudah untuk menyakiti, maka begitu mudah untuk mengkhianati"],
 	4: ["Jika luka tak pernah terbuka."],
-	5: ["Apa artinya hidup ini?"],
+	5: ["The truth is buried beneath the things we choose to forget."],
 	6: [],
 	7: ["Pada akhirnya, yang tersisa hanyalah dirimu sendiri."]
 }
