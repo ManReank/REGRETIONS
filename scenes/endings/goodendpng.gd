@@ -7,12 +7,10 @@ const GOOD_ENDING_BGM := "res://assets/audio/bgm/goodend.ogg"
 const FADE_DURATION: float = 1.5
 
 const GOOD_ENDING_DIALOGUE: Array[String] = [
-	"Eira berdiri di hadapan pusara itu.",
-	"Angin berembus pelan, membawa kelopak bunga melewati tanah yang basah.",
-	"Untuk pertama kalinya, ia tidak berusaha menghindari kenangan itu.",
 	"Ada hal-hal yang tidak bisa diubah. Ada kehilangan yang tidak bisa dibatalkan.",
-	"Namun, ia masih bisa memilih untuk melangkah.",
-	"Eira: Selamat tinggal."
+	"Namun, aku masih bisa memilih untuk melangkah.",
+	"Seperti katamu :indah seperti mawar, juga dengan duri di sekujur batangnya.",
+	"Selamat tinggal."
 ]
 
 var can_continue := false
