@@ -3,7 +3,6 @@ extends Control
 
 const GAME_SCENE_PATH: String = "res://scenes/main/main.tscn"
 const CREDITS_SCENE_PATH: String = "res://scenes/credits/credits.tscn"
-
 const NARRATION_UI_SCENE: PackedScene = preload(
 	"res://scenes/ui/narration_ui.tscn"
 )
@@ -14,11 +13,6 @@ const TYPE_SFX_PATH: String = "res://assets/audio/sfx/type.mp3"
 const TYPE_SFX_VOLUME_DB: float = -8.0
 
 const WARNING_TEXT: String = "REGRETIONS tidak menyediakan fitur Continue. \n\nSetiap permainan dimulai dari awal.\n\nUntuk pengalaman bermain yang lebih immersif disarankan menggunakan headset."
-
-const PROLOGUE_LINES: Array[String] = [
-	"Setiap ingatan menyimpan sesuatu yang ingin dilupakan.",
-	"Namun, masa lalu tidak pernah benar-benar pergi. Ia hanya menunggu untuk ditemukan kembali."
-]
 
 const COLOR_NORMAL: Color = Color(0.95, 0.96, 0.98, 1.0)
 const COLOR_HOVER: Color = Color(1.08, 1.04, 1.04, 1.0)
@@ -232,14 +226,18 @@ func _on_play_pressed() -> void:
 	if _is_transitioning or warning_overlay.visible:
 		return
 
+	# Kunci seluruh interaksi menu utama.
 	_set_menu_buttons_disabled(true)
 
+	# Pastikan klik mouse tidak diteruskan ke menu di belakangnya.
 	warning_overlay.mouse_filter = Control.MOUSE_FILTER_STOP
 	warning_overlay.show()
 	warning_buttons.hide()
 
+	# Lepaskan fokus dari tombol Play.
 	play_button.release_focus()
 
+	# Tampilkan peringatan dalam satu blok teks.
 	narration_ui.play_once(WARNING_TEXT)
 
 
@@ -259,6 +257,9 @@ func _is_touch_device() -> bool:
 	)
 
 
+# Di perangkat sentuh: ketukan di mana saja pada layar peringatan = mulai.
+# Memakai InputEventScreenTouch langsung, jadi tetap jalan walau konversi
+# sentuhan -> klik mouse tidak bekerja pada tombol.
 func _input(event: InputEvent) -> void:
 	if not _is_touch_device():
 		return
@@ -280,39 +281,10 @@ func _on_warning_start_pressed() -> void:
 
 	_set_menu_buttons_disabled(true)
 	warning_start_button.disabled = true
-	warning_buttons.hide()
 
 	if _fade_tween != null and _fade_tween.is_valid():
 		_fade_tween.kill()
 
-	# Fade ke hitam sebelum prolog.
-	_fade_tween = create_tween()
-	_fade_tween.tween_property(
-		fade_overlay,
-		"color:a",
-		1.0,
-		FADE_DURATION
-	)
-
-	await _fade_tween.finished
-
-	# Tampilkan prolog di layar hitam.
-	narration_ui.play(PROLOGUE_LINES)
-
-	# Fade masuk agar teks terlihat.
-	_fade_tween = create_tween()
-	_fade_tween.tween_property(
-		fade_overlay,
-		"color:a",
-		0.0,
-		FADE_DURATION
-	)
-
-	# Tunggu seluruh narasi selesai dibaca pemain.
-	await narration_ui.narration_finished
-	await _fade_tween.finished
-
-	# Kembali ke layar hitam sebelum memuat gameplay.
 	_fade_tween = create_tween()
 	_fade_tween.tween_property(
 		fade_overlay,
@@ -335,31 +307,26 @@ func _on_warning_start_pressed() -> void:
 		MenuAudio.play_menu_music()
 		_set_menu_buttons_disabled(false)
 		warning_start_button.disabled = false
-		warning_buttons.show()
 		fade_overlay.color.a = 0.0
 
 
 func _load_game_scene() -> Error:
+	# Muat main.tscn di thread terpisah supaya menu tidak freeze.
 	var err: Error = ResourceLoader.load_threaded_request(GAME_SCENE_PATH)
-
 	if err != OK:
 		return err
 
 	var status: ResourceLoader.ThreadLoadStatus
-
 	while true:
 		status = ResourceLoader.load_threaded_get_status(GAME_SCENE_PATH)
-
 		if status != ResourceLoader.THREAD_LOAD_IN_PROGRESS:
 			break
-
 		await get_tree().process_frame
 
 	if status != ResourceLoader.THREAD_LOAD_LOADED:
 		return ERR_CANT_OPEN
 
 	var packed: PackedScene = ResourceLoader.load_threaded_get(GAME_SCENE_PATH) as PackedScene
-
 	if packed == null:
 		return ERR_CANT_OPEN
 
